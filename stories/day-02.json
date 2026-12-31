@@ -1,0 +1,214 @@
+{
+ "day": 2,
+ "title": "लाल छाता",
+ "newSigns": "practice of ा",
+ "color": "#7fd0dc",
+ "cover": "art/scenes/day-02-scene-2.svg",
+ "pictureWords": [
+  {
+   "word": "बादल",
+   "icon": "art/icons/cloud.svg"
+  },
+  {
+   "word": "छाता",
+   "icon": "art/icons/umbrella.svg"
+  },
+  {
+   "word": "गधा",
+   "icon": "art/icons/donkey.svg"
+  },
+  {
+   "word": "बकरा",
+   "icon": "art/icons/goat.svg"
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "art": "art/scenes/day-02-scene-1.svg",
+   "artKey": "b1",
+   "sentences": [
+    {
+     "text": "बादल आया।",
+     "words": [
+      "बादल",
+      "आया"
+     ],
+     "animation": "A cloud drifts in"
+    },
+    {
+     "text": "बादल काला था।",
+     "words": [
+      "बादल",
+      "काला",
+      "था"
+     ],
+     "animation": "The cloud grows and darkens"
+    }
+   ],
+   "roman": "baadal aayaa. baadal kaalaa thaa.",
+   "english": "A cloud came. The cloud was black."
+  },
+  {
+   "scene": 2,
+   "art": "art/scenes/day-02-scene-2.svg",
+   "artKey": "b2",
+   "sentences": [
+    {
+     "text": "बादल बरसा।",
+     "words": [
+      "बादल",
+      "बरसा"
+     ],
+     "animation": "The first drops fall"
+    },
+    {
+     "text": "छम छम छम!",
+     "words": [
+      "छम",
+      "छम",
+      "छम"
+     ],
+     "animation": "Heavy rain; puddles splash in time with छम छम छम"
+    },
+    {
+     "text": "उमा का छाता लाल था।",
+     "words": [
+      "उमा",
+      "का",
+      "छाता",
+      "लाल",
+      "था"
+     ],
+     "animation": "Uma opens the red umbrella"
+    }
+   ],
+   "roman": "baadal barsaa. chham chham chham! umaa kaa chhaataa laal thaa.",
+   "english": "The cloud rained. Pitter patter! Uma's umbrella was red."
+  },
+  {
+   "scene": 3,
+   "art": "art/scenes/day-02-scene-3.svg",
+   "artKey": "b3",
+   "sentences": [
+    {
+     "text": "एक गधा आया।",
+     "words": [
+      "एक",
+      "गधा",
+      "आया"
+     ],
+     "animation": "The donkey runs in through the rain"
+    },
+    {
+     "text": "“आ जा! आ जा!”",
+     "words": [
+      "आ",
+      "जा",
+      "आ",
+      "जा"
+     ],
+     "animation": "Uma waves him under the umbrella"
+    }
+   ],
+   "roman": "ek gadhaa aayaa. aa jaa! aa jaa!",
+   "english": "A donkey came. Come in! Come in!"
+  },
+  {
+   "scene": 4,
+   "art": "art/scenes/day-02-scene-4.svg",
+   "artKey": "b4",
+   "sentences": [
+    {
+     "text": "बकरा आया।",
+     "words": [
+      "बकरा",
+      "आया"
+     ],
+     "animation": "The goat hops in"
+    },
+    {
+     "text": "गाय आई।",
+     "words": [
+      "गाय",
+      "आई"
+     ],
+     "animation": "The cow walks in"
+    },
+    {
+     "text": "“आओ, आओ!”",
+     "words": [
+      "आओ",
+      "आओ"
+     ],
+     "animation": "Uma waves them both closer"
+    }
+   ],
+   "roman": "bakraa aayaa. gaay aaee. aao, aao!",
+   "english": "A goat came. A cow came. Come, come!"
+  },
+  {
+   "scene": 5,
+   "art": "art/scenes/day-02-scene-5.svg",
+   "artKey": "b5",
+   "sentences": [
+    {
+     "text": "अब छाता भर गया!",
+     "words": [
+      "अब",
+      "छाता",
+      "भर",
+      "गया"
+     ],
+     "animation": "Everyone squeezes together and the umbrella bulges"
+    }
+   ],
+   "roman": "ab chhaataa bhar gayaa!",
+   "english": "Now the umbrella was full!"
+  },
+  {
+   "scene": 6,
+   "art": "art/scenes/day-02-scene-6.svg",
+   "artKey": "b6",
+   "sentences": [
+    {
+     "text": "बादल गया।",
+     "words": [
+      "बादल",
+      "गया"
+     ],
+     "animation": "The cloud slides away and a rainbow draws itself"
+    },
+    {
+     "text": "गधा नाचा।",
+     "words": [
+      "गधा",
+      "नाचा"
+     ],
+     "animation": "The donkey dances"
+    },
+    {
+     "text": "बकरा नाचा।",
+     "words": [
+      "बकरा",
+      "नाचा"
+     ],
+     "animation": "The goat dances"
+    },
+    {
+     "text": "“नाच, उमा, नाच!”",
+     "words": [
+      "नाच",
+      "उमा",
+      "नाच"
+     ],
+     "animation": "Uma joins the dance"
+    }
+   ],
+   "roman": "baadal gayaa. gadhaa naachaa. bakraa naachaa. naach, umaa, naach!",
+   "english": "The cloud went away. The donkey danced. The goat danced. Dance, Uma, dance!"
+  }
+ ],
+ "parentQuestion": "Who came under the umbrella first? Who else would you let in?",
+ "wordCount": 41
+}

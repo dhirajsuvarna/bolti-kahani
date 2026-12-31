@@ -1,0 +1,107 @@
+[
+ {
+  "day": 1,
+  "title": "उमा का आम",
+  "newSigns": "ा",
+  "wordCount": 27,
+  "file": "stories/day-01.json"
+ },
+ {
+  "day": 2,
+  "title": "लाल छाता",
+  "newSigns": "practice of ा",
+  "wordCount": 41,
+  "file": "stories/day-02.json"
+ },
+ {
+  "day": 3,
+  "title": "बाघ का गाना",
+  "newSigns": "practice of ा",
+  "wordCount": 44,
+  "file": "stories/day-03.json"
+ },
+ {
+  "day": 4,
+  "title": "हिरन गिर गया",
+  "newSigns": "ि",
+  "wordCount": 41,
+  "file": "stories/day-04.json"
+ },
+ {
+  "day": 5,
+  "title": "नानी की चाबी",
+  "newSigns": "ी",
+  "wordCount": 47,
+  "file": "stories/day-05.json"
+ },
+ {
+  "day": 6,
+  "title": "चुप कछुआ",
+  "newSigns": "ु",
+  "wordCount": 50,
+  "file": "stories/day-06.json"
+ },
+ {
+  "day": 7,
+  "title": "जूता किसका?",
+  "newSigns": "ू",
+  "wordCount": 51,
+  "file": "stories/day-07.json"
+ },
+ {
+  "day": 8,
+  "title": "भूखा मृग",
+  "newSigns": "ृ",
+  "wordCount": 61,
+  "file": "stories/day-08.json"
+ },
+ {
+  "day": 9,
+  "title": "मेले की रेल",
+  "newSigns": "े",
+  "wordCount": 68,
+  "file": "stories/day-09.json"
+ },
+ {
+  "day": 10,
+  "title": "मैना का थैला",
+  "newSigns": "ै",
+  "wordCount": 77,
+  "file": "stories/day-10.json"
+ },
+ {
+  "day": 11,
+  "title": "गोल रोटी",
+  "newSigns": "ो",
+  "wordCount": 73,
+  "file": "stories/day-11.json"
+ },
+ {
+  "day": 12,
+  "title": "मेरी नौका कौन ले गया?",
+  "newSigns": "ौ",
+  "wordCount": 87,
+  "file": "stories/day-12.json"
+ },
+ {
+  "day": 13,
+  "title": "चाँद और पतंग",
+  "newSigns": "ं ँ",
+  "wordCount": 98,
+  "file": "stories/day-13.json"
+ },
+ {
+  "day": 14,
+  "title": "बिल्ली का बच्चा",
+  "newSigns": "half letters, ड़ ढ़",
+  "wordCount": 95,
+  "file": "stories/day-14.json"
+ },
+ {
+  "day": 15,
+  "title": "उमा का जन्मदिन",
+  "newSigns": "ः",
+  "wordCount": 111,
+  "file": "stories/day-15.json"
+ }
+]

@@ -1,0 +1,102 @@
+# Project plan
+
+Agreed with the owner on 31 December 2026. This file is the source of truth for the order of work. `REQUIREMENTS.md` says what the game must do.
+
+## How we use this plan
+
+- Work on one milestone at a time. The owner tries it before the next one starts.
+- A milestone is finished only when everything under "Done when" is true. Tick items as they are completed.
+- If something we learn changes the plan, agree it with the owner and update this file.
+
+## Overview
+
+| # | Milestone | Status |
+| --- | --- | --- |
+| 0 | Git and voice trial | In progress |
+| 1 | Running locally | Not started |
+| 2 | In the cloud | Not started |
+| 3 | Days 1 to 3 | Not started |
+| 4 | Practice and parent area | Not started |
+| 5 | Days 4 to 8 | Not started |
+| 6 | Days 9 to 15 | Not started |
+| 7 | Birthday ending and polish | Not started |
+| 8 | Phones and tablets (optional) | Not started |
+
+## Milestone 0: Git and voice trial
+
+- [x] Put the project in git
+- [x] Keep a public copy on GitHub
+- [ ] Owner and child read Day 1 in `prototype/day-01-prototype.html`, in Chrome with a real microphone
+- [ ] Review the "what the microphone heard" list and whether she enjoyed it
+
+Her recordings and the list of what the microphone heard stay out of git.
+
+**Done when:** the project is on GitHub, and the results of the trial have been reviewed.
+
+**Decision to make:** if the microphone understands her poorly, choose another speech service during milestone 1. It would need a small server to protect its key, which affects the hosting choice in milestone 2.
+
+## Milestone 1: Running locally
+
+- [ ] Set up the project so that one command starts the game
+- [ ] Rebuild Day 1 with recognition, matching, recording and the story player as separate modules that read `stories/day-01.json`
+- [ ] Make a pretend microphone, so that tests can play a whole story without a real voice
+- [ ] Add automatic checks for letters, missing pictures, word matching and a full read of Day 1, all run by one command
+- [ ] List the commands in `CLAUDE.md`, with what must pass before work counts as finished
+
+**Done when:** one command starts the game, one command runs every check, and at least 8 of 10 words she reads correctly with a real microphone fill without help.
+
+## Milestone 2: In the cloud
+
+- [ ] Choose a host with the owner
+- [ ] Serve the game over HTTPS at an unlisted address
+- [ ] Show the privacy note before the microphone starts
+- [ ] Include the font in the game instead of loading it from Google
+- [ ] Update the site automatically, only when every check passes
+
+**Done when:** Day 1 works with the microphone from its web address on the family's computer.
+
+## Milestone 3: Days 1 to 3
+
+- [ ] Story player runs any story file
+- [ ] Animate Days 2 and 3
+- [ ] Home path and picture words
+- [ ] Save progress on the device
+
+**Done when:** all three days play one after another, and progress survives a restart.
+
+## Milestone 4: Practice and parent area
+
+- [ ] Practice round for words that needed help
+- [ ] Parent area behind a simple check: progress, what the microphone heard, delete everything, play without the microphone
+
+**Done when:** help words from one day come back for practice, and a parent can delete everything.
+
+## Milestone 5: Days 4 to 8
+
+- [ ] Animate Days 4 to 8
+
+**Done when:** each day plays from start to film, and she has tried them.
+
+## Milestone 6: Days 9 to 15
+
+- [ ] Animate Days 9 to 12
+- [ ] Animate Days 13 to 15
+
+**Done when:** all 15 days play from start to film, and she has tried them.
+
+## Milestone 7: Birthday ending and polish
+
+- [ ] Friends she has met gather for Uma's birthday (the owner has still to confirm this idea)
+- [ ] Saved films in the parent area
+
+**Done when:** she can finish the whole path, from Day 1 to the ending.
+
+## Milestone 8: Phones and tablets (optional)
+
+- [ ] Touch layout from 360 px wide
+- [ ] Test recognising and recording at the same time on the chosen device
+- [ ] Install as an app from the browser
+
+**Done when:** a story plays from start to film on the chosen device.
+
+If she will mainly use a phone or tablet, move this to just after milestone 1.

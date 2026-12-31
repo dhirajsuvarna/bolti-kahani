@@ -1,0 +1,241 @@
+{
+ "day": 9,
+ "title": "मेले की रेल",
+ "newSigns": "े",
+ "color": "#ff9d8a",
+ "cover": "art/scenes/day-09-scene-2.svg",
+ "pictureWords": [
+  {
+   "word": "रेल",
+   "icon": "art/icons/train.svg"
+  },
+  {
+   "word": "केला",
+   "icon": "art/icons/banana.svg"
+  },
+  {
+   "word": "मेला",
+   "icon": "art/icons/wheel.svg"
+  },
+  {
+   "word": "सेब",
+   "icon": "art/icons/apple.svg"
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "art": "art/scenes/day-09-scene-1.svg",
+   "artKey": "i1",
+   "sentences": [
+    {
+     "text": "आज मेला था।",
+     "words": [
+      "आज",
+      "मेला",
+      "था"
+     ],
+     "animation": "The big wheel starts to turn and flags flutter"
+    },
+    {
+     "text": "उमा पापा के साथ मेले गई।",
+     "words": [
+      "उमा",
+      "पापा",
+      "के",
+      "साथ",
+      "मेले",
+      "गई"
+     ],
+     "animation": "Uma and Papa walk in holding hands"
+    }
+   ],
+   "roman": "aaj melaa thaa. umaa paapaa ke saath mele gaee.",
+   "english": "There was a fair today. Uma went to the fair with Papa."
+  },
+  {
+   "scene": 2,
+   "art": "art/scenes/day-09-scene-2.svg",
+   "artKey": "i2",
+   "sentences": [
+    {
+     "text": "उमा ने एक नीली रेल देखी।",
+     "words": [
+      "उमा",
+      "ने",
+      "एक",
+      "नीली",
+      "रेल",
+      "देखी"
+     ],
+     "animation": "A blue train rolls in, puffing"
+    },
+    {
+     "text": "“पापा, देखिए! रेल!”",
+     "words": [
+      "पापा",
+      "देखिए",
+      "रेल"
+     ],
+     "animation": "Uma jumps and points at it"
+    }
+   ],
+   "roman": "umaa ne ek neelee rel dekhee. paapaa, dekhiye! rel!",
+   "english": "Uma saw a blue train. Papa, look! A train!"
+  },
+  {
+   "scene": 3,
+   "art": "art/scenes/day-09-scene-3.svg",
+   "artKey": "i3",
+   "sentences": [
+    {
+     "text": "आगे एक ठेला था।",
+     "words": [
+      "आगे",
+      "एक",
+      "ठेला",
+      "था"
+     ],
+     "animation": "The cart rolls in"
+    },
+    {
+     "text": "ठेले पर पीले केले थे।",
+     "words": [
+      "ठेले",
+      "पर",
+      "पीले",
+      "केले",
+      "थे"
+     ],
+     "animation": "Yellow bananas drop onto it one bunch at a time"
+    },
+    {
+     "text": "पापा ने चार केले लिए।",
+     "words": [
+      "पापा",
+      "ने",
+      "चार",
+      "केले",
+      "लिए"
+     ],
+     "animation": "Papa picks up four bananas"
+    }
+   ],
+   "roman": "aage ek thelaa thaa. thele par peele kele the. paapaa ne chaar kele liye.",
+   "english": "There was a cart ahead. On the cart were yellow bananas. Papa took four bananas."
+  },
+  {
+   "scene": 4,
+   "art": "art/scenes/day-09-scene-4.svg",
+   "artKey": "i4",
+   "sentences": [
+    {
+     "text": "अरे!",
+     "words": [
+      "अरे"
+     ],
+     "animation": "Papa looks down at his empty hands"
+    },
+    {
+     "text": "अब केले गायब थे!",
+     "words": [
+      "अब",
+      "केले",
+      "गायब",
+      "थे"
+     ],
+     "animation": "An empty outline shows where the bananas were"
+    },
+    {
+     "text": "“मेरे केले किसने लिए?”",
+     "words": [
+      "मेरे",
+      "केले",
+      "किसने",
+      "लिए"
+     ],
+     "animation": "Papa looks left and right"
+    }
+   ],
+   "roman": "are! ab kele gaayab the! mere kele kisne liye?",
+   "english": "Hey! Now the bananas were missing! Who took my bananas?"
+  },
+  {
+   "scene": 5,
+   "art": "art/scenes/day-09-scene-5.svg",
+   "artKey": "i5",
+   "sentences": [
+    {
+     "text": "ठेले के पीछे बकरा था।",
+     "words": [
+      "ठेले",
+      "के",
+      "पीछे",
+      "बकरा",
+      "था"
+     ],
+     "animation": "The goat's horns rise from behind the cart"
+    },
+    {
+     "text": "बकरे ने सारे केले खा लिए थे!",
+     "words": [
+      "बकरे",
+      "ने",
+      "सारे",
+      "केले",
+      "खा",
+      "लिए",
+      "थे"
+     ],
+     "animation": "Banana skins fall around him and he burps"
+    }
+   ],
+   "roman": "thele ke peechhe bakraa thaa. bakre ne saare kele khaa liye the!",
+   "english": "Behind the cart was a goat. The goat had eaten all the bananas!"
+  },
+  {
+   "scene": 6,
+   "art": "art/scenes/day-09-scene-6.svg",
+   "artKey": "i6",
+   "sentences": [
+    {
+     "text": "पापा ने जलेबी ली।",
+     "words": [
+      "पापा",
+      "ने",
+      "जलेबी",
+      "ली"
+     ],
+     "animation": "Papa is handed hot jalebi"
+    },
+    {
+     "text": "बकरे ने भी जलेबी खाई।",
+     "words": [
+      "बकरे",
+      "ने",
+      "भी",
+      "जलेबी",
+      "खाई"
+     ],
+     "animation": "The goat gobbles one too"
+    },
+    {
+     "text": "फिर सब रेल से घर गए।",
+     "words": [
+      "फिर",
+      "सब",
+      "रेल",
+      "से",
+      "घर",
+      "गए"
+     ],
+     "animation": "All of them ride away on the train"
+    }
+   ],
+   "roman": "paapaa ne jalebee lee. bakre ne bhee jalebee khaaee. phir sab rel se ghar gaye.",
+   "english": "Papa bought jalebi. The goat ate jalebi too. Then everyone went home by train."
+  }
+ ],
+ "parentQuestion": "Who took the bananas? What would you buy at the fair?",
+ "wordCount": 68
+}

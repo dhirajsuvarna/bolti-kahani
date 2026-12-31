@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.env.*
+
+# Her voice and trial results stay on this computer
+*.wav
+*.webm
+voice-trial/

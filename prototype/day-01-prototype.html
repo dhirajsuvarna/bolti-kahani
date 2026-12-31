@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<title>उमा का आम: read-aloud game</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#ffd45c;color:#2b1a12;font:600 17px/1.5 "Baloo 2","Nirmala UI",sans-serif;overflow:hidden;display:grid;grid-template-rows:75fr 25fr}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:99px}
+button:focus-visible{outline:4px solid #2b1a12;outline-offset:3px}
+#stage{position:relative;overflow:hidden;background:#bfe8f7;min-height:0}
+#stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#stage .scene{position:absolute;inset:0;transition:opacity .5s}
+#strip{position:relative;overflow:hidden;min-height:0;border-top:6px solid #2b1a12}
+#track{position:absolute;left:0;top:50%;display:flex;gap:.55em;white-space:nowrap;font-weight:800;font-size:min(15vh,15vw);line-height:1.5;transition:transform .55s cubic-bezier(.3,.9,.4,1)}
+.w{position:relative;color:#fff;-webkit-text-stroke:.11em #2b1a12;paint-order:stroke fill;transform:translateY(-50%) scale(.78);opacity:.5;transition:transform .4s,opacity .4s}
+.w.now,.w.done{opacity:1}.w.now{transform:translateY(-50%)}
+.w i{position:absolute;inset:-.2em;padding:.2em;font-style:normal;color:#f2511b;clip-path:inset(0 100% 0 0);transition:clip-path .45s linear}
+.w.done i{clip-path:inset(0 -5% 0 0)}
+#ear{position:absolute;left:18px;top:18px;width:64px;height:64px;border-radius:50%;background:#fff;display:none;place-items:center;z-index:3}
+#ear svg{position:static;width:34px;height:34px}
+#ear::before{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;opacity:.55;transform:scale(var(--v,1));z-index:-1;transition:transform .09s}
+#ear.off{background:#d8cfc4}
+#say{position:absolute;left:96px;right:18px;top:18px;margin:0;width:fit-content;max-width:640px;background:#fff;border-radius:16px;padding:8px 16px;z-index:3;font-size:16px;display:none}
+.card{position:absolute;inset:0;z-index:5;display:none;overflow:auto;padding:3vh 20px;text-align:center}
+.card.on{display:grid;align-content:safe center;justify-content:center;justify-items:center;gap:12px}
+#home{background:#ffd45ce8}#fin{background:#ffd45c}
+.on~#ear{visibility:hidden}
+h1{font-size:clamp(48px,13vh,120px);line-height:1.15;margin:0;font-weight:800}
+.go{background:#f2511b;color:#fff;font-size:clamp(26px,5vh,42px);font-weight:800;padding:.25em 1.2em}
+.alt{background:#fff;padding:9px 20px;min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.note{max-width:620px;margin:0;font-size:16px}
+.chips{font-size:34px;font-weight:800;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.chips span{background:#fff;border-radius:16px;padding:2px 18px}
+details{background:#fff;border-radius:16px;padding:10px 18px;text-align:left;width:min(640px,90vw)}summary{cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{padding:3px 10px 3px 0;text-align:left;border-bottom:1px solid #e6dcd3}
+</style></head><body>
+<main id="stage"></main>
+<section id="strip" aria-live="off"><div id="track"></div></section>
+<div class="card on" id="home">
+ <h1>उमा का आम</h1>
+ <button class="go" id="play">▶ शुरू</button>
+ <button class="alt" id="nomic">Play without the microphone</button>
+ <p class="note" id="homenote">For parents: use Chrome and choose Allow when it asks for the microphone. To recognise words, Chrome may send her voice to its online speech service. The recording for her film stays in this window.</p>
+ <p class="note">Press <b>Space</b> to fill a word yourself. Click the word to hear it.</p>
+</div>
+<div class="card" id="fin">
+ <h1>वाह!</h1>
+ <div class="row"><button class="go" id="again">▶ Watch her film</button></div>
+ <div class="row"><button class="alt" id="replay">Read the story again</button><button class="alt" id="save">Save her voice (.wav)</button></div>
+ <p class="note" id="prac"></p><div class="chips" id="chips"></div>
+ <details><summary>For parents: what the microphone heard</summary><table id="log"></table><p><button class="alt" id="copy" style="background:#ffd45c">Copy this list</button></p></details>
+</div>
+<div id="ear"><svg viewBox="0 0 24 24" fill="none" stroke="#2b1a12" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3" fill="#f2511b" stroke="none"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></div>
+<p id="say" role="status"></p>
+<script>
+{
+// ---- drawing helpers: characters stand with their feet at 0,0 and are about 210 tall ----
+const at=(x,y,s,g,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">${g}</g>`;
+const el=(x,y,rx,ry,f,o='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${o}/>`;
+const pa=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`;
+const ln=(d,c,w,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
+const re=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const K='#2b1a12';
+const eyes=(y,dx,m,r=6)=>m=='sing'||m=='shut'?ln(`M${-dx-7} ${y}q7 -9 14 0M${dx-7} ${y}q7 -9 14 0`,K,4)
+ :[-dx,dx].map(x=>el(x,y,r,r+1.5,K)+el(x+2,y-3,2,2,'#fff')).join('')+(m=='sad'?ln(`M${-dx-8} ${y-13}l13 -6M${dx+8} ${y-13}l-13 -6`,K,3.5):'')+(m=='scared'?ln(`M${-dx-7} ${y-18}q7 -6 14 -2M${dx+7} ${y-18}q-7 -6 -14 -2`,K,3.5):'');
+const mouth=(y,m)=>m=='sad'?ln(`M-10 ${y+5}q10 -11 20 0`,K,4):m=='sing'?el(0,y+3,10,12,'#7c1f2a')+el(0,y+9,6,5,'#f2777a'):m=='scared'?el(0,y+3,8,6,'#7c1f2a'):m=='happy'?pa(`M-13 ${y-3}h26q-3 16 -13 16t-13 -16z`,'#7c1f2a'):ln(`M-11 ${y-1}q11 11 22 0`,K,4);
+// arm: 0 hangs down, 90 straight out, 170 up
+const arm=(sx,y,a,c,h,len=52,w=16)=>{const r=a*Math.PI/180,s=Math.sign(sx),X=sx+s*Math.sin(r)*len,Y=y+Math.cos(r)*len;return ln(`M${sx} ${y}L${X} ${Y}`,c,w)+el(X,Y,w*.55,w*.55,h||c)};
+const legs=(c,shoe,k)=>k?ln('M-15 -32L-34 -8M15 -32L38 -20',c,17)+el(-39,-5,14,8,shoe)+el(44,-18,13,8,shoe):ln('M-17 -34V-8M17 -34V-8',c,17)+el(-20,-5,15,8,shoe)+el(20,-5,15,8,shoe);
+const uma=(o={})=>{const {l=20,r=20,m='happy',k=0}=o,S='#b9744a',H='#2a1712';return `
+${ln('M-34 -160Q-62 -140 -56 -108M34 -160Q62 -140 56 -108',H,15)}${el(-56,-104,11,8,'#e3342f')}${el(56,-104,11,8,'#e3342f')}
+${legs(S,'#e3342f',k)}${pa('M-22 -118h44l26 84q-48 14 -96 0z','#7b3fb5')}${ln('M-44 -42q44 13 88 0','#ffd23e',6)}${[[-14,-78],[14,-78],[0,-58],[-26,-56],[26,-56]].map(p=>el(...p,4,4,'#ffd23e')).join('')}
+${arm(-20,-108,l,S)}${arm(20,-108,r,S)}${pa('M-28 -118q28 -10 56 0l2 18h-60z','#7b3fb5')}
+${el(0,-163,43,42,H)}${el(-39,-156,7,9,S)}${el(39,-156,7,9,S)}${el(0,-155,37,36,S)}${pa('M-38 -160Q-34 -200 0 -201Q34 -200 38 -160Q26 -184 0 -188Q-26 -184 -38 -160z',H)}${ln('M0 -200V-187','#b9744a',2)}
+${el(0,-176,3.5,3.5,'#e3342f')}${eyes(-156,15,m)}${el(-24,-143,7,4.5,'#e08a68')}${el(24,-143,7,4.5,'#e08a68')}${mouth(-137,m)}`};
+const papa=(o={})=>{const {l=25,r=70}=o,S='#a9663f',H='#2a1712';return `${ln('M-18 -50V-8M18 -50V-8','#f4efe6',24)}${el(-22,-5,18,8,'#7a4a2a')}${el(22,-5,18,8,'#7a4a2a')}
+${pa('M-34 -142q34 -12 68 0l12 104h-92z','#2f8f83')}${ln('M0 -146v34','#fff',4)}${arm(-34,-130,l,'#2f8f83',S,62,20)}${arm(34,-130,r,'#2f8f83',S,62,20)}
+${el(-37,-182,7,9,S)}${el(37,-182,7,9,S)}${el(0,-182,36,38,S)}${pa('M-38 -186Q-40 -226 0 -226Q40 -226 38 -186Q28 -206 0 -206Q-28 -206 -38 -186z',H)}${eyes(-184,14,'')}${pa('M-20 -166q10 -12 20 -4q10 -8 20 4q-10 5 -20 0q-10 5 -20 0z',H)}${ln('M-9 -157q9 8 18 0',K,3.5)}`};
+const beast=(o,c,belly,hoof,tail,head)=>{const {l=25,r=25,m='happy',k=0}=o;return `${tail}${legs(c,hoof,k)}${el(0,-72,44,52,c)}${el(0,-64,28,36,belly)}${arm(-34,-98,l,c,hoof)}${arm(34,-98,r,c,hoof)}${head(m)}`};
+const mango=(s=1)=>`<g transform="scale(${s})">${pa('M0 -20Q24 -22 24 2Q22 28 -4 28Q-26 26 -22 2Q-18 -16 0 -20z','#ffab1a')}${pa('M0 -20Q24 -22 24 2Q23 14 16 21Q14 -4 0 -20z','#f2662b')}${ln('M0 -20v-10','#6b4425',4)}${pa('M0 -27q12 -14 24 -6q-10 12 -24 6z','#3d9440')}</g>`;
+const cloud=(c)=>[[-60,0,48,34],[60,2,50,34],[0,-20,58,50],[-20,12,80,30],[30,14,70,28]].map(e=>el(...e,c)).join('');
+const tree=(c='#3d9440',d='#2f7a35',lean=0)=>`${pa(`M-20 0Q-10 -70 ${-14+lean*.3} -150h28Q12 -70 24 0z`,'#7a4a2a')}${[[-60,-180,62,48],[60,-180,62,48],[0,-225,75,58],[0,-170,80,45]].map(e=>el(e[0]+lean,...e.slice(1),d)).join('')}${[[-50,-192,44,32],[48,-196,44,30],[0,-238,52,38]].map(e=>el(e[0]+lean,...e.slice(1),c)).join('')}`;
+const leaf=(x,y,r,c='#3d9440')=>`<g transform="translate(${x} ${y}) rotate(${r})">${pa('M-13 0Q0 -11 13 0Q0 11 -13 0z',c)}</g>`;
+const sun=(x,y)=>[...Array(12)].map((_,i)=>`<g transform="translate(${x} ${y}) rotate(${i*30})">${ln('M0 -48v-14','#ffd23e',7)}</g>`).join('')+el(x,y,38,38,'#ffd23e');
+const flowers=(l)=>l.map(([x,y,c])=>[0,72,144,216,288].map(a=>el(x+6*Math.cos(a*Math.PI/180),y+6*Math.sin(a*Math.PI/180),4.5,4.5,c)).join('')+el(x,y,3.5,3.5,'#ffd23e')).join('');
+
+const $=i=>document.getElementById(i), wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+// ================= the six scenes =================
+const land=(x='')=>re(-900,-900,2600,1400,'#bfe8f7')+x+pa('M-900 300Q-500 220 -200 285Q0 330 180 262Q300 235 400 270T800 240Q1100 220 1700 300V500H-900z','#a5d86e')+pa('M-900 330Q-400 300 0 335Q220 300 430 328T800 318Q1200 300 1700 335V500H-900z','#6cbf4b');
+const G=(id,inner,o='')=>`<g id="${id}" ${o}>${inner}</g>`;
+const HID='style="opacity:0"';
+const green=mango().replace('#ffab1a','#8fc93a').replace('#f2662b','#5fa832');
+const far=at(-190,330,1,tree('#57b04a','#3b8a3b'))+at(990,325,1.1,tree('#57b04a','#3b8a3b'));
+const bigTree=(o='')=>G('tree',at(560,350,1.45,tree()),o);
+const run=(sel,frames,ms,o={})=>{const e=$('stage').querySelector('.scene:last-child #'+sel);return e&&e.animate(frames,{duration:ms,fill:'forwards',easing:'ease-in-out',...o})};
+const show=(id,ms=1)=>run(id,[{opacity:1}],ms), hide=(id,ms=1)=>run(id,[{opacity:0}],ms);
+const T=(x,y,x2='')=>({transform:`translate(${x}px,${y}px) ${x2}`});
+const walk=(id,from)=>run(id,[T(from,0),T(from*.8,-12),T(from*.6,0),T(from*.4,-12),T(from*.2,0),T(from*.1,-8),T(0,0)],1500,{easing:'linear'});
+const pop=id=>run(id,[{opacity:1,transform:'scale(0)'},{opacity:1,transform:'scale(1.25)'},{opacity:1,transform:'scale(1)'}],700);
+const org=(x,y,o='')=>`style="transform-origin:${x}px ${y}px;${o}"`;
+const streak='M790 90H600q-34 0 -34 -26t28 -22M790 215H640M330 120H120q-28 0 -28 22t24 18M430 250H330';
+const SC=[
+ {art:land(sun(110,85))+far+at(430,360,1.5,tree())+G('raw',at(430,145,2,green),org(430,85,'opacity:0'))+G('ripe',[0,45,90,135,180,225,270,315].map(a=>`<g transform="translate(430 150) rotate(${a})">${ln('M0 -78v-20','#fff',7)}</g>`).join('')+at(430,145,2,mango()),org(430,150,'opacity:0'))+flowers([[90,360,'#fff'],[180,375,'#ff7bac'],[660,365,'#fff'],[720,350,'#ff7bac']]),
+  beats:[()=>pop('raw'),()=>{pop('ripe');hide('raw',400)}]},
+ {art:land(sun(90,75))+far+bigTree()+G('m',at(480,170,.95,mango()),org(480,140))+G('u',G('ua',at(270,375,.95,uma({l:25,r:35})))+G('ub',at(270,375,.95,uma({l:20,r:150})),HID),'style="transform:translate(-900px,0)"')+flowers([[80,365,'#ff7bac'],[700,372,'#fff']]),
+  beats:[()=>walk('u',-560),()=>{show('ub');hide('ua');run('m',['rotate(0)','rotate(22deg)','rotate(-22deg)','rotate(14deg)','rotate(0)'].map(transform=>({transform})),1200)}]},
+ {art:land(sun(90,75))+far+bigTree()+at(480,170,.95,mango())+el(385,378,46,8,'#4c9a35')+G('ua',at(385,378,.68,uma({l:20,r:150})))+G('ub',at(385,378,.68,uma({l:165,r:165,k:1})),HID),
+  beats:[()=>{show('ub');hide('ua');run('ub',[T(0,0),T(0,-62),T(0,0),T(0,-62),T(0,0),T(0,-74),T(0,0)],2100);run('ua',[{opacity:0},{opacity:1}],1,{delay:2100});run('ub',[{opacity:0}],1,{delay:2100})}]},
+ {art:land(at(180,90,.9,cloud('#fff')))+far+bigTree(org(560,350))+G('m',at(480,170,.95,mango()),org(560,350))+G('ua',at(230,378,.92,uma({l:20,r:35})))+G('ub',at(230,378,.92,uma({l:70,r:120,m:'scared'})),HID)+G('wind',ln(streak,'#fff',8),HID)+G('lv',leaf(380,90,20)+leaf(320,190,-30)+leaf(420,300,40)+leaf(520,250,10)+leaf(460,180,-40)+leaf(620,120,70),HID),
+  beats:[()=>{show('ub');hide('ua');run('wind',[{opacity:0,...T(500,0)},{opacity:1,...T(120,0)},{opacity:1,...T(-120,0)},{opacity:0,...T(-600,0)}],2000);const k=['skewX(0)','skewX(9deg)','skewX(4deg)','skewX(11deg)','skewX(0)'].map(transform=>({transform}));run('tree',k,2000);run('m',k,2000);run('lv',[{opacity:0,...T(120,-40)},{opacity:1,...T(0,0)},{opacity:1,...T(-250,60)},{opacity:0,...T(-600,20)}],2200)}]},
+ {art:land(sun(90,75))+far+bigTree()+G('u',G('ua',at(360,378,.95,uma({l:20,r:120})))+G('ub',at(360,378,.95,uma({l:120,r:120})),HID))+G('m',at(480,170,1.05,mango()),org(480,140))+G('lv',leaf(420,150,30)+leaf(540,170,-20)+leaf(470,220,60),HID),
+  beats:[()=>{run('m',['rotate(0)','rotate(25deg)','rotate(-25deg)','rotate(25deg)','rotate(0)'].map(transform=>({transform})),700);run('lv',[{opacity:1,...T(0,0)},{opacity:0,...T(-30,150)}],1500)},
+   ()=>{show('ub');hide('ua');run('u',[T(0,0),T(118,0)],500);run('m',[T(0,0),T(0,112)],650,{easing:'cubic-bezier(.5,0,1,.6)'});run('u',[T(118,0),T(118,-26),T(118,0)],600,{delay:700});run('m',[T(0,112),T(0,86),T(0,112)],600,{delay:700})}]},
+ {art:re(-900,-900,2600,1300,'#ffe9bd')+re(-900,320,2600,200,'#c97b4a')+re(70,60,150,130,'#8fd3ea',8)+ln('M145 60v130M70 125h150','#fff',8)+re(600,70,120,90,'#fff',6)+at(660,125,1.2,mango())+G('pa',at(530,372,1.2,papa({l:20,r:20})))+G('pb',at(530,372,1.2,papa({l:75,r:20})),HID)+G('u',at(270,375,.98,uma({l:15,r:95}))+G('m',at(350,262,1.15,mango()),org(350,262)),'style="transform:translate(-900px,0)"')+G('h',[[420,120,1],[380,80,.7],[590,60,.8]].map(([x,y,s])=>at(x,y,s,pa('M0 18C-34 -8 -18 -30 0 -14C18 -30 34 -8 0 18z','#e3342f'))).join(''),HID),
+  beats:[()=>walk('u',-620),()=>{show('pb');hide('pa');run('m',[T(0,0),T(45,-45),T(72,-24)],900);run('m',[T(72,-24),T(72,-24,'scale(.8)'),T(72,-24,'scale(.55)')],900,{delay:1100});run('h',[{opacity:0,...T(0,50)},{opacity:1,...T(0,0)},{opacity:1,...T(0,-20)}],1400,{delay:900})}]}];
+const setScene=n=>{const old=[...$('stage').children],d=document.createElement('div');d.className='scene';d.innerHTML=`<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${SC[n].art}</svg>`;$('stage').append(d);
+ if(old.length){d.animate([{opacity:0},{opacity:1}],400);setTimeout(()=>old.forEach(o=>o.remove()),420)}};
+
+// ================= the story =================
+const TEXT=[['एक आम था।','आम पका था।'],['उमा आई।','आम ऊपर था।'],['“उछल, उमा, उछल!”'],['तब हवा आई।'],['टप!','आम टपका।'],['उमा आम घर लाई।','“पापा, आम खाओ!”']];
+// other spellings the recogniser may write for the same sound
+const ALSO={'एक':['1','१','ek','इक'],'आम':['aam','am','हम','आँ'],'था':['tha','थे','थी'],'उमा':['uma','ओमा','हुमा'],'घर':['ghar'],'टप':['tap','top','टॉप','टब'],'ऊपर':['upar','उप्पर','पर'],'पापा':['papa'],'तब':['tab','टैब','अब'],'आई':['i','आइ','आयी','ई'],'लाई':['लायी','lie'],'पका':['पक्का','पक'],'उछल':['उछाल','उछलो'],'खाओ':['खावो','खा'],'टपका':['तपका'],'हवा':['hawa']};
+const FOLD={'आ':'ा','इ':'ि','ई':'ि','ी':'ि','उ':'ु','ऊ':'ु','ू':'ु','ए':'े','ऐ':'े','ै':'े','ओ':'ो','औ':'ो','ौ':'ो','ॉ':'ा','ठ':'त','ट':'त','थ':'त','ड':'द','ढ':'द','ध':'द','ख':'क','घ':'ग','छ':'च','झ':'ज','फ':'प','भ':'ब','व':'ब','ण':'न','श':'स','ष':'स'};
+const key=s=>[...s.toLowerCase().normalize('NFD').replace(/[^\u0900-\u0963\u0966-\u096fa-z0-9]/g,'').replace(/[\u093c\u0901\u0902\u094d]/g,'')].map(c=>FOLD[c]||c).join('').replace(/(.)\1+/g,'$1');
+const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(q[j-1]+1,p[j]+1,p[j-1]+(a[i-1]!=b[j-1]));p=q}return p[b.length]};
+const W=[];TEXT.forEach((ss,sc)=>ss.forEach((s,b)=>{const p=s.split(' ');p.forEach((t,j)=>{const bare=t.replace(/[।!,“”]/g,'');W.push({t,bare,k:key(bare),also:(ALSO[bare]||[]).map(key),sc,beat:j==p.length-1?b:-1,endScene:j==p.length-1&&b==ss.length-1})})}));
+const same=(tok,w)=>tok==w.k||w.also.includes(tok)||(w.k.length>2&&tok.length>1&&dist(tok,w.k)<=1);
+// Walk through what was heard, matching it to the words that come next. Returns the next unread word and what was left over.
+const align=(toks,from)=>{let p=from,rest=[];
+ for(let i=0;i<toks.length&&p<W.length;i++){const t=toks[i];
+  if(same(t,W[p])||t==W[p].k+W[p].k){p++;rest=[];continue}
+  if(i+1<toks.length&&t+toks[i+1]==W[p].k){p++;i++;rest=[];continue}
+  let n=0,j='';while(p+n<W.length&&j.length<t.length)j+=W[p+n++].k;
+  if(n>1&&j==t){p+=n;rest=[];continue}
+  // one word misheard in the middle of fluent reading: let it pass
+  if(i+1<toks.length&&p+1<W.length&&same(toks[i+1],W[p+1])&&!(p&&same(t,W[p-1]))){p+=2;i++;rest=[];continue}
+  if(!(p&&same(t,W[p-1])))rest.push(t)}
+ return{p,rest}};
+
+// ================= word strip =================
+const track=$('track');
+track.innerHTML=W.map((w,i)=>`<span class="w" data-i="${i}">${w.t}<i aria-hidden="true">${w.t}</i></span>`).join('');
+const spans=[...track.children];
+const centre=()=>{const s=spans[Math.min(idx,W.length-1)];track.style.transform=`translateX(${$('strip').clientWidth/2-s.offsetLeft-s.offsetWidth/2}px)`};
+const paint=()=>{spans.forEach((s,i)=>{s.classList.toggle('done',i<idx);s.classList.toggle('now',i==idx)})};
+const bounce=()=>spans[idx]?.animate(['translateY(-50%)','translateY(-68%)','translateY(-50%)','translateY(-60%)','translateY(-50%)'].map(transform=>({transform})),700);
+addEventListener('resize',()=>centre());
+
+let idx=0, mode='home', useMic=false, shown=0, beatQ=Promise.resolve(), token=0, slide=0;
+const fillWord=()=>{const w=W[idx],my=token;idx++;paint();clearTimeout(slide);slide=setTimeout(centre,380);
+ if(w.beat>=0)beatQ=beatQ.then(async()=>{if(my!=token)return;if(shown!=w.sc){shown=w.sc;setScene(shown);await wait(350)}if(my!=token)return;
+  SC[w.sc].beats[w.beat]();await wait(w.endScene?2300:1300);if(my!=token)return;
+  if(w.endScene&&w.sc+1<SC.length&&shown==w.sc){shown=w.sc+1;setScene(shown);await wait(250)}})};
+const rewind=()=>{token++;idx=0;shown=0;beatQ=Promise.resolve();setScene(0);paint();centre()};
+const tell=t=>{$('say').textContent=t;$('say').style.display=t?'block':'none'};
+
+// ================= recorder: her voice stays in this window =================
+let ctx=null,stream=null,node=null,rec=null;
+const LEN=2048;
+const newRec=()=>({chunks:[],rms:[],muted:[],ev:[],n:0});
+const now=()=>ctx&&rec?rec.n*LEN/ctx.sampleRate:0;
+let floor=.004,voiced=0,quiet=0,lastVoice=0;
+const openMic=async()=>{
+ stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+ ctx=ctx||new AudioContext();await ctx.resume();
+ const src=ctx.createMediaStreamSource(stream);node=ctx.createScriptProcessor(LEN,1,1);const z=ctx.createGain();z.gain.value=0;
+ src.connect(node);node.connect(z);z.connect(ctx.destination);
+ node.onaudioprocess=e=>{if(!rec||mode!='read')return;const d=e.inputBuffer.getChannelData(0),o=new Int16Array(LEN);let s=0;for(let i=0;i<LEN;i++){s+=d[i]*d[i];o[i]=Math.max(-1,Math.min(1,d[i]))*32767}
+  const r=Math.sqrt(s/LEN);rec.chunks.push(o);rec.rms.push(r);rec.n++;
+  floor=r<floor?floor*.9+r*.1:floor*1.002;const v=r>Math.max(.006,Math.min(.03,floor*3)),dt=LEN/ctx.sampleRate;
+  if(v&&!deaf){voiced+=dt;quiet=0;lastVoice=Date.now();sinceResult+=dt}else quiet+=dt;
+  $('ear').style.setProperty('--v',deaf?1:1+Math.min(.9,r*9));
+ }};
+const closeMic=()=>{stream?.getTracks().forEach(t=>t.stop());stream=null;if(node){node.onaudioprocess=null;node.disconnect();node=null}};
+
+// ================= listening =================
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let sr=null,seen={},deaf=false,viaTrack=true,sinceResult=0,netFails=0,anyResult=false;
+const toksOf=s=>s.split(/[\s,.।!?|-]+/).map(key).filter(Boolean);
+const consume=()=>{for(const b of Object.values(seen)){b.skip=b.len;b.from=idx;b.moved=false;b.hit=true}};
+const onResult=e=>{anyResult=true;sinceResult=0;netFails=0;if(mode!='read')return;
+ for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i],b=seen[i]??={from:idx,skip:0,len:0,moved:false,hit:false,shut:false};
+  if(b.shut)continue;
+  const alts=[...r].map(a=>({raw:a.transcript,k:toksOf(a.transcript)}));b.len=alts[0].k.length;
+  if(deaf){b.skip=b.len;b.from=idx;if(r.isFinal)b.shut=true;continue}
+  if(helping){if(b.len>b.skip)heardAny=true;b.skip=b.len;b.from=idx;continue}
+  let best=null;for(const a of alts){const g=align(a.k.slice(b.skip),b.from);g.raw=a.raw;g.n=a.k.length-b.skip;if(!best||g.p>best.p)best=g}
+  if(best.p>idx){while(idx<best.p&&idx<W.length)pass('voice');b.moved=true;if(idx>=W.length)return}
+  if(r.isFinal){b.shut=true;if(best.n>0&&best.p>=idx&&best.rest.length&&idx<W.length)miss(best.raw)}
+ }};
+const listen=()=>{if(!SR||!useMic||mode!='read')return;seen={};sr=new SR();const me=sr;sr.lang='hi-IN';sr.continuous=true;sr.interimResults=true;sr.maxAlternatives=5;
+ sr.onresult=e=>{if(me==sr)onResult(e)};
+ sr.onerror=e=>{if(me!=sr)return;if(e.error=='no-speech'||e.error=='aborted')return;
+  if(viaTrack&&e.error!='network'){viaTrack=false;return}
+  if(e.error=='not-allowed'||e.error=='service-not-allowed'||e.error=='language-not-supported'){sr=null;keysOnly('Chrome is not letting the game recognise speech ('+e.error+'). Press Space each time she reads a word.')}
+  else if(++netFails>=3)tell('The online speech service is not answering. Check the internet, or press Space each time she reads a word.')};
+ sr.onend=()=>{if(me==sr&&mode=='read')setTimeout(()=>{if(me==sr&&mode=='read')listen()},netFails?1500:120)};
+ try{const t=stream?.getAudioTracks()[0];viaTrack&&t?sr.start(t):sr.start()}catch(x){if(viaTrack){viaTrack=false;setTimeout(()=>{if(me==sr)listen()},200)}else keysOnly('Speech recognition could not start. Press Space each time she reads a word.')}};
+const stopListening=()=>{const s=sr;sr=null;try{s?.abort()}catch{}};
+const keysOnly=m=>{$('ear').classList.add('off');tell(m)};
+
+// ================= reading =================
+let stats=[],helping=false,heardAny=false,lastMove=0,endHelp=null;
+const mark=type=>rec?.ev.push({t:now(),type,i:idx});
+const pass=how=>{if(mode!='read'||idx>=W.length)return;mark(how);stats[idx].how=how;lastMove=Date.now();if($('say').dataset.k!='keep')tell('');fillWord();if(idx>=W.length)finish()};
+const miss=raw=>{mark('miss');stats[idx].heard.push(raw.trim());lastMove=Date.now();if(stats[idx].heard.length>=2)help();else bounce()};
+const speak=t=>new Promise(done=>{if(!window.speechSynthesis)return done();const u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';u.rate=.75;const v=speechSynthesis.getVoices().find(v=>/^hi/i.test(v.lang));if(v)u.voice=v;const end=()=>{clearTimeout(c);done()},c=setTimeout(end,3500);u.onend=u.onerror=end;speechSynthesis.cancel();speechSynthesis.speak(u);window._u=u});
+// Say the word, let her repeat it, then move on whatever is heard.
+const help=async()=>{if(helping||mode!='read')return;helping=true;const my=token,i=idx;let cut=false;endHelp=()=>{cut=true};stats[i].helped=true;
+ deaf=true;const a=now();bounce();await speak(W[i].bare);await wait(350);if(my!=token)return;rec?.muted.push([a,now()]);deaf=false;consume();
+ heardAny=false;voiced=0;quiet=0;const t0=Date.now();
+ while(!cut&&my==token&&Date.now()-t0<6000){await wait(100);if((voiced>.18&&quiet>.45)||(heardAny&&(quiet>.45||!stream)))break}
+ if(my!=token)return;helping=false;endHelp=null;pass('help');consume()};
+setInterval(()=>{if(mode!='read')return;const q=Date.now()-Math.max(lastMove,lastVoice);if(!helping&&q>8000){bounce();lastMove=Date.now()}
+ if(useMic&&sr&&sinceResult>(viaTrack?5:10)){sinceResult=0;if(viaTrack){viaTrack=false;stopListening();listen()}else if(!anyResult){tell('The microphone hears sound, but no words are coming back. Press Space each time she reads a word.')}}},500);
+
+const start=async mic=>{$('homenote').style.fontWeight='';$('play').disabled=true;useMic=mic;$('ear').classList.remove('off');tell('');
+ stats=W.map(()=>({how:'',heard:[],helped:false}));film=null;rec=null;helping=false;deaf=false;
+ if(mic){try{await openMic();rec=newRec()}catch(e){$('play').disabled=false;$('homenote').textContent='The microphone could not be opened ('+e.name+'). Allow it for this page from the icon in the address bar and try again, or play without it.';return}}
+ $('play').disabled=false;document.activeElement?.blur();$('home').classList.remove('on');$('fin').classList.remove('on');$('ear').style.display=mic?'grid':'none';
+ rewind();mode='read';lastMove=lastVoice=Date.now();sinceResult=0;anyResult=false;netFails=0;
+ if(mic){if(SR)listen();else keysOnly('This browser cannot recognise speech. Use Chrome, or press Space each time she reads a word.')}};
+
+const finish=async()=>{const my=token;await wait(900);stopListening();mode='wait';closeMic();$('ear').style.display='none';tell('');await beatQ;if(my!=token)return;await wait(500);
+ try{film=rec&&makeFilm()}catch(e){console.error(e);film=null}
+ let hard=W.filter((w,i)=>stats[i].helped).map(w=>w.bare);hard=[...new Set(hard)];try{localStorage.setItem('uma-practice-day1',JSON.stringify(hard))}catch{}
+ $('prac').textContent=hard.length?'Words to practise together:':'';$('chips').innerHTML=hard.map(w=>`<span>${w}</span>`).join('');
+ $('log').innerHTML='<tr><th>Word</th><th>Filled by</th><th>Heard instead</th></tr>';W.forEach((w,i)=>{const r=$('log').insertRow();r.insertCell().textContent=w.bare;r.insertCell().textContent={voice:'her voice',key:'Space',help:'help'}[stats[i].how]||'';r.insertCell().textContent=stats[i].heard.join(' / ')});
+ $('again').hidden=$('save').hidden=!film;
+ if(film)showFilm();else $('fin').classList.add('on')};
+
+// ================= her film =================
+let film=null,playing=null;
+// Find the stretches where she spoke, keep the ones that filled words, and join them without the long pauses.
+const makeFilm=()=>{const sr8=ctx.sampleRate,dt=LEN/sr8,v=rec.rms.slice();rec.muted.forEach(([a,b])=>{for(let i=Math.floor(a/dt);i<=Math.ceil((b+.15)/dt)&&i<v.length;i++)v[i]=0});
+ const so=v.filter(x=>x).sort((a,b)=>a-b);if(!so.length)return null;const q=f=>so[Math.floor(f*(so.length-1))];const th=Math.min(Math.max(.005,q(.2)*3),Math.max(.003,q(.95)*.3));
+ let P=[];v.forEach((x,i)=>{if(x<=th)return;const l=P[P.length-1];if(l&&i*dt-l.e<.7)l.e=(i+1)*dt;else P.push({s:i*dt,e:(i+1)*dt,w:[],bad:false})});
+ P=P.filter(p=>p.e-p.s>.12);
+ const at=t=>{let r=null;for(const p of P)if(p.s<t)r=p;return r};
+ const lone=[];rec.ev.forEach(e=>{const lag=e.type=='voice'?.5:.12,p=at(e.t-lag);if(e.type=='miss'){if(p)p.bad=true;return}
+  if(p&&e.t-p.e<4)p.w.push({i:e.i,o:Math.max(0,Math.min(p.e-p.s,e.t-lag-p.s))});else lone.push({s:e.t,e:e.t,w:[{i:e.i,o:0}],mute:true})});
+ const okT=rec.ev.filter(e=>e.type!='miss').map(e=>e.t);
+ const keep=[...P.filter(p=>p.w.length||(!p.bad&&okT.some(t=>t>p.e&&t<p.e+1.2))),...lone].sort((a,b)=>a.s-b.s);
+ if(!keep.some(p=>!p.mute))return null;
+ const all=new Float32Array(rec.n*LEN);rec.chunks.forEach((c,i)=>{for(let j=0;j<LEN;j++)all[i*LEN+j]=c[j]/32768});
+ const parts=[],cue=[];let t=.6;
+ for(const p of keep){if(p.mute){p.w.forEach(w=>cue.push({i:w.i,t}));t+=.6}else{const a=Math.max(0,Math.floor((p.s-.15)*sr8)),b=Math.min(all.length,Math.floor((p.e+.2)*sr8)),d=all.slice(a,b),f=Math.floor(.02*sr8);let pk=0;for(const x of d)pk=Math.max(pk,Math.abs(x));const g=Math.min(6,.8/(pk||1));for(let i=0;i<d.length;i++)d[i]*=g*Math.min(1,i/f,(d.length-i)/f);
+   parts.push([Math.floor(t*sr8),d]);p.w.forEach(w=>cue.push({i:w.i,t:t+.15+w.o}));t+=d.length/sr8}
+  const last=p.w[p.w.length-1];t+=last&&W[last.i].endScene?1.9:last&&W[last.i].beat>=0?.7:.1}
+ const buf=ctx.createBuffer(1,Math.ceil((t+.5)*sr8),sr8),ch=buf.getChannelData(0);parts.forEach(([o,d])=>{for(let i=0;i<d.length&&o+i<ch.length;i++)ch[o+i]+=d[i]});
+ cue.sort((a,b)=>a.i-b.i);for(let i=1;i<cue.length;i++)cue[i].t=Math.max(cue[i].t,cue[i-1].t+.08);
+ return{buf,cue,len:t}};
+const showFilm=async()=>{$('fin').classList.remove('on');mode='film';rewind();const my=token;await ctx.resume();await wait(700);if(my!=token)return;
+ const s=ctx.createBufferSource();s.buffer=film.buf;s.connect(ctx.destination);const t0=ctx.currentTime+.05;s.start(t0);playing=s;let c=0;
+ while(my==token&&(c<film.cue.length||ctx.currentTime-t0<film.len)){while(c<film.cue.length&&ctx.currentTime-t0>=film.cue[c].t){fillWord();c++}await wait(30)}
+ if(my!=token)return;await beatQ;await wait(700);if(my==token){mode='end';$('fin').classList.add('on')}};
+const wav=b=>{const d=b.getChannelData(0),v=new DataView(new ArrayBuffer(44+d.length*2)),s=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0))),r=b.sampleRate;s(0,'RIFF');v.setUint32(4,36+d.length*2,true);s(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,r,true);v.setUint32(28,r*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);s(36,'data');v.setUint32(40,d.length*2,true);d.forEach((x,i)=>v.setInt16(44+i*2,Math.max(-1,Math.min(1,x))*32767,true));return new Blob([v],{type:'audio/wav'})};
+
+// ================= controls =================
+$('play').onclick=()=>start(true);$('nomic').onclick=()=>start(false);
+$('again').onclick=()=>showFilm();$('replay').onclick=()=>start(useMic);
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(wav(film.buf));a.download='uma-ka-aam-her-voice.wav';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('copy').onclick=async()=>{const t=[...$('log').rows].map(r=>[...r.cells].map(c=>c.textContent).join('\t')).join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Select the list and press Ctrl+C'}};
+addEventListener('keydown',e=>{if(mode!='read'||e.code!='Space')return;e.preventDefault();if(e.repeat)return;if(helping){endHelp?.();return}pass('key');consume()});
+track.onclick=e=>{if(mode=='read'&&e.target.closest('.w')?.dataset.i==idx)help()};
+window.speechSynthesis?.getVoices();
+setScene(0);paint();centre();document.fonts?.ready.then(centre);
+if(!SR)$('homenote').textContent='For parents: this browser cannot recognise speech. Please open this file in Chrome, or play without the microphone.';
+window.__t={align,toksOf,W,get idx(){return idx},get mode(){return mode},get film(){return film},get stats(){return stats}};
+}
+</script></body></html>

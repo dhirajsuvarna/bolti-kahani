@@ -1,0 +1,170 @@
+{
+ "day": 1,
+ "title": "उमा का आम",
+ "newSigns": "ा",
+ "color": "#ffd45c",
+ "cover": "art/scenes/day-01-scene-2.svg",
+ "pictureWords": [
+  {
+   "word": "आम",
+   "icon": "art/icons/mango.svg"
+  },
+  {
+   "word": "घर",
+   "icon": "art/icons/house.svg"
+  },
+  {
+   "word": "हवा",
+   "icon": "art/icons/wind.svg"
+  },
+  {
+   "word": "उमा",
+   "icon": "art/icons/uma.svg"
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "art": "art/scenes/day-01-scene-1.svg",
+   "artKey": "a1",
+   "sentences": [
+    {
+     "text": "एक आम था।",
+     "words": [
+      "एक",
+      "आम",
+      "था"
+     ],
+     "animation": "A green mango pops out on the tree"
+    },
+    {
+     "text": "आम पका था।",
+     "words": [
+      "आम",
+      "पका",
+      "था"
+     ],
+     "animation": "The mango turns ripe and shines"
+    }
+   ],
+   "roman": "ek aam thaa. aam pakaa thaa.",
+   "english": "There was a mango. The mango was ripe."
+  },
+  {
+   "scene": 2,
+   "art": "art/scenes/day-01-scene-2.svg",
+   "artKey": "a2",
+   "sentences": [
+    {
+     "text": "उमा आई।",
+     "words": [
+      "उमा",
+      "आई"
+     ],
+     "animation": "Uma walks in from the left"
+    },
+    {
+     "text": "आम ऊपर था।",
+     "words": [
+      "आम",
+      "ऊपर",
+      "था"
+     ],
+     "animation": "She looks up and points; the mango sways out of reach"
+    }
+   ],
+   "roman": "umaa aaee. aam oopar thaa.",
+   "english": "Uma came. The mango was high up."
+  },
+  {
+   "scene": 3,
+   "art": "art/scenes/day-01-scene-3.svg",
+   "artKey": "a3",
+   "sentences": [
+    {
+     "text": "“उछल, उमा, उछल!”",
+     "words": [
+      "उछल",
+      "उमा",
+      "उछल"
+     ],
+     "animation": "Uma jumps three times and just misses the mango"
+    }
+   ],
+   "roman": "uchhal, umaa, uchhal!",
+   "english": "Jump, Uma, jump!"
+  },
+  {
+   "scene": 4,
+   "art": "art/scenes/day-01-scene-4.svg",
+   "artKey": "a4",
+   "sentences": [
+    {
+     "text": "तब हवा आई।",
+     "words": [
+      "तब",
+      "हवा",
+      "आई"
+     ],
+     "animation": "Wind lines sweep across; the tree leans, leaves fly, Uma braces"
+    }
+   ],
+   "roman": "tab havaa aaee.",
+   "english": "Then the wind came."
+  },
+  {
+   "scene": 5,
+   "art": "art/scenes/day-01-scene-5.svg",
+   "artKey": "a5",
+   "sentences": [
+    {
+     "text": "टप!",
+     "words": [
+      "टप"
+     ],
+     "animation": "The mango stem snaps and the mango shakes"
+    },
+    {
+     "text": "आम टपका।",
+     "words": [
+      "आम",
+      "टपका"
+     ],
+     "animation": "The mango drops into Uma's hands"
+    }
+   ],
+   "roman": "tap! aam tapkaa.",
+   "english": "Plop! The mango dropped."
+  },
+  {
+   "scene": 6,
+   "art": "art/scenes/day-01-scene-6.svg",
+   "artKey": "a6",
+   "sentences": [
+    {
+     "text": "उमा आम घर लाई।",
+     "words": [
+      "उमा",
+      "आम",
+      "घर",
+      "लाई"
+     ],
+     "animation": "Uma walks indoors carrying the mango"
+    },
+    {
+     "text": "“पापा, आम खाओ!”",
+     "words": [
+      "पापा",
+      "आम",
+      "खाओ"
+     ],
+     "animation": "She gives it to Papa; hearts float up"
+    }
+   ],
+   "roman": "umaa aam ghar laaee. paapaa, aam khaao!",
+   "english": "Uma brought the mango home. Papa, eat the mango!"
+  }
+ ],
+ "parentQuestion": "Why couldn't Uma reach the mango? Who helped her?",
+ "wordCount": 27
+}
