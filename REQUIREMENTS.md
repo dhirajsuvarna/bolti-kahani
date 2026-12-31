@@ -86,7 +86,7 @@ Never put a service key in the web page.
 | Is the site only for your family, or for other children too? | Only your family, at an unlisted address |
 | Which device will she use? | Windows computer with Chrome |
 | Would you record the help words in your own voice? | Use the browser's Hindi voice |
-| Where should it be hosted, and do you have a web address? | A free static host, chosen in milestone 2 |
+| Where should it be hosted, and do you have a web address? | GitHub Pages, at https://dhirajsuvarna.github.io/bolti-kahani/ |
 | Should finished days lock the next ones? | Yes, with a parent override |
 
 ## 11. Build order

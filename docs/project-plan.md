@@ -13,10 +13,10 @@ Agreed with the owner on 31 December 2026. This file is the source of truth for 
 | # | Milestone | Status |
 | --- | --- | --- |
 | 0 | Git and voice trial | In progress |
-| 1 | Running locally | Not started |
-| 2 | In the cloud | Not started |
-| 3 | Days 1 to 3 | Not started |
-| 4 | Practice and parent area | Not started |
+| 1 | Running locally | Built, waiting for the real-voice test |
+| 2 | In the cloud | Published, waiting for a microphone test by the owner |
+| 3 | Days 1 to 3 | Built, waiting for the owner to try it |
+| 4 | Practice and parent area | Built, waiting for the owner to try it |
 | 5 | Days 4 to 8 | Not started |
 | 6 | Days 9 to 15 | Not started |
 | 7 | Birthday ending and polish | Not started |
@@ -49,11 +49,13 @@ Her recordings and the list of what the microphone heard stay out of git.
 
 ## Milestone 2: In the cloud
 
-- [ ] Choose a host with the owner
-- [ ] Serve the game over HTTPS at an unlisted address
-- [ ] Show the privacy note before the microphone starts
-- [ ] Include the font in the game instead of loading it from Google
-- [ ] Update the site automatically, only when every check passes
+- [ ] Owner confirms the host: GitHub Pages, chosen because it is free and needs no new account
+- [x] Serve the game over HTTPS at https://dhirajsuvarna.github.io/bolti-kahani/ (search engines are asked not to list it)
+- [x] Show the privacy note before the microphone starts
+- [x] Include the font in the game instead of loading it from Google
+- [x] Update the site automatically, only when every check passes
+
+- [ ] Owner reads Day 1 with the microphone from the web address
 
 **Done when:** Day 1 works with the microphone from its web address on the family's computer.
 
@@ -68,8 +70,8 @@ Her recordings and the list of what the microphone heard stay out of git.
 
 ## Milestone 4: Practice and parent area
 
-- [ ] Practice round for words that needed help
-- [ ] Parent area behind a simple check: progress, what the microphone heard, delete everything, play without the microphone
+- [x] Practice round for words that needed help
+- [x] Parent area behind a simple check: progress, what the microphone heard, delete everything, play without the microphone
 
 **Done when:** help words from one day come back for practice, and a parent can delete everything.
 

@@ -76,3 +76,23 @@ td, th { padding: 3px 10px 3px 0; text-align: left; border-bottom: 1px solid #e6
 .picture { display: grid; justify-items: center; background: #fff; border-radius: 22px; padding: 8px 16px 2px; font-size: clamp(24px, 4.5vh, 34px); font-weight: 800; line-height: 1.5; }
 .picture img { width: clamp(64px, 13vh, 110px); height: clamp(64px, 13vh, 110px); }
 .card.intro h1 { font-size: clamp(40px, 9vh, 84px); }
+
+.switch { background: #fff; border-radius: 16px; padding: 8px 16px; cursor: pointer; }
+.switch input { width: 20px; height: 20px; vertical-align: -4px; accent-color: var(--hot); }
+.switch [lang="hi"] { font-weight: 800; }
+.card.parent { background: #f4efe6; }
+.gate { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; font-size: 24px; }
+.gate input { width: 4em; font: inherit; padding: 6px 12px; border: 3px solid var(--ink); border-radius: 12px; text-align: center; }
+.panel { width: min(760px, 92vw); text-align: left; }
+.panel h2, .panel h3 { margin: 0; line-height: 1.3; }
+.panel h2 { font-size: 30px; } .panel h3 { font-size: 20px; margin-bottom: 6px; }
+.panel section { background: #fff; border-radius: 18px; padding: 14px 20px; margin-top: 14px; }
+.panel p { margin: 4px 0; }
+.panel .alt { background: #ffd45c; }
+.panel .alt.danger { background: #a8321a; color: #fff; }
+.panel .chips { justify-content: flex-start; font-size: 24px; margin-bottom: 6px; } .panel .chips span { background: #f4efe6; }
+.panel .switch { display: block; padding: 0; }
+.panel details { width: 100%; padding: 4px 0 8px; }
+.day { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.days { list-style: none; margin: 0; padding: 0; } .days li { border-top: 1px solid #e6dcd3; padding: 8px 0; }
+.state { font-size: 15px; color: #6b5a4c; }

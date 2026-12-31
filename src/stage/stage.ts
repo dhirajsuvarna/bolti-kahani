@@ -1,6 +1,7 @@
 // Shows a story's scenes. Each finished sentence plays its animation; animations queue and never hold up reading.
 import { artUrl, type Story, type Word } from '../story';
 import { choreography, stillPictures, type Choreography } from './choreography';
+import { practiceMoves, practicePicture } from './practice-scene';
 import { Scene } from './scene';
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -16,14 +17,23 @@ export class Stage {
 
   constructor(private box: HTMLElement) {}
 
+  /** Fetches a story's pictures. Nothing changes on the stage until `rewind`. */
   async load(story: Story, words: Word[]): Promise<void> {
-    this.pictures = await Promise.all(story.scenes.map(async (s) => {
+    const pictures = await Promise.all(story.scenes.map(async (s) => {
       const answer = await fetch(artUrl(s.art));
       if (!answer.ok) throw new Error(`Could not load ${s.art}`);
       return answer.text();
     }));
+    this.pictures = pictures;
     this.words = words;
     this.moves = choreography[story.day] ?? stillPictures;
+    this.rewind();
+  }
+
+  loadPractice(words: Word[]): void {
+    this.pictures = [practicePicture];
+    this.words = words;
+    this.moves = { 0: practiceMoves(words.length) };
     this.rewind();
   }
 

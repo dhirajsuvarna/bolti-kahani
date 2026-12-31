@@ -7,7 +7,7 @@ import { Recorder } from './listen/recorder';
 import { say } from './listen/say';
 import { Reader, type WordResult } from './reader';
 import type { Stage } from './stage/stage';
-import type { Word } from './story';
+import { makeWord, type Word } from './story';
 import type { Strip } from './strip';
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -57,6 +57,16 @@ export const readWords = (words: Word[], view: View, recorder: Recorder | null, 
   });
   const mine = reader!;
   return reading.then((finished) => { stop(); return finished && !signal.aborted ? mine.results : null; });
+};
+
+/** Reads a few words from earlier days, with Uma cheering. */
+export const playPractice = async (bare: string[], stage: Stage, strip: Strip, recorder: Recorder | null, signal: AbortSignal): Promise<WordResult[] | null> => {
+  const words = bare.map((word, i) => makeWord(word, word, { finishes: i }));
+  stage.loadPractice(words);
+  strip.load(words);
+  const results = await readWords(words, { stage, strip }, recorder, signal);
+  if (results) await stage.settled();
+  return signal.aborted ? null : results;
 };
 
 export interface StoryResult { results: WordResult[]; film: Film | null }

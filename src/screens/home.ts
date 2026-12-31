@@ -5,7 +5,7 @@ import { artUrl, days, storyOf } from '../story';
 import { showScreen } from './screen';
 
 /** The path through all the days. Titles stay hidden until a day opens, since they use letters she has not met yet. */
-export const showHome = (open: (day: number) => void): void => {
+export const showHome = (open: (day: number) => void, parents: () => void): void => {
   const next = days.find((d) => isOpen(d.day) && !isFinished(d.day) && isAnimated(d.day))?.day;
   const stops = days.map(({ day, title }) => {
     const ready = isOpen(day) && isAnimated(day);
@@ -20,5 +20,5 @@ export const showHome = (open: (day: number) => void): void => {
     button.style.setProperty('--colour', look.color);
     return h('li', {}, button, h('span', { className: 'title', lang: 'hi' }, ready ? title : ''));
   });
-  showScreen('home', h('h1', { lang: 'hi' }, 'उमा'), h('ol', { className: 'path' }, ...stops));
+  showScreen('home', h('h1', { lang: 'hi' }, 'उमा'), h('ol', { className: 'path' }, ...stops), h('button', { className: 'alt', type: 'button', onclick: parents }, 'For parents'));
 };
