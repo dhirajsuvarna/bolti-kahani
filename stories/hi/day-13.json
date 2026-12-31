@@ -1,0 +1,283 @@
+{
+ "day": 13,
+ "title": "चाँद और पतंग",
+ "newSigns": "ं ँ",
+ "color": "#8c9be8",
+ "cover": "art/scenes/hi/day-13-scene-2.svg",
+ "pictureWords": [
+  {
+   "word": "चाँद",
+   "icon": "art/icons/moon.svg"
+  },
+  {
+   "word": "पतंग",
+   "icon": "art/icons/kite.svg"
+  },
+  {
+   "word": "बंदर",
+   "icon": "art/icons/monkey.svg"
+  },
+  {
+   "word": "माँ",
+   "icon": "art/icons/maa.svg"
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "art": "art/scenes/hi/day-13-scene-1.svg",
+   "artKey": "m1",
+   "sentences": [
+    {
+     "text": "शाम हो गई थी।",
+     "words": [
+      "शाम",
+      "हो",
+      "गई",
+      "थी"
+     ],
+     "animation": "The sky fades from orange to blue"
+    },
+    {
+     "text": "उमा और माँ छत पर थीं।",
+     "words": [
+      "उमा",
+      "और",
+      "माँ",
+      "छत",
+      "पर",
+      "थीं"
+     ],
+     "animation": "Uma and Ma step out on the roof"
+    },
+    {
+     "text": "आसमान में चाँद चमक रहा था।",
+     "words": [
+      "आसमान",
+      "में",
+      "चाँद",
+      "चमक",
+      "रहा",
+      "था"
+     ],
+     "animation": "The moon glows brighter"
+    }
+   ],
+   "roman": "shaam ho gaee thee. umaa aur maan chhat par theen. aasmaan mein chaand chamak rahaa thaa.",
+   "english": "It was evening. Uma and Ma were on the roof. The moon was shining in the sky."
+  },
+  {
+   "scene": 2,
+   "art": "art/scenes/hi/day-13-scene-2.svg",
+   "artKey": "m2",
+   "sentences": [
+    {
+     "text": "उमा बोली, “माँ, मैं चाँद को छू लूँ?”",
+     "words": [
+      "उमा",
+      "बोली",
+      "माँ",
+      "मैं",
+      "चाँद",
+      "को",
+      "छू",
+      "लूँ"
+     ],
+     "animation": "Uma reaches up towards the moon on tiptoe"
+    },
+    {
+     "text": "माँ हँसकर बोलीं, “चाँद तो बहुत दूर है!”",
+     "words": [
+      "माँ",
+      "हँसकर",
+      "बोलीं",
+      "चाँद",
+      "तो",
+      "बहुत",
+      "दूर",
+      "है"
+     ],
+     "animation": "Ma laughs and the moon slides farther away"
+    }
+   ],
+   "roman": "umaa bolee, maan, main chaand ko chhoo loon? maan hanskar boleen, chaand to bahut door hai!",
+   "english": "Uma said, Ma, may I touch the moon? Ma laughed and said, The moon is very far away!"
+  },
+  {
+   "scene": 3,
+   "art": "art/scenes/hi/day-13-scene-3.svg",
+   "artKey": "m3",
+   "sentences": [
+    {
+     "text": "उमा अपनी पतंग ले आई।",
+     "words": [
+      "उमा",
+      "अपनी",
+      "पतंग",
+      "ले",
+      "आई"
+     ],
+     "animation": "Uma runs in with her kite"
+    },
+    {
+     "text": "पतंग में पाँच रंग थे।",
+     "words": [
+      "पतंग",
+      "में",
+      "पाँच",
+      "रंग",
+      "थे"
+     ],
+     "animation": "Its five colours light up one by one"
+    },
+    {
+     "text": "हवा भी तेज थी।",
+     "words": [
+      "हवा",
+      "भी",
+      "तेज",
+      "थी"
+     ],
+     "animation": "Wind lines blow and the kite tugs"
+    }
+   ],
+   "roman": "umaa apnee patang le aaee. patang mein paanch rang the. havaa bhee tez thee.",
+   "english": "Uma brought her kite. The kite had five colours. The wind was strong too."
+  },
+  {
+   "scene": 4,
+   "art": "art/scenes/hi/day-13-scene-4.svg",
+   "artKey": "m4",
+   "sentences": [
+    {
+     "text": "पतंग ऊँची गई, और ऊँची!",
+     "words": [
+      "पतंग",
+      "ऊँची",
+      "गई",
+      "और",
+      "ऊँची"
+     ],
+     "animation": "The kite climbs higher and higher"
+    },
+    {
+     "text": "एक बंदर भी देखने आ गया।",
+     "words": [
+      "एक",
+      "बंदर",
+      "भी",
+      "देखने",
+      "आ",
+      "गया"
+     ],
+     "animation": "A monkey climbs onto the roof and looks up"
+    },
+    {
+     "text": "“चाँद तक जाओ, पतंग!”",
+     "words": [
+      "चाँद",
+      "तक",
+      "जाओ",
+      "पतंग"
+     ],
+     "animation": "The kite heads for the moon"
+    }
+   ],
+   "roman": "patang oonchee gaee, aur oonchee! ek bandar bhee dekhne aa gayaa. chaand tak jaao, patang!",
+   "english": "The kite went high, and higher! A monkey came to watch too. Go up to the moon, kite!"
+  },
+  {
+   "scene": 5,
+   "art": "art/scenes/hi/day-13-scene-5.svg",
+   "artKey": "m5",
+   "sentences": [
+    {
+     "text": "अचानक पतंग की डोर टूट गई!",
+     "words": [
+      "अचानक",
+      "पतंग",
+      "की",
+      "डोर",
+      "टूट",
+      "गई"
+     ],
+     "animation": "The string snaps"
+    },
+    {
+     "text": "पतंग बादलों के पार चली गई।",
+     "words": [
+      "पतंग",
+      "बादलों",
+      "के",
+      "पार",
+      "चली",
+      "गई"
+     ],
+     "animation": "The kite drifts away behind the clouds"
+    },
+    {
+     "text": "उमा की आँखों में आँसू आ गए।",
+     "words": [
+      "उमा",
+      "की",
+      "आँखों",
+      "में",
+      "आँसू",
+      "आ",
+      "गए"
+     ],
+     "animation": "A tear rolls down Uma's cheek"
+    }
+   ],
+   "roman": "achaanak patang kee dor toot gaee! patang baadalon ke paar chalee gaee. umaa kee aankhon mein aansoo aa gaye.",
+   "english": "Suddenly the kite's string broke! The kite went beyond the clouds. Tears came to Uma's eyes."
+  },
+  {
+   "scene": 6,
+   "art": "art/scenes/hi/day-13-scene-6.svg",
+   "artKey": "m6",
+   "sentences": [
+    {
+     "text": "माँ बोलीं, “ऊपर देखो!”",
+     "words": [
+      "माँ",
+      "बोलीं",
+      "ऊपर",
+      "देखो"
+     ],
+     "animation": "Ma points to the sky"
+    },
+    {
+     "text": "चाँद के पास एक रंगीन तारा था।",
+     "words": [
+      "चाँद",
+      "के",
+      "पास",
+      "एक",
+      "रंगीन",
+      "तारा",
+      "था"
+     ],
+     "animation": "A colourful star twinkles beside the moon"
+    },
+    {
+     "text": "“मेरी पतंग चाँद के घर पहुँच गई!”",
+     "words": [
+      "मेरी",
+      "पतंग",
+      "चाँद",
+      "के",
+      "घर",
+      "पहुँच",
+      "गई"
+     ],
+     "animation": "The star turns into the kite for a moment and Uma cheers"
+    }
+   ],
+   "roman": "maan boleen, oopar dekho! chaand ke paas ek rangeen taaraa thaa. meree patang chaand ke ghar pahunch gaee!",
+   "english": "Ma said, Look up! There was a colourful star near the moon. My kite has reached the moon's house!"
+  }
+ ],
+ "parentQuestion": "Where did the kite go? What was the colourful star?",
+ "wordCount": 98
+}

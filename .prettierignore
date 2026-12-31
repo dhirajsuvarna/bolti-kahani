@@ -1,0 +1,12 @@
+art/
+stories/
+prototype/
+docs/
+dist/
+.shots/
+*.md
+*.html
+package-lock.json
+test-results/
+playwright-report/
+.test-strength/

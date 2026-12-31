@@ -1,0 +1,86 @@
+[
+  ["src/reading/matching.ts", "ट: 'त'", "ट: 'ट'", "matching: hard and soft t no longer equal"],
+  [
+    "src/reading/matching.ts",
+    "distance(token, w.key) <= 1",
+    "distance(token, w.key) <= 3",
+    "matching: far too lenient"
+  ],
+  ["src/reading/matching.ts", "w.key.length > 2 && ", "", "matching: short words match loosely"],
+  ["src/reading/matching.ts", "n > 1 && joined === t", "false", "matching: joined words not accepted"],
+  ["src/reading/matching.ts", "if (!repeat) rest.push(t)", "rest.push(t)", "matching: a repeat counts as a miss"],
+  ["src/reading/matching.ts", "ळ: 'ल'", "ळ: 'ळ'", "matching: the second Kannada l not equal"],
+  ["src/reading/phrases.ts", "if (b.shut) return nothing;", "", "phrases: a finished phrase is counted again"],
+  [
+    "src/reading/phrases.ts",
+    "phrase.final && best.count > 0",
+    "best.count > 0",
+    "phrases: a miss before she finishes speaking"
+  ],
+  ["src/reading/phrases.ts", "best.next >= index", "true", "phrases: words from before count as a miss"],
+  ["src/reading/phrases.ts", "a.next > best.next", "false", "phrases: other alternatives ignored"],
+  ["src/reading/reader.ts", "const TRIES = 2", "const TRIES = 3", "reader: help only after three misses"],
+  [
+    "src/reading/reader.ts",
+    "const REPEAT_LIMIT = 6000",
+    "const REPEAT_LIMIT = 9000",
+    "reader: waits too long after helping"
+  ],
+  ["src/reading/reader.ts", "recorder?.mute(from);", "", "reader: the game's voice left in the film"],
+  [
+    "src/reading/reader.ts",
+    "this.spokeAfterHelp = false;\n    this.voiced",
+    "this.voiced",
+    "reader: takes its own voice for her repeating the word"
+  ],
+  ["src/reading/reader.ts", "this.results[this.index].helped = true;", "", "reader: help words not remembered"],
+  ["src/reading/reader.ts", "voice && !this.speaking", "voice", "reader: the game's voice counted as hers"],
+  ["src/film/make-film.ts", "loud[i] = 0", "loud[i] += 0", "film: the game's voice kept"],
+  ["src/film/make-film.ts", "if (s) s.missed = true;", "", "film: missed tries kept"],
+  ["src/film/make-film.ts", "word?.endsScene ? 1.9", "word?.endsScene ? 0.1", "film: no time for the end of a scene"],
+  [
+    "src/speech/recogniser.ts",
+    "if (me === this.current) this.listen();\n          },\n          this.networkFailures",
+    "if (me !== this.current) this.listen();\n          },\n          this.networkFailures",
+    "recogniser: never restarts after a pause"
+  ],
+  ["src/speech/recogniser.ts", "me.lang = this.language", "me.lang = 'en-US'", "recogniser: the wrong language"],
+  [
+    "src/speech/recogniser.ts",
+    "this.networkFailures === 3",
+    "this.networkFailures === 300",
+    "recogniser: never reports being offline"
+  ],
+  [
+    "src/speech/recogniser.ts",
+    "this.useTrack && error !== 'network'",
+    "false",
+    "recogniser: no fallback from the recorded track"
+  ],
+  [
+    "src/saved/progress.ts",
+    "day === 1 || this.isFinished(day - 1) || this.isFinished(day)",
+    "true",
+    "progress: every day open"
+  ],
+  ["src/saved/progress.ts", "p.day < day", "true", "progress: today's words practised too early"],
+  ["src/saved/progress.ts", "(helped || filledBy !== 'voice')", "false", "progress: practice words always dropped"],
+  [
+    "src/saved/progress.ts",
+    "this.data.progress[this.data.language] ??=",
+    "this.data.progress.hi ??=",
+    "progress: languages share progress"
+  ],
+  [
+    "src/saved/progress.ts",
+    "old.version === 2 ? old.progress :",
+    "old.version === 2 || true ? (old as Data).progress ?? {} :",
+    "progress: progress from the first version lost"
+  ],
+  [
+    "src/stage/days/hi/day-02.ts",
+    "\n      (s) => {\n        s.dance('goat-1', goat, 2000);\n        return 1900;\n      },",
+    "",
+    "animation: one sentence has no movement"
+  ]
+]

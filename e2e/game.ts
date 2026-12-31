@@ -1,0 +1,84 @@
+// What every browser test needs. Import `test` from here: it fails on any page error or request to another site.
+import { readFileSync } from 'node:fs';
+import { expect, test as base, type Page } from '@playwright/test';
+
+export { expect };
+export const storyFile = (language: string, day: number) =>
+  JSON.parse(readFileSync(`stories/${language}/day-0${day}.json`, 'utf8'));
+export const sentencesOf = (story: any): string[] =>
+  story.scenes.flatMap((s: any) => s.sentences.map((x: any) => x.text));
+
+export const test = base.extend<{ watched: void }>({
+  watched: [
+    async ({ page, baseURL }, use) => {
+      const problems: string[] = [];
+      page.on('pageerror', (e) => problems.push(e.message));
+      page.on('console', (m) => {
+        if (m.type() === 'error') problems.push(m.text());
+      });
+      page.on('request', (r) => {
+        if (!r.url().startsWith(baseURL!) && !/^(data|blob):/.test(r.url()))
+          problems.push(`outside request: ${r.url()}`);
+      });
+      await use();
+      expect(problems).toEqual([]);
+    },
+    { auto: true },
+  ],
+});
+
+/** Replaces speech recognition with one that the test controls with `hear`. */
+export const fakeSpeech = (page: Page) =>
+  page.addInitScript(() => {
+    class Fake {
+      results: { isFinal: boolean; 0: { transcript: string }; length: number }[] = [];
+      onresult?: (e: unknown) => void;
+      start() {
+        (window as any).fakeSpeech = this;
+      }
+      abort() {
+        if ((window as any).fakeSpeech === this) (window as any).fakeSpeech = null;
+      }
+    }
+    Object.assign(window, { SpeechRecognition: Fake, webkitSpeechRecognition: Fake });
+  });
+export const hear = async (page: Page, text: string): Promise<void> => {
+  await page.waitForFunction(() => !!(window as any).fakeSpeech);
+  await page.evaluate((transcript) => {
+    const f = (window as any).fakeSpeech;
+    f.results.push({ isFinal: true, 0: { transcript }, length: 1 });
+    f.onresult({ resultIndex: f.results.length - 1, results: f.results });
+  }, text);
+};
+
+/** Shortens the game's waits. Only for tests without sound, since real sound cannot be hurried. */
+export const hurry = (page: Page) =>
+  page.addInitScript(() => {
+    const real = window.setTimeout.bind(window);
+    (window as any).setTimeout = (run: () => void, ms = 0, ...rest: unknown[]) => real(run, ms / 5, ...rest);
+  });
+
+/** Starts the game with progress already saved. A reload during the test keeps what the game saved since. */
+export const startWith = async (page: Page, saved: object = {}): Promise<void> => {
+  await page.goto('/');
+  await page.evaluate(
+    (s) => localStorage.setItem('bolti-kahani', s),
+    JSON.stringify({ version: 2, language: 'hi', microphone: true, progress: {}, ...saved }),
+  );
+  await page.reload();
+};
+export const savedNow = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('bolti-kahani') ?? 'null'));
+
+export const day = (page: Page, n: number) => page.locator(`.path li:nth-child(${n}) button`);
+export const wordsDone = (page: Page) => page.locator('.word.done');
+export const lastScreen = (page: Page) => page.getByRole('button', { name: 'Read the story again' });
+export const withMicrophone = (page: Page) => page.getByRole('button', { name: 'Start with the microphone' });
+export const byHand = (page: Page) => page.getByRole('button', { name: 'Play without the microphone' });
+
+export const openParentArea = async (page: Page): Promise<void> => {
+  await page.getByRole('button', { name: 'For parents' }).click();
+  const [a, b] = (await page.locator('.gate label').innerText()).match(/\d+/g)!.map(Number);
+  await page.getByRole('textbox').fill(String(a + b));
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Parent area' })).toBeVisible();
+};

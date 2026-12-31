@@ -1,15 +1,19 @@
 // Shows a story's scenes. Each finished sentence plays its animation; animations queue and never hold up reading.
-import { artUrl, type Story, type Word } from '../story';
+import type { LanguageCode } from '../stories/languages';
+import { artUrl, type Story } from '../stories/library';
+import type { Word } from '../stories/words';
+import { wait } from '../wait';
 import { movesFor, type Choreography } from './choreography';
 import { practiceMoves, practicePicture } from './practice-scene';
 import { Scene } from './scene';
 
-const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+/** How long a sentence without an animation stays on screen. */
+const STILL = 1300;
 
 export class Stage {
   private pictures: string[] = [];
   private words: Word[] = [];
-  private moves: Choreography = {};
+  private moves: Choreography = [];
   private scene: Scene | null = null;
   private shown = 0;
   private queue: Promise<void> = Promise.resolve();
@@ -17,24 +21,20 @@ export class Stage {
 
   constructor(private box: HTMLElement) {}
 
-  /** Fetches a story's pictures. Nothing changes on the stage until `rewind`. */
-  async load(story: Story, words: Word[]): Promise<void> {
-    const pictures = await Promise.all(story.scenes.map(async (s) => {
-      const answer = await fetch(artUrl(s.art));
-      if (!answer.ok) throw new Error(`Could not load ${s.art}`);
-      return answer.text();
-    }));
-    this.pictures = pictures;
-    this.words = words;
-    this.moves = movesFor(story.day);
-    this.rewind();
+  /** Fetches a story's pictures, then shows the first one. */
+  async loadStory(language: LanguageCode, story: Story, words: Word[]): Promise<void> {
+    const pictures = await Promise.all(
+      story.scenes.map(async (s) => {
+        const answer = await fetch(artUrl(s.art));
+        if (!answer.ok) throw new Error(`Could not load ${s.art}`);
+        return answer.text();
+      }),
+    );
+    this.set(pictures, words, movesFor(language, story.day));
   }
 
   loadPractice(words: Word[]): void {
-    this.pictures = [practicePicture];
-    this.words = words;
-    this.moves = { 0: practiceMoves(words.length) };
-    this.rewind();
+    this.set([practicePicture], words, [practiceMoves(words.length)]);
   }
 
   rewind(): void {
@@ -44,41 +44,67 @@ export class Stage {
   }
 
   /** Stops everything and empties the stage. */
-  clear(): void { this.run++; this.scene?.dispose(); this.scene = null; this.box.replaceChildren(); }
+  clear(): void {
+    this.run++;
+    this.scene?.dispose();
+    this.scene = null;
+    this.box.replaceChildren();
+  }
 
   /** Called as each word is read. */
   read(index: number): void {
     const word = this.words[index];
-    if (word.finishes < 0) return;
     const run = this.run;
-    const stale = () => run !== this.run;
-    this.queue = this.queue.then(async () => {
-      if (stale()) return;
-      if (this.shown !== word.scene) { this.show(word.scene); await wait(350); if (stale()) return; }
-      const ms = this.scene ? this.moves[word.scene]?.beats[word.finishes]?.(this.scene) ?? 1300 : 0;
-      await wait(ms + (word.endsScene ? 800 : 0));
-      if (stale() || !word.endsScene || word.scene + 1 >= this.pictures.length) return;
-      this.show(word.scene + 1);
-      await wait(250);
-    });
+    if (word.finishes >= 0) this.queue = this.queue.then(() => this.finishSentence(word, run));
   }
 
   /** Resolves when every queued animation has played. */
-  async settled(): Promise<void> { await this.queue; }
+  settled(): Promise<void> {
+    return this.queue;
+  }
+
+  private set(pictures: string[], words: Word[], moves: Choreography): void {
+    this.pictures = pictures;
+    this.words = words;
+    this.moves = moves;
+    this.rewind();
+  }
+
+  private async finishSentence(word: Word, run: number): Promise<void> {
+    const stale = () => run !== this.run;
+    if (stale() || !this.scene) return;
+    if (this.shown !== word.scene) {
+      this.show(word.scene);
+      await wait(350);
+      if (stale()) return;
+    }
+    const beat = this.moves[word.scene]?.beats[word.finishes];
+    await wait((beat ? beat(this.scene) : STILL) + (word.endsScene ? 800 : 0));
+    if (stale() || !word.endsScene || word.scene + 1 >= this.pictures.length) return;
+    this.show(word.scene + 1);
+    await wait(250);
+  }
 
   private show(n: number, atOnce = false): void {
     const old = this.scene;
-    const holder = old?.svg.parentElement;
-    this.shown = n;
-    this.scene = new Scene(this.pictures[n]);
+    const oldBox = old?.svg.parentElement;
     const next = document.createElement('div');
     next.className = 'scene';
     next.dataset.scene = String(n + 1);
+    this.shown = n;
+    this.scene = new Scene(this.pictures[n]);
     next.append(document.adoptNode(this.scene.svg));
     this.box.append(next);
     this.moves[n]?.setup?.(this.scene);
-    if (atOnce || !old) { old?.dispose(); [...this.box.children].forEach((c) => { if (c !== next) c.remove(); }); return; }
+    if (atOnce || !old) {
+      old?.dispose();
+      this.box.replaceChildren(next);
+      return;
+    }
     next.animate([{ opacity: 0 }, { opacity: 1 }], 400);
-    setTimeout(() => { old.dispose(); holder?.remove(); }, 420);
+    setTimeout(() => {
+      old.dispose();
+      oldBox?.remove();
+    }, 420);
   }
 }

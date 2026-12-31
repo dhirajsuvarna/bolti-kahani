@@ -1,0 +1,214 @@
+{
+ "day": 5,
+ "title": "नानी की चाबी",
+ "newSigns": "ी",
+ "color": "#8ecbf0",
+ "cover": "art/scenes/hi/day-05-scene-2.svg",
+ "pictureWords": [
+  {
+   "word": "नानी",
+   "icon": "art/icons/nani.svg"
+  },
+  {
+   "word": "चाबी",
+   "icon": "art/icons/key.svg"
+  },
+  {
+   "word": "मछली",
+   "icon": "art/icons/fish.svg"
+  },
+  {
+   "word": "हाथी",
+   "icon": "art/icons/elephant.svg"
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "art": "art/scenes/hi/day-05-scene-1.svg",
+   "artKey": "e1",
+   "sentences": [
+    {
+     "text": "नानी घर आई।",
+     "words": [
+      "नानी",
+      "घर",
+      "आई"
+     ],
+     "animation": "Nani walks up to the house"
+    },
+    {
+     "text": "“हाय! चाबी गिर गई!”",
+     "words": [
+      "हाय",
+      "चाबी",
+      "गिर",
+      "गई"
+     ],
+     "animation": "She searches her bag; a picture of the key pops up in a bubble"
+    }
+   ],
+   "roman": "naanee ghar aaee. haay! chaabee gir gaee!",
+   "english": "Grandma came home. Oh no! The key has fallen somewhere!"
+  },
+  {
+   "scene": 2,
+   "art": "art/scenes/hi/day-05-scene-2.svg",
+   "artKey": "e2",
+   "sentences": [
+    {
+     "text": "उमा नदी पर गई।",
+     "words": [
+      "उमा",
+      "नदी",
+      "पर",
+      "गई"
+     ],
+     "animation": "Uma walks to the river"
+    },
+    {
+     "text": "मछली दिखी।",
+     "words": [
+      "मछली",
+      "दिखी"
+     ],
+     "animation": "A fish jumps out of the water"
+    },
+    {
+     "text": "मछली नीली थी।",
+     "words": [
+      "मछली",
+      "नीली",
+      "थी"
+     ],
+     "animation": "The fish turns to show its blue side"
+    }
+   ],
+   "roman": "umaa nadee par gaee. machhlee dikhee. machhlee neelee thee.",
+   "english": "Uma went to the river. She saw a fish. The fish was blue."
+  },
+  {
+   "scene": 3,
+   "art": "art/scenes/hi/day-05-scene-3.svg",
+   "artKey": "e3",
+   "sentences": [
+    {
+     "text": "एक तितली आई।",
+     "words": [
+      "एक",
+      "तितली",
+      "आई"
+     ],
+     "animation": "A butterfly flutters in"
+    },
+    {
+     "text": "तितली पीली थी।",
+     "words": [
+      "तितली",
+      "पीली",
+      "थी"
+     ],
+     "animation": "It circles Uma and shows its yellow wings"
+    }
+   ],
+   "roman": "ek titlee aaee. titlee peelee thee.",
+   "english": "A butterfly came. The butterfly was yellow."
+  },
+  {
+   "scene": 4,
+   "art": "art/scenes/hi/day-05-scene-4.svg",
+   "artKey": "e4",
+   "sentences": [
+    {
+     "text": "एक हाथी आया।",
+     "words": [
+      "एक",
+      "हाथी",
+      "आया"
+     ],
+     "animation": "An elephant wades in"
+    },
+    {
+     "text": "हाथी पानी पी रहा था।",
+     "words": [
+      "हाथी",
+      "पानी",
+      "पी",
+      "रहा",
+      "था"
+     ],
+     "animation": "He drinks and ripples spread"
+    }
+   ],
+   "roman": "ek haathee aayaa. haathee paanee pee rahaa thaa.",
+   "english": "An elephant came. The elephant was drinking water."
+  },
+  {
+   "scene": 5,
+   "art": "art/scenes/hi/day-05-scene-5.svg",
+   "artKey": "e5",
+   "sentences": [
+    {
+     "text": "“वह रही चाबी!”",
+     "words": [
+      "वह",
+      "रही",
+      "चाबी"
+     ],
+     "animation": "The elephant lifts his trunk and Uma points"
+    },
+    {
+     "text": "चाबी हाथी की नाक पर थी।",
+     "words": [
+      "चाबी",
+      "हाथी",
+      "की",
+      "नाक",
+      "पर",
+      "थी"
+     ],
+     "animation": "The key flashes on the tip of his trunk"
+    }
+   ],
+   "roman": "vah rahee chaabee! chaabee haathee kee naak par thee.",
+   "english": "There is the key! The key was on the elephant's nose."
+  },
+  {
+   "scene": 6,
+   "art": "art/scenes/hi/day-05-scene-6.svg",
+   "artKey": "e6",
+   "sentences": [
+    {
+     "text": "उमा चाबी लाई।",
+     "words": [
+      "उमा",
+      "चाबी",
+      "लाई"
+     ],
+     "animation": "Uma runs in holding up the key"
+    },
+    {
+     "text": "नानी नाची।",
+     "words": [
+      "नानी",
+      "नाची"
+     ],
+     "animation": "Nani dances"
+    },
+    {
+     "text": "उमा भी नाची।",
+     "words": [
+      "उमा",
+      "भी",
+      "नाची"
+     ],
+     "animation": "Uma dances too"
+    }
+   ],
+   "roman": "umaa chaabee laaee. naanee naachee. umaa bhee naachee.",
+   "english": "Uma brought the key. Grandma danced. Uma danced too."
+  }
+ ],
+ "parentQuestion": "Where was the key? How do you think it got there?",
+ "wordCount": 47
+}

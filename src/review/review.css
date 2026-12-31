@@ -1,0 +1,119 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: #f4efe6;
+  color: #2b1a12;
+  font:
+    600 17px/1.5 'Baloo 2',
+    'Baloo Tamma 2',
+    'Nirmala UI',
+    sans-serif;
+}
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  font-weight: 800;
+}
+h2 {
+  font-size: 22px;
+  margin: 0 0 8px;
+  font-weight: 800;
+}
+section {
+  background: #fff;
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin-top: 18px;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 8px 0;
+}
+.scene {
+  border-top: 1px solid #e6dcd3;
+  padding-top: 8px;
+}
+.english {
+  margin: 0;
+  color: #6b5a4c;
+  font-size: 16px;
+}
+.kannada {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.5;
+}
+label {
+  white-space: nowrap;
+  padding: 6px 0;
+  cursor: pointer;
+}
+input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  vertical-align: -5px;
+  accent-color: #f2511b;
+}
+input[type='text'] {
+  flex: 1 1 240px;
+  min-width: 0;
+  min-height: 44px;
+  font: inherit;
+  padding: 6px 12px;
+  border: 2px solid #b9a898;
+  border-radius: 10px;
+}
+footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  background: #f4efe6;
+  padding: 12px 0;
+  margin-top: 12px;
+}
+.progress {
+  margin: 0;
+}
+button {
+  font: inherit;
+  font-weight: 800;
+  border: 0;
+  border-radius: 99px;
+  background: #c23a0c;
+  color: #fff;
+  padding: 10px 22px;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #2b1a12;
+  outline-offset: 2px;
+}
+textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+}

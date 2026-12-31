@@ -5,7 +5,7 @@
  "checked": false,
  "newSigns": "all vowel signs, doubled letters",
  "color": "#ffc27a",
- "cover": "art/scenes/kn-day-01-scene-1.svg",
+ "cover": "art/scenes/kn/day-01-scene-1.svg",
  "pictureWords": [
   {
    "word": "ಬೆಕ್ಕು",
@@ -27,7 +27,7 @@
  "scenes": [
   {
    "scene": 1,
-   "art": "art/scenes/kn-day-01-scene-1.svg",
+   "art": "art/scenes/kn/day-01-scene-1.svg",
    "sentences": [
     {
      "text": "ಇದು ಉಮಾ.",
@@ -52,7 +52,7 @@
   },
   {
    "scene": 2,
-   "art": "art/scenes/kn-day-01-scene-2.svg",
+   "art": "art/scenes/kn/day-01-scene-2.svg",
    "sentences": [
     {
      "text": "ಬೆಕ್ಕು ಓಡಿತು!",
@@ -76,7 +76,7 @@
   },
   {
    "scene": 3,
-   "art": "art/scenes/kn-day-01-scene-3.svg",
+   "art": "art/scenes/kn/day-01-scene-3.svg",
    "sentences": [
     {
      "text": "ಮರದ ಹಿಂದೆ ಇದೆಯಾ?",
@@ -103,7 +103,7 @@
   },
   {
    "scene": 4,
-   "art": "art/scenes/kn-day-01-scene-4.svg",
+   "art": "art/scenes/kn/day-01-scene-4.svg",
    "sentences": [
     {
      "text": "ಮನೆಯ ಹಿಂದೆ ಇದೆಯಾ?",
@@ -130,7 +130,7 @@
   },
   {
    "scene": 5,
-   "art": "art/scenes/kn-day-01-scene-5.svg",
+   "art": "art/scenes/kn/day-01-scene-5.svg",
    "sentences": [
     {
      "text": "ಪೆಟ್ಟಿಗೆ ಅಲುಗಿತು!",
@@ -154,7 +154,7 @@
   },
   {
    "scene": 6,
-   "art": "art/scenes/kn-day-01-scene-6.svg",
+   "art": "art/scenes/kn/day-01-scene-6.svg",
    "sentences": [
     {
      "text": "ಬೆಕ್ಕು ಸಿಕ್ಕಿತು!",

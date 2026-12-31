@@ -10,3 +10,4 @@ voice-trial/
 test-results/
 playwright-report/
 .shots/
+.test-strength/

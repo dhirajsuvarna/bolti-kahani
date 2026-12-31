@@ -1,0 +1,208 @@
+{
+ "day": 4,
+ "title": "हिरन गिर गया",
+ "newSigns": "ि",
+ "color": "#ffb27a",
+ "cover": "art/scenes/hi/day-04-scene-2.svg",
+ "pictureWords": [
+  {
+   "word": "हिरन",
+   "icon": "art/icons/deer.svg"
+  },
+  {
+   "word": "मिठाई",
+   "icon": "art/icons/sweet.svg"
+  },
+  {
+   "word": "दिन",
+   "icon": "art/icons/sun.svg"
+  },
+  {
+   "word": "किताब",
+   "icon": "art/icons/book.svg"
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "art": "art/scenes/hi/day-04-scene-1.svg",
+   "artKey": "d1",
+   "sentences": [
+    {
+     "text": "एक दिन उमा वन गई।",
+     "words": [
+      "एक",
+      "दिन",
+      "उमा",
+      "वन",
+      "गई"
+     ],
+     "animation": "Uma walks into the forest"
+    },
+    {
+     "text": "एक हिरन दिखा।",
+     "words": [
+      "एक",
+      "हिरन",
+      "दिखा"
+     ],
+     "animation": "A deer peeks out from behind a tree"
+    }
+   ],
+   "roman": "ek din umaa van gaee. ek hiran dikhaa.",
+   "english": "One day Uma went to the forest. She saw a deer."
+  },
+  {
+   "scene": 2,
+   "art": "art/scenes/hi/day-04-scene-2.svg",
+   "artKey": "d2",
+   "sentences": [
+    {
+     "text": "हिरन भागा।",
+     "words": [
+      "हिरन",
+      "भागा"
+     ],
+     "animation": "The deer sprints past"
+    },
+    {
+     "text": "हिरन गिर गया!",
+     "words": [
+      "हिरन",
+      "गिर",
+      "गया"
+     ],
+     "animation": "He trips on a stone and tumbles; stars circle"
+    }
+   ],
+   "roman": "hiran bhaagaa. hiran gir gayaa!",
+   "english": "The deer ran. The deer fell down!"
+  },
+  {
+   "scene": 3,
+   "art": "art/scenes/hi/day-04-scene-3.svg",
+   "artKey": "d3",
+   "sentences": [
+    {
+     "text": "हिरन उदास था।",
+     "words": [
+      "हिरन",
+      "उदास",
+      "था"
+     ],
+     "animation": "The deer sits and a tear falls"
+    },
+    {
+     "text": "“मत डर, हिरन!”",
+     "words": [
+      "मत",
+      "डर",
+      "हिरन"
+     ],
+     "animation": "Uma kneels and holds out her hand"
+    }
+   ],
+   "roman": "hiran udaas thaa. mat dar, hiran!",
+   "english": "The deer was sad. Don't be afraid, deer!"
+  },
+  {
+   "scene": 4,
+   "art": "art/scenes/hi/day-04-scene-4.svg",
+   "artKey": "d4",
+   "sentences": [
+    {
+     "text": "उमा मिठाई लाई।",
+     "words": [
+      "उमा",
+      "मिठाई",
+      "लाई"
+     ],
+     "animation": "Uma brings a plate of sweets"
+    },
+    {
+     "text": "“खा, हिरन, खा!”",
+     "words": [
+      "खा",
+      "हिरन",
+      "खा"
+     ],
+     "animation": "The deer nibbles and his tail wags"
+    }
+   ],
+   "roman": "umaa mithaaee laaee. khaa, hiran, khaa!",
+   "english": "Uma brought sweets. Eat, deer, eat!"
+  },
+  {
+   "scene": 5,
+   "art": "art/scenes/hi/day-04-scene-5.svg",
+   "artKey": "d5",
+   "sentences": [
+    {
+     "text": "हिरन उठ गया।",
+     "words": [
+      "हिरन",
+      "उठ",
+      "गया"
+     ],
+     "animation": "The deer stands up"
+    },
+    {
+     "text": "हिरन हिला।",
+     "words": [
+      "हिरन",
+      "हिला"
+     ],
+     "animation": "He wiggles from side to side"
+    },
+    {
+     "text": "हिरन नाचा।",
+     "words": [
+      "हिरन",
+      "नाचा"
+     ],
+     "animation": "He leaps and dances with Uma"
+    }
+   ],
+   "roman": "hiran uth gayaa. hiran hilaa. hiran naachaa.",
+   "english": "The deer got up. The deer wiggled. The deer danced."
+  },
+  {
+   "scene": 6,
+   "art": "art/scenes/hi/day-04-scene-6.svg",
+   "artKey": "d6",
+   "sentences": [
+    {
+     "text": "दिन ढल गया।",
+     "words": [
+      "दिन",
+      "ढल",
+      "गया"
+     ],
+     "animation": "The sun sinks and the sky turns orange"
+    },
+    {
+     "text": "हिरन घर गया।",
+     "words": [
+      "हिरन",
+      "घर",
+      "गया"
+     ],
+     "animation": "The deer walks away over the hill"
+    },
+    {
+     "text": "“कल फिर आना!”",
+     "words": [
+      "कल",
+      "फिर",
+      "आना"
+     ],
+     "animation": "Uma waves goodbye"
+    }
+   ],
+   "roman": "din dhal gayaa. hiran ghar gayaa. kal phir aanaa!",
+   "english": "The day ended. The deer went home. Come again tomorrow!"
+  }
+ ],
+ "parentQuestion": "How did Uma help the deer?",
+ "wordCount": 41
+}

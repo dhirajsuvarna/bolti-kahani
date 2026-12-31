@@ -13,13 +13,17 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "check": "node tools/check-all.mjs",
-    "pictures": "node tools/film-strip.mjs"
+    "pictures": "node tools/film-strip.mjs",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "test:strength": "node tools/test-strength.mjs"
   },
   "devDependencies": {
     "@fontsource/baloo-2": "^6.0.2",
     "@fontsource/baloo-tamma-2": "^6.0.2",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"

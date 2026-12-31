@@ -1,0 +1,218 @@
+{
+ "day": 7,
+ "title": "जूता किसका?",
+ "newSigns": "ू",
+ "color": "#f7a8bd",
+ "cover": "art/scenes/hi/day-07-scene-2.svg",
+ "pictureWords": [
+  {
+   "word": "चूहा",
+   "icon": "art/icons/mouse.svg"
+  },
+  {
+   "word": "जूता",
+   "icon": "art/icons/shoe.svg"
+  },
+  {
+   "word": "झूला",
+   "icon": "art/icons/swing.svg"
+  },
+  {
+   "word": "सूरज",
+   "icon": "art/icons/sun.svg"
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "art": "art/scenes/hi/day-07-scene-1.svg",
+   "artKey": "g1",
+   "sentences": [
+    {
+     "text": "सूरज निकला।",
+     "words": [
+      "सूरज",
+      "निकला"
+     ],
+     "animation": "The sun rises from behind the hill"
+    },
+    {
+     "text": "धूप निकली।",
+     "words": [
+      "धूप",
+      "निकली"
+     ],
+     "animation": "Sunlight spreads over the grass"
+    },
+    {
+     "text": "उमा झूला झूल रही थी।",
+     "words": [
+      "उमा",
+      "झूला",
+      "झूल",
+      "रही",
+      "थी"
+     ],
+     "animation": "Uma swings back and forth"
+    }
+   ],
+   "roman": "sooraj niklaa. dhoop niklee. umaa jhoolaa jhool rahee thee.",
+   "english": "The sun came out. It was sunny. Uma was swinging on a swing."
+  },
+  {
+   "scene": 2,
+   "art": "art/scenes/hi/day-07-scene-2.svg",
+   "artKey": "g2",
+   "sentences": [
+    {
+     "text": "उमा का एक जूता बहुत दूर जा गिरा!",
+     "words": [
+      "उमा",
+      "का",
+      "एक",
+      "जूता",
+      "बहुत",
+      "दूर",
+      "जा",
+      "गिरा"
+     ],
+     "animation": "One shoe flies off her foot in a big arc and lands far away"
+    }
+   ],
+   "roman": "umaa kaa ek jootaa bahut door jaa giraa!",
+   "english": "One of Uma's shoes fell very far away!"
+  },
+  {
+   "scene": 3,
+   "art": "art/scenes/hi/day-07-scene-3.svg",
+   "artKey": "g3",
+   "sentences": [
+    {
+     "text": "एक चूहा आया।",
+     "words": [
+      "एक",
+      "चूहा",
+      "आया"
+     ],
+     "animation": "A mouse scurries in"
+    },
+    {
+     "text": "“वाह! नया घर मिल गया!”",
+     "words": [
+      "वाह",
+      "नया",
+      "घर",
+      "मिल",
+      "गया"
+     ],
+     "animation": "He looks inside the shoe and his eyes light up"
+    }
+   ],
+   "roman": "ek choohaa aayaa. vaah! nayaa ghar mil gayaa!",
+   "english": "A mouse came. Wow! I have found a new house!"
+  },
+  {
+   "scene": 4,
+   "art": "art/scenes/hi/day-07-scene-4.svg",
+   "artKey": "g4",
+   "sentences": [
+    {
+     "text": "चूहा खूब कूदा।",
+     "words": [
+      "चूहा",
+      "खूब",
+      "कूदा"
+     ],
+     "animation": "The mouse jumps up and down inside the shoe"
+    },
+    {
+     "text": "जूता भी खूब कूदा!",
+     "words": [
+      "जूता",
+      "भी",
+      "खूब",
+      "कूदा"
+     ],
+     "animation": "The shoe bounces with him"
+    }
+   ],
+   "roman": "choohaa khoob koodaa. jootaa bhee khoob koodaa!",
+   "english": "The mouse jumped a lot. The shoe jumped a lot too!"
+  },
+  {
+   "scene": 5,
+   "art": "art/scenes/hi/day-07-scene-5.svg",
+   "artKey": "g5",
+   "sentences": [
+    {
+     "text": "उमा डर गई।",
+     "words": [
+      "उमा",
+      "डर",
+      "गई"
+     ],
+     "animation": "Uma jumps back in surprise"
+    },
+    {
+     "text": "“हाय! जूता कूद रहा था!”",
+     "words": [
+      "हाय",
+      "जूता",
+      "कूद",
+      "रहा",
+      "था"
+     ],
+     "animation": "The shoe hops towards her"
+    }
+   ],
+   "roman": "umaa dar gaee. haay! jootaa kood rahaa thaa!",
+   "english": "Uma got scared. Oh! The shoe was jumping!"
+  },
+  {
+   "scene": 6,
+   "art": "art/scenes/hi/day-07-scene-6.svg",
+   "artKey": "g6",
+   "sentences": [
+    {
+     "text": "चूहा बाहर आया।",
+     "words": [
+      "चूहा",
+      "बाहर",
+      "आया"
+     ],
+     "animation": "The mouse climbs out"
+    },
+    {
+     "text": "“भूल हुई!”",
+     "words": [
+      "भूल",
+      "हुई"
+     ],
+     "animation": "He folds his hands and says sorry"
+    },
+    {
+     "text": "उमा दूध लाई।",
+     "words": [
+      "उमा",
+      "दूध",
+      "लाई"
+     ],
+     "animation": "Uma puts down a bowl of milk"
+    },
+    {
+     "text": "चूहा खुश हुआ।",
+     "words": [
+      "चूहा",
+      "खुश",
+      "हुआ"
+     ],
+     "animation": "The mouse drinks and smiles"
+    }
+   ],
+   "roman": "choohaa baahar aayaa. bhool huee! umaa doodh laaee. choohaa khush huaa.",
+   "english": "The mouse came out. My mistake! Uma brought milk. The mouse was happy."
+  }
+ ],
+ "parentQuestion": "Why did the shoe jump?",
+ "wordCount": 51
+}

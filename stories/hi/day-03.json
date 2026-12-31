@@ -1,0 +1,217 @@
+{
+ "day": 3,
+ "title": "बाघ का गाना",
+ "newSigns": "practice of ा",
+ "color": "#8fcf7a",
+ "cover": "art/scenes/hi/day-03-scene-2.svg",
+ "pictureWords": [
+  {
+   "word": "बाघ",
+   "icon": "art/icons/tiger.svg"
+  },
+  {
+   "word": "गाय",
+   "icon": "art/icons/cow.svg"
+  },
+  {
+   "word": "वन",
+   "icon": "art/icons/forest.svg"
+  },
+  {
+   "word": "बाजा",
+   "icon": "art/icons/baja.svg"
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "art": "art/scenes/hi/day-03-scene-1.svg",
+   "artKey": "c1",
+   "sentences": [
+    {
+     "text": "एक बाघ था।",
+     "words": [
+      "एक",
+      "बाघ",
+      "था"
+     ],
+     "animation": "The tiger peeks out from the trees"
+    },
+    {
+     "text": "बाघ वन का राजा था।",
+     "words": [
+      "बाघ",
+      "वन",
+      "का",
+      "राजा",
+      "था"
+     ],
+     "animation": "He sits on his rock and his crown sparkles"
+    }
+   ],
+   "roman": "ek baagh thaa. baagh van kaa raajaa thaa.",
+   "english": "There was a tiger. The tiger was king of the forest."
+  },
+  {
+   "scene": 2,
+   "art": "art/scenes/hi/day-03-scene-2.svg",
+   "artKey": "c2",
+   "sentences": [
+    {
+     "text": "बाघ गा रहा था।",
+     "words": [
+      "बाघ",
+      "गा",
+      "रहा",
+      "था"
+     ],
+     "animation": "The tiger takes a breath and sings"
+    },
+    {
+     "text": "“आ आ आ आ!”",
+     "words": [
+      "आ",
+      "आ",
+      "आ",
+      "आ"
+     ],
+     "animation": "Music notes fly out on each आ"
+    }
+   ],
+   "roman": "baagh gaa rahaa thaa. aa aa aa aa!",
+   "english": "The tiger was singing. Aa aa aa aa!"
+  },
+  {
+   "scene": 3,
+   "art": "art/scenes/hi/day-03-scene-3.svg",
+   "artKey": "c3",
+   "sentences": [
+    {
+     "text": "गधा भागा।",
+     "words": [
+      "गधा",
+      "भागा"
+     ],
+     "animation": "The donkey runs off to the right"
+    },
+    {
+     "text": "बकरा भागा।",
+     "words": [
+      "बकरा",
+      "भागा"
+     ],
+     "animation": "The goat runs after him"
+    },
+    {
+     "text": "गाय भाग गई।",
+     "words": [
+      "गाय",
+      "भाग",
+      "गई"
+     ],
+     "animation": "The cow runs last"
+    }
+   ],
+   "roman": "gadhaa bhaagaa. bakraa bhaagaa. gaay bhaag gaee.",
+   "english": "The donkey ran. The goat ran. The cow ran away."
+  },
+  {
+   "scene": 4,
+   "art": "art/scenes/hi/day-03-scene-4.svg",
+   "artKey": "c4",
+   "sentences": [
+    {
+     "text": "बाघ उदास था।",
+     "words": [
+      "बाघ",
+      "उदास",
+      "था"
+     ],
+     "animation": "The tiger's ears droop and a tear falls"
+    }
+   ],
+   "roman": "baagh udaas thaa.",
+   "english": "The tiger was sad."
+  },
+  {
+   "scene": 5,
+   "art": "art/scenes/hi/day-03-scene-5.svg",
+   "artKey": "c5",
+   "sentences": [
+    {
+     "text": "उमा आई।",
+     "words": [
+      "उमा",
+      "आई"
+     ],
+     "animation": "Uma walks in"
+    },
+    {
+     "text": "उमा बाजा लाई।",
+     "words": [
+      "उमा",
+      "बाजा",
+      "लाई"
+     ],
+     "animation": "She sets down the harmonium and plays a note"
+    },
+    {
+     "text": "“गाओ, बाघ, गाओ!”",
+     "words": [
+      "गाओ",
+      "बाघ",
+      "गाओ"
+     ],
+     "animation": "The tiger looks up and smiles"
+    }
+   ],
+   "roman": "umaa aaee. umaa baajaa laaee. gaao, baagh, gaao!",
+   "english": "Uma came. Uma brought a harmonium. Sing, tiger, sing!"
+  },
+  {
+   "scene": 6,
+   "art": "art/scenes/hi/day-03-scene-6.svg",
+   "artKey": "c6",
+   "sentences": [
+    {
+     "text": "बाघ गा रहा था।",
+     "words": [
+      "बाघ",
+      "गा",
+      "रहा",
+      "था"
+     ],
+     "animation": "The tiger sings and notes rise"
+    },
+    {
+     "text": "गधा नाचा।",
+     "words": [
+      "गधा",
+      "नाचा"
+     ],
+     "animation": "The donkey comes back dancing"
+    },
+    {
+     "text": "गाय आई।",
+     "words": [
+      "गाय",
+      "आई"
+     ],
+     "animation": "The cow comes back swaying"
+    },
+    {
+     "text": "“वाह! वाह!”",
+     "words": [
+      "वाह",
+      "वाह"
+     ],
+     "animation": "Everyone claps"
+    }
+   ],
+   "roman": "baagh gaa rahaa thaa. gadhaa naachaa. gaay aaee. vaah! vaah!",
+   "english": "The tiger was singing. The donkey danced. The cow came. Bravo! Bravo!"
+  }
+ ],
+ "parentQuestion": "Why did everyone run away? Why did they come back?",
+ "wordCount": 44
+}

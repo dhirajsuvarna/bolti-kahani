@@ -1,0 +1,262 @@
+{
+ "day": 14,
+ "title": "बिल्ली का बच्चा",
+ "newSigns": "half letters, ड़ ढ़",
+ "color": "#f6b98f",
+ "cover": "art/scenes/hi/day-14-scene-2.svg",
+ "pictureWords": [
+  {
+   "word": "बिल्ली",
+   "icon": "art/icons/cat.svg"
+  },
+  {
+   "word": "बच्चा",
+   "icon": "art/icons/kitten.svg"
+  },
+  {
+   "word": "डिब्बा",
+   "icon": "art/icons/box.svg"
+  },
+  {
+   "word": "पत्ता",
+   "icon": "art/icons/leaf.svg"
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "art": "art/scenes/hi/day-14-scene-1.svg",
+   "artKey": "n1",
+   "sentences": [
+    {
+     "text": "रात को ठंडी हवा चल रही थी।",
+     "words": [
+      "रात",
+      "को",
+      "ठंडी",
+      "हवा",
+      "चल",
+      "रही",
+      "थी"
+     ],
+     "animation": "Night; wind lines blow past the window"
+    },
+    {
+     "text": "तभी बाहर से आवाज आई, “म्याऊँ! म्याऊँ!”",
+     "words": [
+      "तभी",
+      "बाहर",
+      "से",
+      "आवाज",
+      "आई",
+      "म्याऊँ",
+      "म्याऊँ"
+     ],
+     "animation": "A meow comes from outside and Uma turns to the door"
+    }
+   ],
+   "roman": "raat ko thandee havaa chal rahee thee. tabhee baahar se aavaaz aaee, myaaoon! myaaoon!",
+   "english": "A cold wind was blowing at night. Just then a sound came from outside, Meow! Meow!"
+  },
+  {
+   "scene": 2,
+   "art": "art/scenes/hi/day-14-scene-2.svg",
+   "artKey": "n2",
+   "sentences": [
+    {
+     "text": "उमा ने दरवाजा खोला।",
+     "words": [
+      "उमा",
+      "ने",
+      "दरवाजा",
+      "खोला"
+     ],
+     "animation": "Uma opens the door"
+    },
+    {
+     "text": "वहाँ बिल्ली का छोटा बच्चा था।",
+     "words": [
+      "वहाँ",
+      "बिल्ली",
+      "का",
+      "छोटा",
+      "बच्चा",
+      "था"
+     ],
+     "animation": "A small kitten is sitting there"
+    },
+    {
+     "text": "वह ठंड से काँप रहा था।",
+     "words": [
+      "वह",
+      "ठंड",
+      "से",
+      "काँप",
+      "रहा",
+      "था"
+     ],
+     "animation": "The kitten shivers"
+    }
+   ],
+   "roman": "umaa ne darvaazaa kholaa. vahaan billee kaa chhotaa bachchaa thaa. vah thand se kaanp rahaa thaa.",
+   "english": "Uma opened the door. There was a little kitten there. It was shivering with cold."
+  },
+  {
+   "scene": 3,
+   "art": "art/scenes/hi/day-14-scene-3.svg",
+   "artKey": "n3",
+   "sentences": [
+    {
+     "text": "उमा ने पूछा, “माँ, क्या हम इसे अंदर ला सकते हैं?”",
+     "words": [
+      "उमा",
+      "ने",
+      "पूछा",
+      "माँ",
+      "क्या",
+      "हम",
+      "इसे",
+      "अंदर",
+      "ला",
+      "सकते",
+      "हैं"
+     ],
+     "animation": "Uma looks up at Ma and points to the kitten"
+    },
+    {
+     "text": "माँ बोलीं, “हाँ, जल्दी लाओ!”",
+     "words": [
+      "माँ",
+      "बोलीं",
+      "हाँ",
+      "जल्दी",
+      "लाओ"
+     ],
+     "animation": "Ma nods and waves them in"
+    }
+   ],
+   "roman": "umaa ne poochhaa, maan, kyaa ham ise andar laa sakte hain? maan boleen, haan, jaldee laao!",
+   "english": "Uma asked, Ma, can we bring it inside? Ma said, Yes, bring it quickly!"
+  },
+  {
+   "scene": 4,
+   "art": "art/scenes/hi/day-14-scene-4.svg",
+   "artKey": "n4",
+   "sentences": [
+    {
+     "text": "उमा ने उसे गर्म दूध दिया।",
+     "words": [
+      "उमा",
+      "ने",
+      "उसे",
+      "गर्म",
+      "दूध",
+      "दिया"
+     ],
+     "animation": "Uma puts down warm milk and the kitten laps it up"
+    },
+    {
+     "text": "पापा ने एक डिब्बे में मोटा कपड़ा बिछा दिया।",
+     "words": [
+      "पापा",
+      "ने",
+      "एक",
+      "डिब्बे",
+      "में",
+      "मोटा",
+      "कपड़ा",
+      "बिछा",
+      "दिया"
+     ],
+     "animation": "Papa spreads a thick cloth in a box"
+    }
+   ],
+   "roman": "umaa ne use garm doodh diyaa. paapaa ne ek dibbe mein motaa kapraa bichhaa diyaa.",
+   "english": "Uma gave it warm milk. Papa spread a thick cloth in a box."
+  },
+  {
+   "scene": 5,
+   "art": "art/scenes/hi/day-14-scene-5.svg",
+   "artKey": "n5",
+   "sentences": [
+    {
+     "text": "सुबह एक बड़ी बिल्ली आई।",
+     "words": [
+      "सुबह",
+      "एक",
+      "बड़ी",
+      "बिल्ली",
+      "आई"
+     ],
+     "animation": "The sun rises and a big cat walks in"
+    },
+    {
+     "text": "वह अपने बच्चे को ढूँढ़ रही थी।",
+     "words": [
+      "वह",
+      "अपने",
+      "बच्चे",
+      "को",
+      "ढूँढ़",
+      "रही",
+      "थी"
+     ],
+     "animation": "She looks left and right"
+    },
+    {
+     "text": "बच्चा खुशी से उछल पड़ा!",
+     "words": [
+      "बच्चा",
+      "खुशी",
+      "से",
+      "उछल",
+      "पड़ा"
+     ],
+     "animation": "The kitten leaps up with joy"
+    }
+   ],
+   "roman": "subah ek baree billee aaee. vah apne bachche ko dhoondh rahee thee. bachchaa khushee se uchhal paraa!",
+   "english": "In the morning a big cat came. She was looking for her kitten. The kitten jumped with joy!"
+  },
+  {
+   "scene": 6,
+   "art": "art/scenes/hi/day-14-scene-6.svg",
+   "artKey": "n6",
+   "sentences": [
+    {
+     "text": "“अब अपनी मम्मी के साथ जाओ,” उमा ने प्यार से कहा।",
+     "words": [
+      "अब",
+      "अपनी",
+      "मम्मी",
+      "के",
+      "साथ",
+      "जाओ",
+      "उमा",
+      "ने",
+      "प्यार",
+      "से",
+      "कहा"
+     ],
+     "animation": "Uma strokes the kitten and gives it back to its mother"
+    },
+    {
+     "text": "अब वे तीनों पक्के दोस्त हैं।",
+     "words": [
+      "अब",
+      "वे",
+      "तीनों",
+      "पक्के",
+      "दोस्त",
+      "हैं"
+     ],
+     "animation": "The three stand together and hearts float up"
+    }
+   ],
+   "roman": "ab apnee mammee ke saath jaao, umaa ne pyaar se kahaa. ab ve teenon pakke dost hain.",
+   "english": "Now go with your mummy, Uma said lovingly. Now the three of them are firm friends."
+  }
+ ],
+ "parentQuestion": "How did Uma's family look after the kitten?",
+ "wordCount": 95
+}

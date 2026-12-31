@@ -10,7 +10,17 @@ const cheer: SceneMoves['beats'][number] = (s) => {
   s.later(780, () => s.draw('uma-1', characters.uma({ l: 20, r: 60 })));
   const id = `stars-${Math.round(performance.now())}`;
   s.add(id, [-1, -0.5, 0.5, 1].map((k) => `<g>${star(400 + k * 90, 170, 9, '#ffd23e')}</g>`).join(''));
-  s.findAll(`[id="${id}"] > g`).forEach((e, i) => { s.set(e, { y: 40, o: 0 }); s.move(e, [{ y: -20 - (i % 3) * 20, o: 1 }, { y: -80, o: 0 }], 1000); });
+  s.findAll(`[id="${id}"] > g`).forEach((e, i) => {
+    s.set(e, { y: 40, o: 0 });
+    s.move(
+      e,
+      [
+        { y: -20 - (i % 3) * 20, o: 1 },
+        { y: -80, o: 0 },
+      ],
+      1000,
+    );
+  });
   return 900;
 };
 export const practiceMoves = (words: number): SceneMoves => ({ beats: Array.from({ length: words }, () => cheer) });

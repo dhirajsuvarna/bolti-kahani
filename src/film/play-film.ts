@@ -14,7 +14,8 @@ export const playFilm = async (film: Film, fill: (word: number) => void, signal:
     source.start(start);
     let next = 0;
     while (!signal.aborted && (next < film.cues.length || context.currentTime - start < film.length)) {
-      while (next < film.cues.length && context.currentTime - start >= film.cues[next].time) fill(film.cues[next++].word);
+      while (next < film.cues.length && context.currentTime - start >= film.cues[next].time)
+        fill(film.cues[next++].word);
       await new Promise((r) => setTimeout(r, 30));
     }
   } finally {

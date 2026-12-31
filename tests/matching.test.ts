@@ -1,96 +1,65 @@
 import { describe, expect, it } from 'vitest';
-import { align, tokensOf } from '../src/listen/matching';
-import { PhraseTracker } from '../src/listen/phrases';
-import { days, makeWord, storyOf, wordsOf } from '../src/story';
+import { align, soundKey, tokensOf } from '../src/reading/matching';
 
-const day1 = wordsOf(storyOf(1));
-const read = (text: string, from = 0, words = day1) => align(tokensOf(text), words, from);
-const list = (...w: string[]) => w.map((x) => makeWord(x));
+const targets = (...words: string[]) => words.map((w) => ({ key: soundKey(w), also: [] as string[] }));
+const heard = (text: string, words: string[], from = 0) => align(tokensOf(text), targets(...words), from);
 
-describe('matching', () => {
-  it('fills exact words, several in one phrase', () => expect(read('एक आम था आम पका').next).toBe(5));
-  it('accepts other spellings of the same sound', () => expect(read('1 aam tha').next).toBe(3));
-  it('accepts long and short vowels, and aspirated and plain consonants', () => {
-    expect(read('गदा', 0, list('गधा')).next).toBe(1);
-    expect(read('पानि', 0, list('पानी')).next).toBe(1);
-    expect(read('बाग', 0, list('बाघ')).next).toBe(1);
-  });
-  it('accepts words joined together or split', () => {
-    expect(read('आमपका', 3).next).toBe(5);
-    expect(read('छमछमछम', 0, list('छम', 'छम', 'छम')).next).toBe(3);
-    expect(read('बा दल', 0, list('बादल')).next).toBe(1);
-  });
-  it('counts a sung आआआआ as four words', () => {
-    expect(read('आआआआ', 0, list('आ', 'आ', 'आ', 'आ')).next).toBe(4);
-    expect(read('आ आ', 0, list('आ', 'आ', 'आ', 'आ')).next).toBe(2);
-  });
-  it('ignores a repeat of the word before', () => expect(read('आम आम', 1)).toEqual({ next: 2, rest: [] }));
-  it('lets one misheard word pass in fluent reading, but not two', () => {
-    expect(read('एक कुर्सी था').next).toBe(3);
-    expect(read('एक कुर्सी मेज़ पका').next).toBe(1);
-  });
-  it('does not move for stray talk', () => {
-    const r = read('चलो बेटा');
-    expect(r.next).toBe(0);
-    expect(r.rest).toHaveLength(2);
-  });
+describe('sounds that count as the same', () => {
+  // Compared as keys, because the matcher also forgives one wrong letter and that would hide a broken rule.
+  it.each([
+    ['long and short vowels', 'पानी', 'पानि'],
+    ['long and short vowels', 'जूता', 'जुता'],
+    ['े and ै', 'मैना', 'मेना'],
+    ['ो and ौ', 'नौका', 'नोका'],
+    ['aspirated and plain', 'भाग', 'बाग'],
+    ['dental and retroflex', 'टप', 'तप'],
+    ['dental and retroflex', 'ठाठ', 'ताट'],
+    ['श ष स', 'शेष', 'सेस'],
+    ['ब and व', 'वन', 'बन'],
+    ['nasal marks', 'चाँद', 'चाद'],
+    ['a vowel letter and its sign', 'आई', 'ाी'],
+    ['doubled letters', 'बिल्ली', 'बिली'],
+    ['Kannada long and short vowels', 'ಕೋತಿ', 'ಕೊತಿ'],
+    ['Kannada long and short vowels', 'ಮೇಲೆ', 'ಮೆಲೆ'],
+    ['Kannada ಳ and ಲ', 'ಮಳೆ', 'ಮಲೆ'],
+    ['Kannada aspirated and plain', 'ಭಾಗ', 'ಬಾಗ'],
+    ['Kannada doubled letters', 'ಬೆಕ್ಕು', 'ಬೆಕು'],
+  ])('%s: %s and %s', (_, a, b) => expect(soundKey(a)).toBe(soundKey(b)));
+
+  it.each([
+    ['गाय', 'गधा'],
+    ['आम', 'घर'],
+    ['ಮರ', 'ಮನೆ'],
+  ])('%s and %s stay different', (a, b) => expect(soundKey(a)).not.toBe(soundKey(b)));
 });
 
-describe('Kannada', () => {
-  it('accepts long and short vowels, doubled letters and similar consonants', () => {
-    expect(read('ಬೆಕು', 0, list('ಬೆಕ್ಕು')).next).toBe(1);
-    expect(read('ಕೊತಿ', 0, list('ಕೋತಿ')).next).toBe(1);
-    expect(read('ಮನೆಯ ಇಂದೆ', 0, list('ಮನೆಯ', 'ಹಿಂದೆ')).next).toBe(2);
-    expect(read('ನಕಲು', 0, list('ನಕ್ಕಳು')).next).toBe(1);
+describe('one word', () => {
+  it('forgives one wrong letter in a longer word', () => expect(heard('बादर', ['बादल']).next).toBe(1));
+  it('does not forgive two', () => expect(heard('बाजार', ['बादल']).next).toBe(0));
+  it('is strict with very short words, where one letter changes everything', () => {
+    expect(heard('आग', ['आम']).next).toBe(0);
+    expect(heard('कल', ['घर']).next).toBe(0);
   });
-  it('does not move for a different word', () => expect(read('ಪುಸ್ತಕ', 0, list('ಬೆಕ್ಕು')).next).toBe(0));
+  it('accepts a listed spelling', () => expect(align(['1'], [{ key: soundKey('एक'), also: ['1'] }], 0).next).toBe(1));
 });
 
-describe('phrases that are still changing', () => {
-  const phrase = (text: string, final = false, id = '1.0') => ({ id, alternatives: [text], final });
-  it('moves on as words appear, and counts nothing twice', () => {
-    const t = new PhraseTracker(day1);
-    expect(t.hear(phrase('एक'), 0).next).toBe(1);
-    expect(t.hear(phrase('एक आम'), 1).next).toBe(2);
-    expect(t.hear(phrase('एक आम था', true), 2)).toMatchObject({ next: 3 });
-    expect(t.hear(phrase('एक आम था', true), 3).next).toBe(3);
+describe('a phrase', () => {
+  const start = ['एक', 'आम', 'था', 'आम', 'पका', 'था'];
+  it('fills several words in order', () => expect(heard('एक आम था आम पका', start).next).toBe(5));
+  it('accepts words joined together, or one word split', () => {
+    expect(heard('आमपका', start, 3).next).toBe(5);
+    expect(heard('छमछमछम', ['छम', 'छम', 'छम']).next).toBe(3);
+    expect(heard('बा दल', ['बादल']).next).toBe(1);
   });
-  it('reports a miss only when the phrase is finished', () => {
-    const t = new PhraseTracker(day1);
-    expect(t.hear(phrase('कुर्सी'), 0).missed).toBeUndefined();
-    expect(t.hear(phrase('कुर्सी', true), 0).missed).toBe('कुर्सी');
+  it('fills one word for each repeat', () => {
+    expect(heard('आ आ', ['आ', 'आ', 'आ', 'आ']).next).toBe(2);
+    expect(heard('आआआआ', ['आ', 'आ', 'आ', 'आ']).next).toBe(4);
+    expect(heard('ಆಆ', ['ಆ', 'ಆ', 'ಆ']).next).toBe(2);
   });
-  it('uses whichever alternative fits best', () => {
-    const t = new PhraseTracker(day1);
-    expect(t.hear({ id: '1.0', alternatives: ['कुर्सी', 'एक आम'], final: true }, 0).next).toBe(2);
-  });
-  it('ignores what is heard while the game is speaking', () => {
-    const t = new PhraseTracker(day1);
-    expect(t.hear(phrase('एक'), 0, 'ignore').next).toBe(0);
-    expect(t.hear(phrase('एक एक'), 0).next).toBe(1);
-  });
-  it('does not count words from before a parent filled one', () => {
-    const t = new PhraseTracker(day1);
-    t.hear(phrase('एक'), 0);
-    t.settle(2);
-    expect(t.hear(phrase('एक था', true), 2).next).toBe(3);
-  });
-});
-
-describe('a full read of every story', () => {
-  it.each((['hi', 'kn'] as const).flatMap((code) => days(code).map((d) => [code, d.day, d.title] as const)))('%s day %i, %s', (code, day) => {
-    const story = storyOf(day, code);
-    const words = wordsOf(story);
-    expect(words.map((w) => w.bare)).toEqual(story.scenes.flatMap((s) => s.sentences.flatMap((x) => x.words)));
-    expect(words.every((w) => w.key.length > 0)).toBe(true);
-    // One word at a time, and one sentence at a time, both reach the end.
-    let index = 0;
-    const slow = new PhraseTracker(words);
-    words.forEach((w, i) => { index = slow.hear({ id: `a${i}`, alternatives: [w.bare], final: true }, index).next; expect(index).toBeGreaterThan(i); });
-    expect(index).toBe(words.length);
-    index = 0;
-    const fluent = new PhraseTracker(words);
-    story.scenes.flatMap((s) => s.sentences).forEach((x, i) => { index = fluent.hear({ id: `b${i}`, alternatives: [x.text], final: true }, index).next; });
-    expect(index).toBe(words.length);
-  });
+  it('does not hold it against her when she repeats the word before', () =>
+    expect(heard('एक', start, 1)).toEqual({ next: 1, rest: [] }));
+  it('lets one misheard word pass when the next one matches', () => expect(heard('एक कुर्सी था', start).next).toBe(3));
+  it('does not skip two misheard words', () => expect(heard('एक कुर्सी मेज़ पका', start).next).toBe(1));
+  it('stays put for stray talk, and reports it', () =>
+    expect(heard('चलो बेटा', start)).toEqual({ next: 0, rest: tokensOf('चलो बेटा') }));
 });

@@ -12,16 +12,16 @@ A hosted web game in which a 6-year-old reads Hindi stories aloud. Each word she
 
 ## Content
 
-- Story text comes from `stories/day-XX.json`. Do not retype or reword Hindi in code.
+- Story text comes from `stories/hi/day-XX.json`. Do not retype or reword Hindi in code.
 - Each day may use only the letters and matras taught so far. Run `node tools/check-letters.mjs` after any change to a story.
-- Other languages have their own folder, such as `stories/kn/` for Kannada. Kannada readers know the vowel signs; for now the only joined letters are doubled ones (ಕ್ಕ).
+- Each language has its own folder: `stories/hi/` for Hindi and `stories/kn/` for Kannada. Kannada readers know the vowel signs; for now the only joined letters are doubled ones (ಕ್ಕ).
 - A story with `"checked": false` stays closed on the child's path. Set it to true only when the owner says a fluent reader has approved the text. Drafts without pictures are in `stories/kn/drafts/`.
 - Text the child must read in the game's own screens follows the same limit. Instructions for parents are in English.
 
 ## Artwork
 
 - All art is SVG drawn by `art/art.mjs`. Reuse its characters so that Uma looks the same everywhere.
-- In `art/scenes/*.svg`, each character and object is a `<g>` with an id such as `uma-1` or `tree-2`. Animate that group with a CSS transform or the Web Animations API. Its parent holds its position, so do not change the parent's transform.
+- In `art/scenes/hi/*.svg` and `art/scenes/kn/*.svg`, each character and object is a `<g>` with an id such as `uma-1` or `tree-2`. Animate that group with a CSS transform or the Web Animations API. Its parent holds its position, so do not change the parent's transform.
 - To change a pose, call the character with other options, for example `characters.uma({l:20,r:150,m:'happy'})`, and swap the two poses. The options are explained at the top of `art/art.mjs`.
 - Devanagari outlines need `paint-order: stroke fill`; without it, lines show where the strokes of a letter overlap.
 
@@ -37,17 +37,32 @@ A hosted web game in which a 6-year-old reads Hindi stories aloud. Each word she
 | --- | --- |
 | `npm install`, then `npx playwright install chromium` | First-time setup (Node 22 or newer) |
 | `npm run dev` | Starts the game on this computer and opens it |
-| `npm run check` | Runs every check: letters, content, types, logic tests, build, and full reads in a real browser |
-| `npm run pictures 2` | After a build, photographs Day 2's animations to `.shots/day-02.png`, to check by eye. `npm run pictures 1 kn` does Kannada |
+| `npm run check` | Runs every check: letters, content, types, layout of the code, logic tests, build, and full reads in a real browser |
+| `npm run format:fix` | Lays out the code in the standard way, which `npm run check` expects |
+| `npm run test:strength` | Breaks the game on purpose in small ways and lists what the logic tests miss. Run it after changing tests or logic |
+| `npm run pictures 2` | After a build, photographs Day 2's animations to `.shots/hi-day-02.png`, to check by eye. `npm run pictures 1 kn` does Kannada |
 
 Work is finished only when `npm run check` passes and any new animation has been looked at with `npm run pictures`. Every push to `main` runs the same checks on GitHub and publishes the site only if they pass.
 
 ## Where things are
 
-- `src/listen/` microphone, recognition (behind the `Recogniser` interface), matching. Extra spellings the recogniser writes go in `stories/alternatives.json`.
-- `src/reader.ts` the rules for tries, help and moving on. It knows nothing about the screen.
-- `src/stage/` scenes and movement. Each day's animation is `src/stage/days/day-XX.ts`, listed in `choreography.ts`. Distances are in scene units (800 x 400).
-- `src/languages.ts` what differs between languages. `check-kannada.html` and `src/review.ts` are the page for the Kannada reader.
-- `art/kannada.mjs` draws the Kannada scenes; `node tools/make-kannada-scenes.mjs` writes them to `art/scenes/`.
-- `src/film/` making and playing her film. `src/screens/` everything shown over the stage.
-- `e2e/fake-speech.ts` is the pretend speech recogniser for browser tests.
+| Folder | What is in it |
+| --- | --- |
+| `src/app/` | `app.ts` moves between screens and days, `session.ts` plays a story, practice or film, `day-state.ts` decides which days are open |
+| `src/reading/` | Matching what was heard, and the rules for tries, help and moving on. It knows nothing about the screen |
+| `src/speech/` | Microphone, recognition (behind the `Recogniser` interface) and the spoken help |
+| `src/stage/` | Scenes and movement. Each story's animation is `days/<language>/day-XX.ts`, listed in `choreography.ts`. Distances are in scene units (800 x 400) |
+| `src/stories/` | Loading stories, and `languages.ts`: everything that differs between languages |
+| `src/film/`, `src/saved/`, `src/ui/` | Her film; what is remembered on the device; the screens, the word strip and the styles |
+| `src/review/` and `check-kannada.html` | The page for the Kannada reader |
+| `stories/<language>/` | The stories, their `index.json`, extra spellings the recogniser writes (`alternatives.json`) and `drafts/` |
+| `art/kannada.mjs` | Draws the Kannada scenes; `node tools/make-kannada-scenes.mjs` writes them to `art/scenes/kn/` |
+
+Pass the language to a function that needs it. Do not read it from a shared variable.
+
+## Tests
+
+- `tests/` checks the logic and `e2e/` plays the built game in a browser. Import `test` from `e2e/game.ts`: it fails on any page error or request to another site.
+- A test must be able to fail. When you add a rule, add a way to break it to `tests/breaks.json` and see that `npm run test:strength` notices.
+- Test what she or a parent would notice, not how the code is written. Do not test the same thing twice, copy settings into a test, or skip a check with an `if`.
+- To add a language: a folder in `stories/`, an entry in `languages.ts`, `library.ts`, `words.ts` and `choreography.ts`, a rule in `tools/check-letters.mjs`, and a font.
