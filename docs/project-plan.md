@@ -37,11 +37,13 @@ Her recordings and the list of what the microphone heard stay out of git.
 
 ## Milestone 1: Running locally
 
-- [ ] Set up the project so that one command starts the game
-- [ ] Rebuild Day 1 with recognition, matching, recording and the story player as separate modules that read `stories/day-01.json`
-- [ ] Make a pretend microphone, so that tests can play a whole story without a real voice
-- [ ] Add automatic checks for letters, missing pictures, word matching and a full read of Day 1, all run by one command
-- [ ] List the commands in `CLAUDE.md`, with what must pass before work counts as finished
+- [x] Set up the project so that one command starts the game
+- [x] Rebuild Day 1 with recognition, matching, recording and the story player as separate modules that read `stories/day-01.json`
+- [x] Make a pretend microphone, so that tests can play a whole story without a real voice
+- [x] Add automatic checks for letters, missing pictures, word matching and a full read of Day 1, all run by one command
+- [x] List the commands in `CLAUDE.md`, with what must pass before work counts as finished
+
+- [ ] Owner and child read Day 1 in the new version with a real microphone
 
 **Done when:** one command starts the game, one command runs every check, and at least 8 of 10 words she reads correctly with a real microphone fill without help.
 

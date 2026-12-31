@@ -1,0 +1,26 @@
+{
+  "name": "bolti-kahani",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --open",
+    "build": "vite build",
+    "preview": "vite preview",
+    "types": "tsc --noEmit",
+    "letters": "node tools/check-letters.mjs",
+    "content": "node tools/check-content.mjs",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "check": "node tools/check-all.mjs",
+    "pictures": "node tools/film-strip.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/baloo-2": "^6.0.2",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

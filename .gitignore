@@ -7,3 +7,6 @@ dist/
 *.wav
 *.webm
 voice-trial/
+test-results/
+playwright-report/
+.shots/

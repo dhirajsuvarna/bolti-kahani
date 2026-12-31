@@ -28,3 +28,22 @@ A hosted web game in which a 6-year-old reads Hindi stories aloud. Each word she
 - Follow `docs/project-plan.md`. Build one milestone at a time, and let the owner try it before the next. Update its status as work is finished.
 - Speech recognition cannot be proven with automated tests. For logic tests, replace `window.SpeechRecognition` with a fake that sends results, and ask the owner to test with a real voice.
 - The owner may not be a programmer. Explain choices in plain words.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm install`, then `npx playwright install chromium` | First-time setup (Node 22 or newer) |
+| `npm run dev` | Starts the game on this computer and opens it |
+| `npm run check` | Runs every check: letters, content, types, logic tests, build, and full reads in a real browser |
+| `npm run pictures 2` | After a build, photographs Day 2's animations to `.shots/day-02.png`, to check by eye |
+
+Work is finished only when `npm run check` passes and any new animation has been looked at with `npm run pictures`. Every push to `main` runs the same checks on GitHub and publishes the site only if they pass.
+
+## Where things are
+
+- `src/listen/` microphone, recognition (behind the `Recogniser` interface), matching. Extra spellings the recogniser writes go in `stories/alternatives.json`.
+- `src/reader.ts` the rules for tries, help and moving on. It knows nothing about the screen.
+- `src/stage/` scenes and movement. Each day's animation is `src/stage/days/day-XX.ts`, listed in `choreography.ts`. Distances are in scene units (800 x 400).
+- `src/film/` making and playing her film. `src/screens/` everything shown over the stage.
+- `e2e/fake-speech.ts` is the pretend speech recogniser for browser tests.
