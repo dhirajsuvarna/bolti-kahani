@@ -43,3 +43,36 @@ summary { cursor: pointer; }
 details .alt { background: var(--story); }
 table { border-collapse: collapse; width: 100%; font-size: 16px; }
 td, th { padding: 3px 10px 3px 0; text-align: left; border-bottom: 1px solid #e6dcd3; }
+#leave { position: absolute; right: 12px; top: 18px; width: 48px; height: 48px; font-size: 24px; line-height: 1; background: #fffc; z-index: 3; }
+
+.card.home { background: linear-gradient(#bfe8f7 0 55%, #a5d86e 55% 78%, #6cbf4b 78%); align-content: safe center; }
+.card.home h1 { font-size: clamp(40px, 9vh, 80px); }
+.path { isolation: isolate; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, clamp(84px, 15vw, 150px)); gap: 6px clamp(8px, 2vw, 28px); }
+.path li { display: grid; justify-items: center; align-content: start; position: relative; }
+/* The dotted road from one day to the next. Every second row runs backwards. */
+.path li::before { content: ""; position: absolute; top: calc(min(13vh, 100px) / 2); left: -50%; width: 100%; border-top: 8px dotted #fff; z-index: -1; }
+.path li:nth-child(5n + 1)::before { display: none; }
+@media (min-width: 640px) {
+  .path li:nth-child(n + 6):nth-child(-n + 10) { grid-row: 2; }
+  .path li:nth-child(6) { grid-column: 5; } .path li:nth-child(7) { grid-column: 4; } .path li:nth-child(8) { grid-column: 3; } .path li:nth-child(9) { grid-column: 2; } .path li:nth-child(10) { grid-column: 1; }
+  .path li:nth-child(n + 7):nth-child(-n + 10)::before { left: 50%; }
+}
+@media (max-width: 639px) { .path { grid-template-columns: repeat(3, 1fr); } .path li::before { display: none; } }
+.stop { position: relative; width: min(13vh, 100px); height: min(13vh, 100px); padding: 0; background: var(--colour); border: 5px solid var(--ink); border-radius: 50%; }
+.stop .cover { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
+.stop img { width: 100%; height: 100%; object-fit: cover; }
+.stop .number { position: absolute; right: -8px; bottom: -8px; min-width: 34px; height: 34px; line-height: 32px; border-radius: 99px; background: #fff; border: 3px solid var(--ink); font-weight: 800; }
+.stop.finished .number { background: #ffd45c; }
+.stop:disabled { cursor: default; border-color: #7d6f63; color: #5d5046; }
+.stop:disabled .number { border-color: #7d6f63; }
+.stop:disabled img { filter: grayscale(1) opacity(.35); }
+/* The picture moves, not the button, so that it is easy to tap. */
+.stop.next { border-color: var(--hot); box-shadow: 0 0 0 6px #fff; }
+.stop.next .cover { animation: beckon 1.6s ease-in-out infinite; }
+@keyframes beckon { 50% { transform: scale(.9); } }
+.path .title { min-height: 1.5em; font-weight: 800; font-size: 18px; line-height: 1.4; margin-top: 8px; }
+
+.pictures { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.picture { display: grid; justify-items: center; background: #fff; border-radius: 22px; padding: 8px 16px 2px; font-size: clamp(24px, 4.5vh, 34px); font-weight: 800; line-height: 1.5; }
+.picture img { width: clamp(64px, 13vh, 110px); height: clamp(64px, 13vh, 110px); }
+.card.intro h1 { font-size: clamp(40px, 9vh, 84px); }

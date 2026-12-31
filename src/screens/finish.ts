@@ -22,14 +22,16 @@ const saveFilm = (film: Film, day: number): void => {
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 };
 
-export interface FinishActions { watch: () => void; again: () => void }
+export interface FinishActions { watch: () => void; again: () => void; home: () => void; next?: () => void }
 
 export const showFinish = (story: Story, results: WordResult[], film: Film | null, on: FinishActions): void => {
   const hard = [...new Set(results.filter((r) => r.helped).map((r) => r.word))];
   showScreen('finish',
     h('h1', { lang: 'hi' }, 'वाह!'),
     film ? h('button', { className: 'go', type: 'button', onclick: on.watch }, '▶ Watch her film') : '',
+    on.next ? h('button', { className: 'go', type: 'button', ariaLabel: 'Next story', onclick: on.next }, '→') : '',
     h('div', { className: 'row' },
+      h('button', { className: 'alt', type: 'button', onclick: on.home }, 'All stories'),
       h('button', { className: 'alt', type: 'button', onclick: on.again }, 'Read the story again'),
       film && h('button', { className: 'alt', type: 'button', onclick: () => saveFilm(film, story.day) }, 'Save her voice (.wav)')),
     hard.length ? h('div', { className: 'practise' }, h('p', { className: 'note' }, 'Words to practise together:'), h('div', { className: 'chips', lang: 'hi' }, ...hard.map((w) => h('span', {}, w)))) : '',

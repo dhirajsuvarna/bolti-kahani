@@ -13,6 +13,7 @@ test('reads Day 1 aloud from start to film, with help on one word', async ({ pag
   page.on('request', (r) => { if (!/^(http:\/\/localhost:4173|data:|blob:)/.test(r.url())) outside.push(r.url()); });
   await fakeSpeech(page);
   await page.goto('/');
+  await page.getByRole('button', { name: 'Day 1' , exact: true }).click();
   await expect(page.getByText('may send her voice to its online speech service')).toBeVisible();
   await page.getByRole('button', { name: 'Start with the microphone' }).click();
   const done = page.locator('.word.done');
@@ -37,6 +38,7 @@ test('reads Day 1 aloud from start to film, with help on one word', async ({ pag
 test('a parent can fill every word without the microphone', async ({ page }) => {
   await hurry(page);
   await page.goto('/');
+  await page.getByRole('button', { name: 'Day 1' , exact: true }).click();
   await page.getByRole('button', { name: 'Play without the microphone' }).click();
   for (let i = 1; i <= story.wordCount; i++) {
     await page.keyboard.press('Space');

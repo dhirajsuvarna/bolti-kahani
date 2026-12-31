@@ -59,10 +59,10 @@ Her recordings and the list of what the microphone heard stay out of git.
 
 ## Milestone 3: Days 1 to 3
 
-- [ ] Story player runs any story file
-- [ ] Animate Days 2 and 3
-- [ ] Home path and picture words
-- [ ] Save progress on the device
+- [x] Story player runs any story file
+- [x] Animate Days 2 and 3
+- [x] Home path and picture words
+- [x] Save progress on the device
 
 **Done when:** all three days play one after another, and progress survives a restart.
 

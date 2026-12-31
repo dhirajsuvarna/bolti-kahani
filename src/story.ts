@@ -29,16 +29,15 @@ export interface Word {
   endsScene: boolean;
 }
 
-const storyFiles = import.meta.glob<Story>('../stories/day-*.json', { import: 'default' });
+const storyFiles = import.meta.glob<Story>('../stories/day-*.json', { import: 'default', eager: true });
 const artFiles = import.meta.glob<string>('../art/{scenes,icons}/*.svg', { query: '?url', import: 'default', eager: true });
 
 export const days = index;
 
-export const loadStory = (day: number): Promise<Story> => {
-  const file = index.find((d) => d.day === day)?.file;
-  const load = file && storyFiles[`../${file}`];
-  if (!load) throw new Error(`There is no story for day ${day}`);
-  return load();
+export const storyOf = (day: number): Story => {
+  const story = storyFiles[`../${index.find((d) => d.day === day)?.file}`];
+  if (!story) throw new Error(`There is no story for day ${day}`);
+  return story;
 };
 
 /** Turns a path written in a story file into the address of the picture on the site. */

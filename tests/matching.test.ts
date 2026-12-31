@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { align, tokensOf } from '../src/listen/matching';
 import { PhraseTracker } from '../src/listen/phrases';
-import { days, loadStory, makeWord, wordsOf } from '../src/story';
+import { days, makeWord, storyOf, wordsOf } from '../src/story';
 
-const day1 = wordsOf(await loadStory(1));
+const day1 = wordsOf(storyOf(1));
 const read = (text: string, from = 0, words = day1) => align(tokensOf(text), words, from);
 const list = (...w: string[]) => w.map((x) => makeWord(x));
 
@@ -68,8 +68,8 @@ describe('phrases that are still changing', () => {
 });
 
 describe('a full read of every story', () => {
-  it.each(days.map((d) => [d.day, d.title]))('day %i, %s', async (day) => {
-    const story = await loadStory(day);
+  it.each(days.map((d) => [d.day, d.title]))('day %i, %s', (day) => {
+    const story = storyOf(day);
     const words = wordsOf(story);
     expect(words.map((w) => w.bare)).toEqual(story.scenes.flatMap((s) => s.sentences.flatMap((x) => x.words)));
     expect(words.every((w) => w.key.length > 0)).toBe(true);

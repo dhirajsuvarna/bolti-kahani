@@ -10,7 +10,10 @@ const server = await preview({ preview: { port: 4200 + day, strictPort: true } }
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 900, height: 480 } });
 page.on('pageerror', (e) => console.log('ERROR', e.message));
-await page.goto(`http://localhost:${4200 + day}/?day=${day}`);
+await page.goto(`http://localhost:${4200 + day}/`);
+await page.evaluate((d) => { const days = {}; for (let i = 1; i < d; i++) days[i] = { finished: 1, last: '', results: [] }; localStorage.setItem('bolti-kahani', JSON.stringify({ days })); }, day);
+await page.reload();
+await page.click(`.path li:nth-child(${day}) button`);
 await page.click('#start-by-hand');
 const rows = [];
 for (const s of story.scenes) for (const x of s.sentences) {

@@ -9,46 +9,67 @@ import type { Recorder } from './listen/recorder';
 import { fillByHand, helpWithWord, isReading, openMicrophone, playStory, watchFilm } from './play';
 import type { WordResult } from './reader';
 import { showFinish } from './screens/finish';
+import { showHome } from './screens/home';
 import { showIntro } from './screens/intro';
 import { hideScreen, showScreen } from './screens/screen';
+import { isAnimated } from './stage/choreography';
 import { Stage } from './stage/stage';
-import { loadStory, wordsOf } from './story';
+import { recordDay } from './store';
+import { storyOf, wordsOf } from './story';
 import { Strip } from './strip';
 
 const stage = new Stage($('stage'));
 const strip = new Strip($('strip'), helpWithWord);
 let current = new AbortController();
 
-const openDay = async (day: number): Promise<void> => {
-  current.abort();
-  const signal = (current = new AbortController()).signal;
-  const story = await loadStory(day);
-  const words = wordsOf(story);
-  await stage.load(story, words);
-  if (signal.aborted) return;
-  document.body.style.setProperty('--story', story.color);
-  document.title = story.title;
-  strip.load(words);
+/** Stops whatever is playing and gives the next activity its own signal. */
+const begin = (): AbortSignal => { current.abort(); return (current = new AbortController()).signal; };
 
-  const finish = (results: WordResult[], film: Film | null) => showFinish(story, results, film, {
-    watch: async () => { hideScreen(); await watchFilm(film!, stage, strip, signal); if (!signal.aborted) finish(results, film); },
-    again: () => void openDay(day),
-  });
-  const read = async (withMicrophone: boolean) => {
-    let recorder: Recorder | null = null;
-    try { if (withMicrophone) recorder = await openMicrophone(); } catch (e) {
-      intro(`The microphone could not be opened (${(e as Error).name}). Allow it for this page from the icon in the address bar and try again, or play without it.`);
-      return;
-    }
-    if (signal.aborted) { recorder?.close(); return; }
-    hideScreen();
-    const done = await playStory(words, stage, strip, recorder, signal);
-    if (!done) return;
-    if (done.film) { await watchFilm(done.film, stage, strip, signal); if (signal.aborted) return; }
-    finish(done.results, done.film);
-  };
-  const intro = (warning?: string) => showIntro(story, (mic) => void read(mic), warning);
-  intro();
+const home = (): void => {
+  begin();
+  stage.clear();
+  document.title = 'उमा';
+  document.body.style.removeProperty('--story');
+  showHome((day) => void openDay(day));
+};
+
+const openDay = async (day: number): Promise<void> => {
+  const signal = begin();
+  try {
+    const story = storyOf(day);
+    const words = wordsOf(story);
+    await stage.load(story, words);
+    if (signal.aborted) return;
+    document.body.style.setProperty('--story', story.color);
+    document.title = story.title;
+    strip.load(words);
+
+    const finish = (results: WordResult[], film: Film | null) => showFinish(story, results, film, {
+      watch: async () => { hideScreen(); await watchFilm(film!, stage, strip, signal); if (!signal.aborted) finish(results, film); },
+      again: () => void openDay(day),
+      home,
+      next: isAnimated(day + 1) ? () => void openDay(day + 1) : undefined,
+    });
+    const read = async (withMicrophone: boolean) => {
+      let recorder: Recorder | null = null;
+      try { if (withMicrophone) recorder = await openMicrophone(); } catch (e) {
+        intro(`The microphone could not be opened (${(e as Error).name}). Allow it for this page from the icon in the address bar and try again, or play without it.`);
+        return;
+      }
+      if (signal.aborted) { recorder?.close(); return; }
+      hideScreen();
+      const done = await playStory(words, stage, strip, recorder, signal);
+      if (!done) return;
+      recordDay(day, done.results);
+      if (done.film) { await watchFilm(done.film, stage, strip, signal); if (signal.aborted) return; }
+      finish(done.results, done.film);
+    };
+    const intro = (warning?: string) => showIntro(story, { start: (mic) => void read(mic), home }, warning);
+    intro();
+  } catch (e) {
+    console.error(e);
+    if (!signal.aborted) showScreen('intro', 'The story could not be loaded. Check the internet and reload the page.');
+  }
 };
 
 addEventListener('keydown', (e) => {
@@ -57,5 +78,6 @@ addEventListener('keydown', (e) => {
   if (!e.repeat) fillByHand();
 });
 $('fill').onclick = fillByHand;
+$('leave').onclick = home;
 
-openDay(1).catch((e) => { console.error(e); showScreen('intro', 'The story could not be loaded. Check the internet and reload the page.'); });
+home();
