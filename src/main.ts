@@ -2,6 +2,8 @@ import '@fontsource/baloo-2/devanagari-600.css';
 import '@fontsource/baloo-2/devanagari-800.css';
 import '@fontsource/baloo-2/latin-600.css';
 import '@fontsource/baloo-2/latin-800.css';
+import '@fontsource/baloo-tamma-2/kannada-600.css';
+import '@fontsource/baloo-tamma-2/kannada-800.css';
 import './style.css';
 import { $ } from './dom';
 import type { Film } from './film/make-film';
@@ -15,8 +17,8 @@ import { showParentGate } from './screens/parent';
 import { hideScreen, showScreen } from './screens/screen';
 import { isAnimated } from './stage/choreography';
 import { Stage } from './stage/stage';
-import { practiceBefore, recordDay, recordPractice } from './store';
-import { storyOf, wordsOf } from './story';
+import { chooseLanguage, language, practiceBefore, recordDay, recordPractice } from './store';
+import { isChecked, storyOf, wordsOf } from './story';
 import { Strip } from './strip';
 
 const stage = new Stage($('stage'));
@@ -29,9 +31,10 @@ const begin = (): AbortSignal => { current.abort(); return (current = new AbortC
 const home = (): void => {
   begin();
   stage.clear();
-  document.title = 'उमा';
+  document.title = language().home;
+  $('strip').lang = language().code;
   document.body.style.removeProperty('--story');
-  showHome((day) => void openDay(day), () => showParentGate({ home, open: (day) => void openDay(day) }));
+  showHome((day) => void openDay(day), () => showParentGate({ home, open: (day) => void openDay(day) }), (code) => { chooseLanguage(code); home(); });
 };
 
 const openDay = async (day: number): Promise<void> => {
@@ -49,7 +52,7 @@ const openDay = async (day: number): Promise<void> => {
       watch: async () => { hideScreen(); await watchFilm(film!, stage, strip, signal); if (!signal.aborted) finish(results, film); },
       again: () => void openDay(day),
       home,
-      next: isAnimated(day + 1) ? () => void openDay(day + 1) : undefined,
+      next: isAnimated(day + 1) && isChecked(day + 1) ? () => void openDay(day + 1) : undefined,
     });
     const practice = practiceBefore(day);
     const read = async (withMicrophone: boolean, practise: boolean) => {

@@ -1,7 +1,11 @@
 // The story files, and the story as one long list of words to read.
-import alternatives from '../stories/alternatives.json';
-import index from '../stories/index.json';
+import hindiSpellings from '../stories/alternatives.json';
+import hindi from '../stories/index.json';
+import kannadaSpellings from '../stories/kn/alternatives.json';
+import kannada from '../stories/kn/index.json';
+import type { LanguageCode } from './languages';
 import { soundKey } from './listen/matching';
+import { language } from './store';
 
 export interface Sentence { text: string; words: string[]; animation: string }
 export interface SceneData { scene: number; art: string; sentences: Sentence[]; roman: string; english: string }
@@ -15,6 +19,8 @@ export interface Story {
   scenes: SceneData[];
   parentQuestion: string;
   wordCount: number;
+  /** False until a fluent reader has approved the text. The child's path does not open such a story. */
+  checked?: boolean;
 }
 
 export interface Word {
@@ -29,16 +35,18 @@ export interface Word {
   endsScene: boolean;
 }
 
-const storyFiles = import.meta.glob<Story>('../stories/day-*.json', { import: 'default', eager: true });
+const storyFiles = import.meta.glob<Story>(['../stories/day-*.json', '../stories/kn/day-*.json'], { import: 'default', eager: true });
 const artFiles = import.meta.glob<string>('../art/{scenes,icons}/*.svg', { query: '?url', import: 'default', eager: true });
 
-export const days = index;
+const lists = { hi: hindi, kn: kannada };
+export const days = (code: LanguageCode = language().code) => lists[code];
 
-export const storyOf = (day: number): Story => {
-  const story = storyFiles[`../${index.find((d) => d.day === day)?.file}`];
+export const storyOf = (day: number, code?: LanguageCode): Story => {
+  const story = storyFiles[`../${days(code).find((d) => d.day === day)?.file}`];
   if (!story) throw new Error(`There is no story for day ${day}`);
   return story;
 };
+export const isChecked = (day: number): boolean => storyOf(day).checked !== false;
 
 /** Turns a path written in a story file into the address of the picture on the site. */
 export const artUrl = (path: string): string => {
@@ -47,7 +55,7 @@ export const artUrl = (path: string): string => {
   return url;
 };
 
-const spellings: Record<string, string[] | undefined> = alternatives;
+const spellings: Record<string, string[] | undefined> = { ...hindiSpellings, ...kannadaSpellings };
 
 export const makeWord = (bare: string, text = bare, place: Partial<Word> = {}): Word => ({
   text, bare, key: soundKey(bare), also: (spellings[bare] ?? []).map(soundKey), scene: 0, finishes: -1, endsScene: false, ...place,

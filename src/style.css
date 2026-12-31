@@ -2,7 +2,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { height: 100%; margin: 0; }
-body { background: var(--story); color: var(--ink); font: 600 17px/1.5 "Baloo 2", "Nirmala UI", sans-serif; overflow: hidden; display: grid; grid-template-rows: 75fr 25fr; transition: background .5s; }
+body { background: var(--story); color: var(--ink); font: 600 17px/1.5 "Baloo 2", "Baloo Tamma 2", "Nirmala UI", sans-serif; overflow: hidden; display: grid; grid-template-rows: 75fr 25fr; transition: background .5s; }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; border-radius: 99px; }
 button:focus-visible, summary:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 
@@ -79,7 +79,7 @@ td, th { padding: 3px 10px 3px 0; text-align: left; border-bottom: 1px solid #e6
 
 .switch { background: #fff; border-radius: 16px; padding: 8px 16px; cursor: pointer; }
 .switch input { width: 20px; height: 20px; vertical-align: -4px; accent-color: var(--hot); }
-.switch [lang="hi"] { font-weight: 800; }
+.switch [lang] { font-weight: 800; }
 .card.parent { background: #f4efe6; }
 .gate { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; font-size: 24px; }
 .gate input { width: 4em; font: inherit; padding: 6px 12px; border: 3px solid var(--ink); border-radius: 12px; text-align: center; }
@@ -96,3 +96,10 @@ td, th { padding: 3px 10px 3px 0; text-align: left; border-bottom: 1px solid #e6
 .day { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .days { list-style: none; margin: 0; padding: 0; } .days li { border-top: 1px solid #e6dcd3; padding: 8px 0; }
 .state { font-size: 15px; color: #6b5a4c; }
+
+.languages { gap: 6px; }
+.languages .alt { padding: 4px 16px; min-height: 40px; background: #fff9; }
+.languages .alt[aria-pressed="true"] { background: #fff; box-shadow: inset 0 0 0 3px var(--ink); }
+.path:has(li:only-child) { grid-template-columns: auto; }
+/* Kannada hangs letters below the line, so it needs more room. */
+#strip:lang(kn) .track { font-size: min(13vh, 13vw); line-height: 1.7; }

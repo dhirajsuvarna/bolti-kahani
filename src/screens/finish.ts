@@ -1,6 +1,7 @@
 import { h } from '../dom';
 import { filmAsWav, type Film } from '../film/make-film';
 import type { WordResult } from '../reader';
+import { language } from '../store';
 import type { Story } from '../story';
 import { showScreen } from './screen';
 
@@ -27,14 +28,14 @@ export interface FinishActions { watch: () => void; again: () => void; home: () 
 export const showFinish = (story: Story, results: WordResult[], film: Film | null, on: FinishActions): void => {
   const hard = [...new Set(results.filter((r) => r.helped).map((r) => r.word))];
   showScreen('finish',
-    h('h1', { lang: 'hi' }, 'वाह!'),
+    h('h1', { lang: language().code }, language().praise),
     film ? h('button', { className: 'go', type: 'button', onclick: on.watch }, '▶ Watch her film') : '',
     on.next ? h('button', { className: 'go', type: 'button', ariaLabel: 'Next story', onclick: on.next }, '→') : '',
     h('div', { className: 'row' },
       h('button', { className: 'alt', type: 'button', onclick: on.home }, 'All stories'),
       h('button', { className: 'alt', type: 'button', onclick: on.again }, 'Read the story again'),
       film && h('button', { className: 'alt', type: 'button', onclick: () => saveFilm(film, story.day) }, 'Save her voice (.wav)')),
-    hard.length ? h('div', { className: 'practise' }, h('p', { className: 'note' }, 'Words to practise together:'), h('div', { className: 'chips', lang: 'hi' }, ...hard.map((w) => h('span', {}, w)))) : '',
+    hard.length ? h('div', { className: 'practise' }, h('p', { className: 'note' }, 'Words to practise together:'), h('div', { className: 'chips', lang: language().code }, ...hard.map((w) => h('span', {}, w)))) : '',
     h('p', { className: 'note' }, h('b', {}, 'Ask her: '), story.parentQuestion),
     h('details', {}, h('summary', {}, 'For parents: what the microphone heard'), heardTable(results)));
 };

@@ -1,0 +1,161 @@
+{
+ "day": 2,
+ "title": "ದೊಡ್ಡ ಮಾವು",
+ "titleEnglish": "The big mango",
+ "checked": false,
+ "newSigns": "all vowel signs, doubled letters",
+ "scenes": [
+  {
+   "scene": 1,
+   "sentences": [
+    {
+     "text": "ಮರದಲ್ಲಿ ಒಂದು ಮಾವು ಇತ್ತು.",
+     "words": [
+      "ಮರದಲ್ಲಿ",
+      "ಒಂದು",
+      "ಮಾವು",
+      "ಇತ್ತು"
+     ],
+     "animation": "A mango swings on the tree"
+    },
+    {
+     "text": "ಅದು ತುಂಬಾ ದೊಡ್ಡದು!",
+     "words": [
+      "ಅದು",
+      "ತುಂಬಾ",
+      "ದೊಡ್ಡದು"
+     ],
+     "animation": "The mango grows huge and the branch bends"
+    }
+   ],
+   "roman": "maradalli ondu maavu ittu. adu tumbaa doDDadu!",
+   "english": "There was a mango on the tree. It was very big!"
+  },
+  {
+   "scene": 2,
+   "sentences": [
+    {
+     "text": "ಉಮಾ ಎಳೆದಳು.",
+     "words": [
+      "ಉಮಾ",
+      "ಎಳೆದಳು"
+     ],
+     "animation": "Uma pulls the mango with both hands"
+    },
+    {
+     "text": "ಮಾವು ಬೀಳಲಿಲ್ಲ.",
+     "words": [
+      "ಮಾವು",
+      "ಬೀಳಲಿಲ್ಲ"
+     ],
+     "animation": "The mango springs back"
+    }
+   ],
+   "roman": "umaa eLedaLu. maavu bILalilla.",
+   "english": "Uma pulled. The mango did not fall."
+  },
+  {
+   "scene": 3,
+   "sentences": [
+    {
+     "text": "ಕೋತಿ ಬಂತು.",
+     "words": [
+      "ಕೋತಿ",
+      "ಬಂತು"
+     ],
+     "animation": "A monkey hops in"
+    },
+    {
+     "text": "ಕೋತಿಯೂ ಎಳೆಯಿತು.",
+     "words": [
+      "ಕೋತಿಯೂ",
+      "ಎಳೆಯಿತು"
+     ],
+     "animation": "The monkey holds Uma and they pull together"
+    },
+    {
+     "text": "ಮಾವು ಬೀಳಲಿಲ್ಲ.",
+     "words": [
+      "ಮಾವು",
+      "ಬೀಳಲಿಲ್ಲ"
+     ],
+     "animation": "The mango springs back again"
+    }
+   ],
+   "roman": "kOti bantu. kOtiyU eLeyitu. maavu bILalilla.",
+   "english": "A monkey came. The monkey pulled too. The mango did not fall."
+  },
+  {
+   "scene": 4,
+   "sentences": [
+    {
+     "text": "ಆನೆ ಬಂತು.",
+     "words": [
+      "ಆನೆ",
+      "ಬಂತು"
+     ],
+     "animation": "An elephant walks in and the ground shakes"
+    },
+    {
+     "text": "ಆನೆಯೂ ಎಳೆಯಿತು.",
+     "words": [
+      "ಆನೆಯೂ",
+      "ಎಳೆಯಿತು"
+     ],
+     "animation": "All three pull in a line"
+    }
+   ],
+   "roman": "aane bantu. aaneyU eLeyitu.",
+   "english": "An elephant came. The elephant pulled too."
+  },
+  {
+   "scene": 5,
+   "sentences": [
+    {
+     "text": "ಮಾವು ಬಿತ್ತು!",
+     "words": [
+      "ಮಾವು",
+      "ಬಿತ್ತು"
+     ],
+     "animation": "The mango comes off"
+    },
+    {
+     "text": "ಎಲ್ಲರೂ ಬಿದ್ದರು!",
+     "words": [
+      "ಎಲ್ಲರೂ",
+      "ಬಿದ್ದರು"
+     ],
+     "animation": "Everyone tumbles over backwards"
+    }
+   ],
+   "roman": "maavu bittu! ellarU biddaru!",
+   "english": "The mango fell! Everyone fell over!"
+  },
+  {
+   "scene": 6,
+   "sentences": [
+    {
+     "text": "ಎಲ್ಲರೂ ಮಾವು ತಿಂದರು.",
+     "words": [
+      "ಎಲ್ಲರೂ",
+      "ಮಾವು",
+      "ತಿಂದರು"
+     ],
+     "animation": "The three friends share the mango"
+    },
+    {
+     "text": "ತುಂಬಾ ಸಿಹಿ!",
+     "words": [
+      "ತುಂಬಾ",
+      "ಸಿಹಿ"
+     ],
+     "animation": "They rub their tummies and smile"
+    }
+   ],
+   "roman": "ellarU maavu tindaru. tumbaa sihi!",
+   "english": "Everyone ate the mango. So sweet!"
+  }
+ ],
+ "parentQuestion": "Who helped Uma? What is hard to do alone but easy together?",
+ "wordCount": 30
+}

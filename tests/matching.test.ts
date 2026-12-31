@@ -36,6 +36,16 @@ describe('matching', () => {
   });
 });
 
+describe('Kannada', () => {
+  it('accepts long and short vowels, doubled letters and similar consonants', () => {
+    expect(read('ಬೆಕು', 0, list('ಬೆಕ್ಕು')).next).toBe(1);
+    expect(read('ಕೊತಿ', 0, list('ಕೋತಿ')).next).toBe(1);
+    expect(read('ಮನೆಯ ಇಂದೆ', 0, list('ಮನೆಯ', 'ಹಿಂದೆ')).next).toBe(2);
+    expect(read('ನಕಲು', 0, list('ನಕ್ಕಳು')).next).toBe(1);
+  });
+  it('does not move for a different word', () => expect(read('ಪುಸ್ತಕ', 0, list('ಬೆಕ್ಕು')).next).toBe(0));
+});
+
 describe('phrases that are still changing', () => {
   const phrase = (text: string, final = false, id = '1.0') => ({ id, alternatives: [text], final });
   it('moves on as words appear, and counts nothing twice', () => {
@@ -68,8 +78,8 @@ describe('phrases that are still changing', () => {
 });
 
 describe('a full read of every story', () => {
-  it.each(days.map((d) => [d.day, d.title]))('day %i, %s', (day) => {
-    const story = storyOf(day);
+  it.each((['hi', 'kn'] as const).flatMap((code) => days(code).map((d) => [code, d.day, d.title] as const)))('%s day %i, %s', (code, day) => {
+    const story = storyOf(day, code);
     const words = wordsOf(story);
     expect(words.map((w) => w.bare)).toEqual(story.scenes.flatMap((s) => s.sentences.flatMap((x) => x.words)));
     expect(words.every((w) => w.key.length > 0)).toBe(true);

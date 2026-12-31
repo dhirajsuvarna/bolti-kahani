@@ -21,6 +21,7 @@ Agreed with the owner on 31 December 2026. This file is the source of truth for 
 | 6 | Days 9 to 15 | Not started |
 | 7 | Birthday ending and polish | Not started |
 | 8 | Phones and tablets (optional) | Not started |
+| K | Kannada | Story 1 playable as a draft, waiting for a fluent reader and a real-voice test |
 
 ## Milestone 0: Git and voice trial
 
@@ -104,3 +105,19 @@ Her recordings and the list of what the microphone heard stay out of git.
 **Done when:** a story plays from start to film on the chosen device.
 
 If she will mainly use a phone or tablet, move this to just after milestone 1.
+
+## Milestone K: Kannada
+
+Decided with the owner on 31 December 2026: she knows the Kannada letters and most signs; the stories are new, not translations; a family member or friend checks the text; there is no spoken help for now, so the game asks the parent to say a hard word.
+
+- [x] Choose a language on the home screen, with separate progress for each
+- [x] Listen for Kannada (`kn-IN`) and match close spellings
+- [x] Draft stories 1 to 3, and make story 1 playable from the parent area
+- [x] Page for the reader: `check-kannada.html`
+- [ ] Reader approves or corrects stories 1 to 3
+- [ ] Owner tests story 1 with a real microphone
+- [ ] Draw and animate stories 2 and 3 after their text is approved
+- [ ] Plan the remaining stories
+- [ ] Decide on spoken help: a recorded family voice, or a computer-made one
+
+**Done when:** three approved Kannada stories play one after another, and at least 8 of 10 words she reads correctly fill without help.

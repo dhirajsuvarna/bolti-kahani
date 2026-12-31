@@ -37,6 +37,8 @@ export class BrowserRecogniser implements Recogniser {
   private toldSilent = false;
   private voiceWithoutWords = 0;
 
+  constructor(private language: string) {}
+
   start(track?: MediaStreamTrack): void {
     this.track = track;
     this.anyWords = this.toldSilent = false;
@@ -63,7 +65,7 @@ export class BrowserRecogniser implements Recogniser {
     if (!Api) { this.onError('unsupported'); return; }
     const me = (this.current = new Api());
     const session = ++this.session;
-    me.lang = 'hi-IN';
+    me.lang = this.language;
     me.continuous = true;
     me.interimResults = true;
     me.maxAlternatives = 5;

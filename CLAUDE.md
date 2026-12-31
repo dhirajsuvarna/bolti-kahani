@@ -14,6 +14,8 @@ A hosted web game in which a 6-year-old reads Hindi stories aloud. Each word she
 
 - Story text comes from `stories/day-XX.json`. Do not retype or reword Hindi in code.
 - Each day may use only the letters and matras taught so far. Run `node tools/check-letters.mjs` after any change to a story.
+- Other languages have their own folder, such as `stories/kn/` for Kannada. Kannada readers know the vowel signs; for now the only joined letters are doubled ones (ಕ್ಕ).
+- A story with `"checked": false` stays closed on the child's path. Set it to true only when the owner says a fluent reader has approved the text. Drafts without pictures are in `stories/kn/drafts/`.
 - Text the child must read in the game's own screens follows the same limit. Instructions for parents are in English.
 
 ## Artwork
@@ -36,7 +38,7 @@ A hosted web game in which a 6-year-old reads Hindi stories aloud. Each word she
 | `npm install`, then `npx playwright install chromium` | First-time setup (Node 22 or newer) |
 | `npm run dev` | Starts the game on this computer and opens it |
 | `npm run check` | Runs every check: letters, content, types, logic tests, build, and full reads in a real browser |
-| `npm run pictures 2` | After a build, photographs Day 2's animations to `.shots/day-02.png`, to check by eye |
+| `npm run pictures 2` | After a build, photographs Day 2's animations to `.shots/day-02.png`, to check by eye. `npm run pictures 1 kn` does Kannada |
 
 Work is finished only when `npm run check` passes and any new animation has been looked at with `npm run pictures`. Every push to `main` runs the same checks on GitHub and publishes the site only if they pass.
 
@@ -45,5 +47,7 @@ Work is finished only when `npm run check` passes and any new animation has been
 - `src/listen/` microphone, recognition (behind the `Recogniser` interface), matching. Extra spellings the recogniser writes go in `stories/alternatives.json`.
 - `src/reader.ts` the rules for tries, help and moving on. It knows nothing about the screen.
 - `src/stage/` scenes and movement. Each day's animation is `src/stage/days/day-XX.ts`, listed in `choreography.ts`. Distances are in scene units (800 x 400).
+- `src/languages.ts` what differs between languages. `check-kannada.html` and `src/review.ts` are the page for the Kannada reader.
+- `art/kannada.mjs` draws the Kannada scenes; `node tools/make-kannada-scenes.mjs` writes them to `art/scenes/`.
 - `src/film/` making and playing her film. `src/screens/` everything shown over the stage.
 - `e2e/fake-speech.ts` is the pretend speech recogniser for browser tests.

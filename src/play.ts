@@ -6,11 +6,14 @@ import { BrowserRecogniser, type Problem } from './listen/recogniser';
 import { Recorder } from './listen/recorder';
 import { say } from './listen/say';
 import { Reader, type WordResult } from './reader';
+import { language } from './store';
 import type { Stage } from './stage/stage';
 import { makeWord, type Word } from './story';
 import type { Strip } from './strip';
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+/** Without spoken help, the game stops listening for this long while a parent says the word. */
+const PARENT_SAYS = 3000;
 const PROBLEMS: Record<Problem, string> = {
   unsupported: 'This browser cannot recognise speech. Press Space (or ✓) each time she reads a word.',
   blocked: 'The browser is not letting the game recognise speech. Press Space (or ✓) each time she reads a word.',
@@ -39,9 +42,9 @@ export const readWords = (words: Word[], view: View, recorder: Recorder | null, 
     document.body.classList.add('reading');
     let warned = false;
     const mine = (reader = new Reader(words, {
-      say,
+      say: language().voice ? say : async () => { tell('She needs help with this word. Say it to her, then let her say it.'); await wait(PARENT_SAYS); },
       recorder: recorder ?? undefined,
-      recogniser: recorder ? new BrowserRecogniser() : undefined,
+      recogniser: recorder ? new BrowserRecogniser(language().speech) : undefined,
       events: {
         filled: (i) => { if (!warned) tell(''); view.strip.fill(i); view.stage.read(i); },
         nudge: () => view.strip.nudge(),

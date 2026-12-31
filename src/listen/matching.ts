@@ -3,18 +3,23 @@
 /** Letters that a young reader or the recogniser may swap are folded into one. */
 const FOLD: Record<string, string> = {
   आ: 'ा', इ: 'ि', ई: 'ि', 'ी': 'ि', उ: 'ु', ऊ: 'ु', 'ू': 'ु', ए: 'े', ऐ: 'े', 'ै': 'े', ओ: 'ो', औ: 'ो', 'ौ': 'ो', 'ॉ': 'ा',
+  // Kannada also has a short e and o, and a second l.
+  ऎ: 'े', 'ॆ': 'े', ऒ: 'ो', 'ॊ': 'ो', ळ: 'ल',
   ठ: 'त', ट: 'त', थ: 'त', ड: 'द', ढ: 'द', ध: 'द', ख: 'क', घ: 'ग', छ: 'च', झ: 'ज', फ: 'प', भ: 'ब', व: 'ब', ण: 'न', श: 'स', ष: 'स',
 };
 
+/** Kannada letters are in the same order as Devanagari ones, 0x380 further on, so one set of rules serves both. */
+const toDevanagari = (s: string): string => s.normalize('NFC').replace(/[\u0c80-\u0cff]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x380));
+
 export const soundKey = (s: string): string =>
-  [...s.toLowerCase().normalize('NFD').replace(/[^\u0900-\u0963\u0966-\u096fa-z0-9]/g, '').replace(/[\u093c\u0901\u0902\u094d]/g, '')]
+  [...toDevanagari(s).toLowerCase().normalize('NFD').replace(/[^\u0900-\u0963\u0966-\u096fa-z0-9]/g, '').replace(/[\u093c\u0901\u0902\u094d]/g, '')]
     .map((c) => FOLD[c] ?? c).join('').replace(/(.)\1+/g, '$1');
 
 export const tokensOf = (transcript: string): string[] =>
   transcript.split(/[\s,.।!?|-]+/).flatMap((part) => {
     const k = soundKey(part);
     // A sung "आआआआ" is written as one word but is four of them.
-    return /^आ{2,}$/.test(part) ? Array<string>(part.length).fill(k) : k ? [k] : [];
+    return /^आ{2,}$/.test(toDevanagari(part)) ? Array<string>(part.length).fill(k) : k ? [k] : [];
   });
 
 const distance = (a: string, b: string): number => {

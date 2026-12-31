@@ -1,7 +1,7 @@
 import { h } from '../dom';
 import { isAnimated } from '../stage/choreography';
-import { allowMicrophone, dayRecord, deleteEverything, microphoneAllowed, practiceWords } from '../store';
-import { days } from '../story';
+import { allowMicrophone, dayRecord, deleteEverything, language, microphoneAllowed, practiceWords } from '../store';
+import { days, isChecked } from '../story';
 import { heardTable } from './finish';
 import { showScreen } from './screen';
 
@@ -27,10 +27,11 @@ const dayRow = (day: number, title: string, open: ParentActions['open']): HTMLEl
   const helped = record?.results.filter((r) => r.helped).length ?? 0;
   const state = record
     ? `Finished ${record.finished === 1 ? 'once' : `${record.finished} times`}, last on ${new Date(record.last).toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}. ${helped ? `${helped} ${helped === 1 ? 'word' : 'words'} needed help.` : 'No help needed.'}`
+    : !isChecked(day) ? 'Draft, waiting for a fluent reader to check it. It stays closed on her path until then.'
     : isAnimated(day) ? 'Not finished yet.' : 'Still pictures for now. The animation is coming later.';
   return h('li', {},
     h('div', { className: 'day' },
-      h('div', {}, h('b', {}, `Day ${day}: `), h('span', { lang: 'hi' }, title), h('p', { className: 'state' }, state)),
+      h('div', {}, h('b', {}, `Day ${day}: `), h('span', { lang: language().code }, title), h('p', { className: 'state' }, state)),
       h('button', { className: 'alt', type: 'button', ariaLabel: `Open day ${day}`, onclick: () => open(day) }, 'Open')),
     record ? h('details', {}, h('summary', {}, 'What the microphone heard'), heardTable(record.results)) : '');
 };
@@ -41,19 +42,19 @@ const showParentArea = (on: ParentActions): void => {
   const erase = h('div', { className: 'row' });
   const ask = () => erase.replaceChildren(h('button', { className: 'alt', type: 'button', onclick: confirm }, 'Delete everything'));
   const confirm = () => erase.replaceChildren(
-    h('p', { className: 'note', role: 'alert' }, 'This deletes all progress, practice words and settings on this device. It cannot be undone.'),
+    h('p', { className: 'note', role: 'alert' }, 'This deletes all progress, practice words and settings on this device, in every language. It cannot be undone.'),
     h('button', { className: 'alt danger', type: 'button', onclick: () => { deleteEverything(); on.home(); } }, 'Yes, delete everything'),
     h('button', { className: 'alt', type: 'button', onclick: ask }, 'Keep it'));
   ask();
   showScreen('parent',
     h('div', { className: 'panel' },
       h('div', { className: 'day' }, h('h2', {}, 'Parent area'), h('button', { className: 'alt', type: 'button', onclick: on.home }, 'Back to the stories')),
-      h('section', {}, h('h3', {}, 'Practice words'),
-        words.length ? h('div', { className: 'chips', lang: 'hi' }, ...words.map((w) => h('span', {}, w.word))) : h('p', {}, 'None yet. Words that need help in a story are kept here.'),
+      h('section', {}, h('h3', {}, `${language().english} practice words`),
+        words.length ? h('div', { className: 'chips', lang: language().code }, ...words.map((w) => h('span', {}, w.word))) : h('p', {}, 'None yet. Words that need help in a story are kept here.'),
         words.length ? h('p', {}, 'A few of these come before the next new story. A word leaves the list when she reads it by herself.') : ''),
       h('section', {}, h('h3', {}, 'Microphone'),
         h('label', { className: 'switch' }, microphone, ' Listen to her reading. When this is off, you fill each word with Space or ✓.')),
-      h('section', {}, h('h3', {}, 'Stories'), h('p', {}, 'You can open any day here, even before the earlier ones are finished.'),
-        h('ul', { className: 'days' }, ...days.map((d) => dayRow(d.day, d.title, on.open)))),
+      h('section', {}, h('h3', {}, `${language().english} stories`), h('p', {}, 'You can open any day here, even before the earlier ones are finished.'),
+        h('ul', { className: 'days' }, ...days().map((d) => dayRow(d.day, d.title, on.open)))),
       h('section', {}, h('h3', {}, 'Saved on this device'), h('p', {}, 'Progress, practice words and what the microphone heard are kept only in this browser. Her film is gone when you leave the story, unless you save it.'), erase)));
 };

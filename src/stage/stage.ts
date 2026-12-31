@@ -1,6 +1,6 @@
 // Shows a story's scenes. Each finished sentence plays its animation; animations queue and never hold up reading.
 import { artUrl, type Story, type Word } from '../story';
-import { choreography, stillPictures, type Choreography } from './choreography';
+import { movesFor, type Choreography } from './choreography';
 import { practiceMoves, practicePicture } from './practice-scene';
 import { Scene } from './scene';
 
@@ -9,7 +9,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export class Stage {
   private pictures: string[] = [];
   private words: Word[] = [];
-  private moves: Choreography = stillPictures;
+  private moves: Choreography = {};
   private scene: Scene | null = null;
   private shown = 0;
   private queue: Promise<void> = Promise.resolve();
@@ -26,7 +26,7 @@ export class Stage {
     }));
     this.pictures = pictures;
     this.words = words;
-    this.moves = choreography[story.day] ?? stillPictures;
+    this.moves = movesFor(story.day);
     this.rewind();
   }
 
