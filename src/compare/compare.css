@@ -1,0 +1,64 @@
+.service {
+  display: flex;
+  gap: 10px;
+  white-space: normal;
+}
+.service input {
+  flex: none;
+  margin-top: 4px;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+select {
+  font: inherit;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px 12px;
+  border: 2px solid #b9a898;
+  border-radius: 10px;
+  background: #fff;
+}
+.line {
+  border-top: 1px solid #e6dcd3;
+}
+.words {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.word {
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.5;
+  padding: 0 8px;
+  border-radius: 10px;
+}
+.word[aria-pressed='true'] {
+  background: #ffe3a8;
+  text-decoration: underline wavy;
+}
+.quiet {
+  background: #e6dcd3;
+  color: inherit;
+}
+.results {
+  flex: 1 1 100%;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 8px;
+}
+th,
+td {
+  text-align: left;
+  padding: 6px 10px 6px 0;
+  border-top: 1px solid #e6dcd3;
+  vertical-align: top;
+}

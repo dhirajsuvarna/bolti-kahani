@@ -16,8 +16,8 @@ class FakeApi {
 }
 const latest = () => FakeApi.all.at(-1)!;
 const track = {} as MediaStreamTrack;
-const setup = (withTrack = false) => {
-  const r = new BrowserRecogniser('kn-IN');
+const setup = (withTrack = false, onlyTrack = false) => {
+  const r = new BrowserRecogniser('kn-IN', onlyTrack);
   r.onWords = vi.fn();
   r.onError = vi.fn();
   r.start(withTrack ? track : undefined);
@@ -75,6 +75,13 @@ describe('browser recogniser', () => {
     await fail('audio-capture');
     expect(latest().start).toHaveBeenCalledWith();
     expect(r.onError).not.toHaveBeenCalled();
+  });
+
+  it('never turns to the microphone when it is given a recording', async () => {
+    const r = setup(true, true);
+    await fail('audio-capture');
+    expect(FakeApi.all).toHaveLength(1);
+    expect(r.onError).toHaveBeenCalledExactlyOnceWith('unsupported');
   });
 
   it('reports being offline once, after three failures in a row', async () => {

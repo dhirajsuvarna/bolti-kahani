@@ -3,6 +3,7 @@ import type { Film } from '../film/make-film';
 import type { WordResult } from '../reading/reader';
 import type { Saved } from '../saved/progress';
 import { Recorder } from '../speech/recorder';
+import { serviceFor } from '../speech/services';
 import type { Stage } from '../stage/stage';
 import { languages, type Language, type LanguageCode } from '../stories/languages';
 import { daysIn, storyOf, type Story } from '../stories/library';
@@ -69,13 +70,14 @@ export class App {
     document.title = story.title;
     session.showWords(words);
 
+    const service = serviceFor(language, saved.speech);
     const { recorder, practise } = await this.askToStart(
-      { story, language, practice, microphone: saved.microphone },
+      { story, language, practice, service, microphone: saved.microphone },
       signal,
     );
     if (signal.aborted) return;
     hideScreen();
-    const listening = { language, recorder, signal };
+    const listening = { language, recorder, service, signal };
     if (practise) {
       const practised = await session.practise(practiceRound(language.code, practice), listening);
       if (!practised) return;
@@ -107,6 +109,18 @@ export class App {
     } catch (e) {
       if (signal.aborted) return { recorder: null, practise };
       const warning = `The microphone could not be opened (${(e as Error).name}). Allow it for this page from the icon in the address bar and try again, or play without it.`;
+      return this.askToStart({ ...details, warning }, signal);
+    }
+    try {
+      await details.service.prepare(details.language, (percent) => {
+        if (!signal.aborted) showScreen('intro', `Getting ready to listen: ${percent}%`);
+      });
+    } catch (e) {
+      console.warn(e);
+      recorder.close();
+      if (signal.aborted) return { recorder: null, practise };
+      const warning =
+        'Speech recognition could not be made ready. Check the internet and try again, choose another speech service in the parent area, or play without the microphone.';
       return this.askToStart({ ...details, warning }, signal);
     }
     if (signal.aborted) recorder.close();

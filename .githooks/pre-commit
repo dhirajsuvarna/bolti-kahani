@@ -1,0 +1,12 @@
+#!/bin/sh
+# Draws docs/architecture.md again from what is being committed, and adds it to the commit.
+# It never stops a commit: "npm run check" reports a diagram that is out of date.
+copy=$(mktemp -d) || exit 0
+trap 'rm -rf "$copy"' EXIT
+if git ls-files -z -- src stories '*.html' | git checkout-index -z --stdin --prefix="$copy/" &&
+  node tools/draw-architecture.mjs --from "$copy"; then
+  git add docs/architecture.md
+else
+  echo "The architecture diagram was not redrawn. The commit goes ahead."
+fi
+exit 0

@@ -7,6 +7,7 @@ const PROBLEMS: Record<Problem, string> = {
   unsupported: `This browser cannot recognise speech. To go on, ${BY_HAND}`,
   blocked: `The browser is not letting the game recognise speech. To go on, ${BY_HAND}`,
   offline: `The online speech service is not answering. Check the internet, or ${BY_HAND}`,
+  stopped: `Listening has stopped working. To go on, ${BY_HAND}`,
   silent: `The microphone hears sound, but no words are coming back. To go on, ${BY_HAND}`,
 };
 

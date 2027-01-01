@@ -15,7 +15,7 @@ A hosted web game in which a 6-year-old reads Hindi stories aloud. Each word she
 - Story text comes from `stories/hi/day-XX.json`. Do not retype or reword Hindi in code.
 - Each day may use only the letters and matras taught so far. Run `node tools/check-letters.mjs` after any change to a story.
 - Each language has its own folder: `stories/hi/` for Hindi and `stories/kn/` for Kannada. Kannada readers know the vowel signs; for now the only joined letters are doubled ones (ಕ್ಕ).
-- A story with `"checked": false` stays closed on the child's path. Set it to true only when the owner says a fluent reader has approved the text. Drafts without pictures are in `stories/kn/drafts/`.
+- A story with `"checked": false` stays closed on the child's path. Set it to true only when the owner says a fluent reader has approved the text. A draft that has no pictures yet goes in `stories/<language>/drafts/`.
 - Text the child must read in the game's own screens follows the same limit. Instructions for parents are in English.
 
 ## Artwork
@@ -38,7 +38,9 @@ A hosted web game in which a 6-year-old reads Hindi stories aloud. Each word she
 | `npm install`, then `npx playwright install chromium` | First-time setup (Node 22 or newer) |
 | `npm run dev` | Starts the game on this computer and opens it |
 | `npm run check` | Runs every check: letters, content, types, layout of the code, logic tests, build, and full reads in a real browser |
+| `npm run speech-files` | Fetches TinyASR's files (about 75 MB) into `public/tinyasr/`. It runs by itself before `dev` and `build` |
 | `npm run format:fix` | Lays out the code in the standard way, which `npm run check` expects |
+| `npm run architecture` | Draws the diagram in `docs/architecture.md` again from the code. A hook does this at every commit, once `npm install` has been run |
 | `npm run test:strength` | Breaks the game on purpose in small ways and lists what the logic tests miss. Run it after changing tests or logic |
 | `npm run pictures 2` | After a build, photographs Day 2's animations to `.shots/hi-day-02.png`, to check by eye. `npm run pictures 1 kn` does Kannada |
 
@@ -50,15 +52,25 @@ Work is finished only when `npm run check` passes and any new animation has been
 | --- | --- |
 | `src/app/` | `app.ts` moves between screens and days, `session.ts` plays a story, practice or film, `day-state.ts` decides which days are open |
 | `src/reading/` | Matching what was heard, and the rules for tries, help and moving on. It knows nothing about the screen |
-| `src/speech/` | Microphone, recognition (behind the `Recogniser` interface) and the spoken help |
+| `src/speech/` | Microphone, spoken help, and the speech services: `service.ts` is what each must offer, `services.ts` lists them, `tinyasr/` runs on the device |
+| `src/compare/` and `compare-speech.html` | The page where a parent plays one recording to every speech service |
 | `src/stage/` | Scenes and movement. Each story's animation is `days/<language>/day-XX.ts`, listed in `choreography.ts`. Distances are in scene units (800 x 400) |
 | `src/stories/` | Loading stories, and `languages.ts`: everything that differs between languages |
 | `src/film/`, `src/saved/`, `src/ui/` | Her film; what is remembered on the device; the screens, the word strip and the styles |
 | `src/review/` and `check-kannada.html` | The page for the Kannada reader |
-| `stories/<language>/` | The stories, their `index.json`, extra spellings the recogniser writes (`alternatives.json`) and `drafts/` |
+| `stories/<language>/` | The stories, their `index.json`, extra spellings the recogniser writes (`alternatives.json`) and, when there are any, `drafts/` |
 | `art/kannada.mjs` | Draws the Kannada scenes; `node tools/make-kannada-scenes.mjs` writes them to `art/scenes/kn/` |
 
+`docs/architecture.md` is drawn by `tools/draw-architecture.mjs`, so do not edit it by hand. When you add a folder to `src/`, describe it in `ABOUT` in that file.
+
 Pass the language to a function that needs it. Do not read it from a shared variable.
+
+## Speech services
+
+- To add one: write a `SpeechService` in its own file and list it in `services.ts`. The parent area and the comparison page then show it.
+- `leavesDevice` must be true if her voice may be sent anywhere. Ask the owner before adding such a service, and never put its key in the page.
+- TinyASR's files are fetched at a fixed version and checked against fingerprints. They are not in git.
+- `public/sw.js` only adds two headers, which browsers require before a page may use several cores. It must not store anything.
 
 ## Tests
 

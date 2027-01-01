@@ -1,7 +1,8 @@
 // लाल छाता: the animation notes in stories/hi/day-02.json, turned into movement.
-import { characters, el, things } from '../../../../art/art.mjs';
+import { characters, things } from '../../../../art/art.mjs';
 import type { Choreography } from '../../choreography';
 import type { Scene } from '../../scene';
+import { splash } from '../../splash';
 
 const { uma, donkey, goat, cow } = characters;
 const RAINBOW = ':scope > path[stroke-width="14"]';
@@ -11,22 +12,6 @@ const holding = { l: 20, r: 92 } as const;
 const wave = (s: Scene, ms: number) => {
   for (let i = 0; i * 220 < ms; i++) s.later(i * 220, () => s.draw('uma-1', uma({ ...holding, l: i % 2 ? 105 : 145 })));
   s.later(ms, () => s.draw('uma-1', uma({ ...holding, l: 100 })));
-};
-const splash = (s: Scene, id: string, x: number, y: number, delay: number) => {
-  s.add(id, [-1, -0.4, 0.4, 1].map((k) => `<g data-k="${k}">${el(x + k * 20, y - 6, 5, 7, '#dff3ff')}</g>`).join(''));
-  s.findAll(`[id="${id}"] > g`).forEach((drop) => {
-    const k = Number(drop.dataset.k);
-    s.set(drop, { o: 0 });
-    s.move(
-      drop,
-      [
-        { x: k * 22, y: -46 + Math.abs(k) * 16, o: 1 },
-        { x: k * 40, y: 0, o: 0 },
-      ],
-      420,
-      { delay },
-    );
-  });
 };
 
 export const day02: Choreography = [

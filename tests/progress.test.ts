@@ -30,9 +30,11 @@ describe('saved progress', () => {
     saved.recordDay(1, [helped('आम')]);
     saved.recordDay(1, [byHerself('आम')]);
     saved.microphone = false;
+    saved.speech = 'tinyasr';
     const again = open();
     expect(again.day(1)).toMatchObject({ finished: 2, results: [byHerself('आम')] });
     expect(again.microphone).toBe(false);
+    expect(again.speech).toBe('tinyasr');
   });
 
   it('keeps each word that needed help once, and practises it on later days only', () => {

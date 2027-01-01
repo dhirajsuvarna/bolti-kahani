@@ -4,6 +4,8 @@ import { day01 as hindi1 } from './days/hi/day-01';
 import { day02 as hindi2 } from './days/hi/day-02';
 import { day03 as hindi3 } from './days/hi/day-03';
 import { day01 as kannada1 } from './days/kn/day-01';
+import { day02 as kannada2 } from './days/kn/day-02';
+import { day03 as kannada3 } from './days/kn/day-03';
 import type { Scene } from './scene';
 
 export interface SceneMoves {
@@ -15,7 +17,7 @@ export type Choreography = SceneMoves[];
 
 const choreography: Record<LanguageCode, Record<number, Choreography | undefined>> = {
   hi: { 1: hindi1, 2: hindi2, 3: hindi3 },
-  kn: { 1: kannada1 },
+  kn: { 1: kannada1, 2: kannada2, 3: kannada3 },
 };
 
 /** Days that have not been animated yet have no movements, and show still pictures. */

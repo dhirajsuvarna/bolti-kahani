@@ -1,4 +1,6 @@
 // Records her voice for the film. The sound stays in this window's memory.
+import { loudnessOf, VoiceDetector } from './voice';
+
 export const FRAME = 2048;
 export interface Mark {
   time: number;
@@ -21,7 +23,7 @@ export class Recorder {
   private context: AudioContext | null = null;
   private stream: MediaStream | null = null;
   private node: ScriptProcessorNode | null = null;
-  private floor = 0.004;
+  private voice = new VoiceDetector();
 
   get track(): MediaStreamTrack | undefined {
     return this.stream?.getAudioTracks()[0];
@@ -70,16 +72,10 @@ export class Recorder {
 
   private take(sound: Float32Array, rate: number): void {
     const copy = new Int16Array(FRAME);
-    let sum = 0;
-    for (let i = 0; i < FRAME; i++) {
-      sum += sound[i] ** 2;
-      copy[i] = Math.max(-1, Math.min(1, sound[i])) * 32767;
-    }
-    const loudness = Math.sqrt(sum / FRAME);
+    for (let i = 0; i < FRAME; i++) copy[i] = Math.max(-1, Math.min(1, sound[i])) * 32767;
+    const loudness = loudnessOf(sound);
     this.recording?.chunks.push(copy);
     this.recording?.loudness.push(loudness);
-    // Learn how loud the quiet room is, and call anything clearly above it a voice.
-    this.floor = loudness < this.floor ? this.floor * 0.9 + loudness * 0.1 : this.floor * 1.002;
-    this.onSound(loudness, loudness > Math.max(0.006, Math.min(0.03, this.floor * 3)), FRAME / rate);
+    this.onSound(loudness, this.voice.hears(loudness), FRAME / rate);
   }
 }

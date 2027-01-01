@@ -9,11 +9,13 @@ const language = process.argv[3] ?? 'hi';
 const file = String(day).padStart(2, '0');
 const name = `${language}-day-${file}`;
 const story = JSON.parse(readFileSync(`stories/${language}/day-${file}.json`, 'utf8'));
-const server = await preview({ preview: { port: 4200 + day, strictPort: true } });
+// Each day and language has its own port, so that several can run at once.
+const port = (language === 'hi' ? 4200 : 4300) + day;
+const server = await preview({ preview: { port, strictPort: true } });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 900, height: 480 } });
 page.on('pageerror', (e) => console.log('ERROR', e.message));
-await page.goto(`http://localhost:${4200 + day}/`);
+await page.goto(`http://localhost:${port}/`);
 // Open the day from the parent area, where every day is available.
 await page.evaluate(
   (l) =>

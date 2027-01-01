@@ -1,4 +1,15 @@
-import { byHand, day, expect, fakeSpeech, hear, startWith, test, withMicrophone, wordsDone } from './game';
+import {
+  byHand,
+  day,
+  expect,
+  fakeSpeech,
+  hear,
+  openParentArea,
+  startWith,
+  test,
+  withMicrophone,
+  wordsDone,
+} from './game';
 
 test('if the microphone is refused, the parent is told and can still play', async ({ page }) => {
   await page.addInitScript(() => {
@@ -32,4 +43,21 @@ test('leaving a story lets go of the microphone and stops listening', async ({ p
   expect(await state()).toEqual(['live', true]);
   await page.getByRole('button', { name: 'Leave the story' }).click();
   await expect.poll(state).toEqual(['ended', false]);
+});
+
+test('if the download fails, the parent is told and can try again', async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as any).Worker = class {
+      postMessage() {
+        setTimeout(() => (this as any).onmessage({ data: { type: 'failed', why: 'no internet' } }));
+      }
+      terminate() {}
+    };
+  });
+  await startWith(page, { speech: 'tinyasr' });
+  await openParentArea(page);
+  await page.getByRole('button', { name: 'Open day 1', exact: true }).click();
+  await withMicrophone(page).click();
+  await expect(page.getByRole('alert')).toContainText('Speech recognition could not be made ready');
+  await expect(withMicrophone(page)).toBeVisible();
 });

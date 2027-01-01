@@ -5,5 +5,19 @@
   "newSigns": "all vowel signs, doubled letters",
   "wordCount": 31,
   "file": "stories/kn/day-01.json"
+ },
+ {
+  "day": 2,
+  "title": "ದೊಡ್ಡ ಮಾವು",
+  "newSigns": "all vowel signs, doubled letters",
+  "wordCount": 30,
+  "file": "stories/kn/day-02.json"
+ },
+ {
+  "day": 3,
+  "title": "ಇಲಿಯ ದೋಣಿ",
+  "newSigns": "all vowel signs, doubled letters",
+  "wordCount": 30,
+  "file": "stories/kn/day-03.json"
  }
 ]

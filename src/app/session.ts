@@ -2,8 +2,8 @@
 import { makeFilm, type Film } from '../film/make-film';
 import { playFilm } from '../film/play-film';
 import { Reader, type WordResult } from '../reading/reader';
-import { BrowserRecogniser } from '../speech/recogniser';
 import type { Recorder } from '../speech/recorder';
+import type { SpeechService } from '../speech/service';
 import { say } from '../speech/say';
 import type { Stage } from '../stage/stage';
 import type { Language } from '../stories/languages';
@@ -20,6 +20,7 @@ const LAST_WORD = 900;
 export interface Listening {
   language: Language;
   recorder: Recorder | null;
+  service: SpeechService;
   signal: AbortSignal;
 }
 
@@ -86,7 +87,7 @@ export class Session {
     await wait(700);
   }
 
-  private async read(words: Word[], { language, recorder, signal }: Listening): Promise<WordResult[] | null> {
+  private async read(words: Word[], { language, recorder, service, signal }: Listening): Promise<WordResult[] | null> {
     this.strip.load(words);
     this.bar.open(!!recorder);
     const askParent = async () => {
@@ -96,7 +97,7 @@ export class Session {
     const reader = new Reader(words, {
       say: language.voice ? say : askParent,
       recorder: recorder ?? undefined,
-      recogniser: recorder ? new BrowserRecogniser(language.speech) : undefined,
+      recogniser: recorder ? service.recogniser(language) : undefined,
       events: {
         filled: (i) => {
           this.bar.wordRead();

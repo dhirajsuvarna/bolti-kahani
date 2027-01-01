@@ -82,5 +82,66 @@
     "\n      (s) => {\n        s.dance('goat-1', goat, 2000);\n        return 1900;\n      },",
     "",
     "animation: one sentence has no movement"
+  ],
+  [
+    "src/speech/tinyasr/listener.ts",
+    "else if (quiet >= PAUSE) this.finish",
+    "else if (false) this.finish",
+    "listener: a pause never ends the phrase"
+  ],
+  [
+    "src/speech/tinyasr/listener.ts",
+    "const PAUSE = seconds(1)",
+    "const PAUSE = seconds(0.5)",
+    "listener: a short pause ends the phrase"
+  ],
+  [
+    "src/speech/tinyasr/listener.ts",
+    "if (length > LONGEST",
+    "if (length > 9 * LONGEST",
+    "listener: long phrases are never split"
+  ],
+  [
+    "src/speech/tinyasr/listener.ts",
+    "this.finish(words.slice(0, -1), ",
+    "this.finish(words, ",
+    "listener: a word repeated where a phrase is split"
+  ],
+  [
+    "src/speech/tinyasr/listener.ts",
+    "this.busy || this.stopped || !this.voiceEnd",
+    "this.busy || this.stopped",
+    "listener: works while the room is quiet"
+  ],
+  [
+    "src/speech/tinyasr/resample.ts",
+    "this.left = all.slice(used)",
+    "this.left = new Float32Array(0)",
+    "resample: sound lost between pieces"
+  ],
+  [
+    "src/reading/score.ts",
+    "if (joined === tokens[i]) choices",
+    "if (false) choices",
+    "score: joined words not counted"
+  ],
+  ["src/reading/score.ts", "scores.indexOf(Math.max(...scores))", "0", "score: only the first spelling used"],
+  [
+    "src/compare/totals.ts",
+    "words.filter((w) => w.wrong === wrong && ",
+    "words.filter((w) => ",
+    "totals: misread words counted as read well"
+  ],
+  [
+    "src/speech/recogniser.ts",
+    "if (this.onlyTrack) {",
+    "if (false) {",
+    "browser: listens to the room instead of the recording"
+  ],
+  [
+    "src/saved/progress.ts",
+    "old.version === 2 && old.speech",
+    "false && old.version === 2 && old.speech",
+    "progress: the chosen speech service is forgotten"
   ]
 ]

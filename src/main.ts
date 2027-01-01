@@ -8,7 +8,10 @@ import './ui/style.css';
 import { App } from './app/app';
 import { Session } from './app/session';
 import { Saved } from './saved/progress';
+import { useAllCores } from './speech/cores';
+import { serviceFor } from './speech/services';
 import { Stage } from './stage/stage';
+import { languages } from './stories/languages';
 import { $ } from './ui/dom';
 import { ReadingBar } from './ui/reading-bar';
 import { Strip } from './ui/strip';
@@ -16,7 +19,8 @@ import { Strip } from './ui/strip';
 const stage = new Stage($('stage'));
 const strip: Strip = new Strip($('strip'), () => session.helpWithWord());
 const session = new Session(stage, strip, new ReadingBar());
-const app = new App(new Saved(), stage, session);
+const saved = new Saved();
+const app = new App(saved, stage, session);
 
 addEventListener('keydown', (e) => {
   if (e.code !== 'Space' || !session.isReading) return;
@@ -27,3 +31,4 @@ $('fill').onclick = () => session.fillByHand();
 $('leave').onclick = app.home;
 
 app.home();
+if (!serviceFor(languages[saved.language], saved.speech).leavesDevice) void useAllCores();

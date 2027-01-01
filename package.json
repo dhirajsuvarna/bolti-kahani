@@ -4,7 +4,13 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || exit 0",
+    "architecture": "node tools/draw-architecture.mjs",
+    "architecture:check": "node tools/draw-architecture.mjs --check",
+    "speech-files": "node tools/get-speech-files.mjs",
+    "predev": "npm run speech-files",
     "dev": "vite --open",
+    "prebuild": "npm run speech-files",
     "build": "vite build",
     "preview": "vite preview",
     "types": "tsc --noEmit",

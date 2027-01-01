@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      - uses: actions/cache@v4
+        with: { path: public/tinyasr, key: "tinyasr-${{ hashFiles('tools/get-speech-files.mjs') }}" }
       - run: npx playwright install --with-deps chromium
       - run: npm run check
       - if: github.ref == 'refs/heads/main'

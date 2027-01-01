@@ -1,7 +1,7 @@
 // Speech recognition behind one small interface, so that another service can take its place.
 import type { HeardPhrase } from '../reading/phrases';
 
-export type Problem = 'unsupported' | 'blocked' | 'offline' | 'silent';
+export type Problem = 'unsupported' | 'blocked' | 'offline' | 'silent' | 'stopped';
 export interface Recogniser {
   start(track?: MediaStreamTrack): void;
   stop(): void;
@@ -48,7 +48,11 @@ export class BrowserRecogniser implements Recogniser {
   private toldSilent = false;
   private voiceWithoutWords = 0;
 
-  constructor(private language: string) {}
+  /** With `onlyTrack` it reports a problem instead of falling back to the microphone. */
+  constructor(
+    private language: string,
+    private onlyTrack = false,
+  ) {}
 
   start(track?: MediaStreamTrack): void {
     this.track = track;
@@ -105,7 +109,10 @@ export class BrowserRecogniser implements Recogniser {
     me.onerror = ({ error }) => {
       if (me !== this.current || error === 'no-speech' || error === 'aborted') return;
       if (this.useTrack && error !== 'network') {
-        this.useTrack = false;
+        if (this.onlyTrack) {
+          this.current = null;
+          this.onError('unsupported');
+        } else this.useTrack = false;
         return;
       }
       if (['not-allowed', 'service-not-allowed', 'language-not-supported'].includes(error)) {
@@ -127,7 +134,7 @@ export class BrowserRecogniser implements Recogniser {
       if (this.useTrack && this.track) me.start(this.track);
       else me.start();
     } catch {
-      if (this.useTrack) {
+      if (this.useTrack && !this.onlyTrack) {
         this.useTrack = false;
         setTimeout(() => {
           if (me === this.current) this.listen();

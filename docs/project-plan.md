@@ -21,7 +21,8 @@ Agreed with the owner on 31 December 2026. This file is the source of truth for 
 | 6 | Days 9 to 15 | Not started |
 | 7 | Birthday ending and polish | Not started |
 | 8 | Phones and tablets (optional) | Not started |
-| K | Kannada | Story 1 playable as a draft, waiting for a fluent reader and a real-voice test |
+| S | Speech services | Built, waiting for the comparison with her voice |
+| K | Kannada | Stories 1 to 3 playable as drafts, waiting for a fluent reader and a real-voice test |
 
 ## Milestone 0: Git and voice trial
 
@@ -116,8 +117,24 @@ Decided with the owner on 31 December 2026: she knows the Kannada letters and mo
 - [x] Page for the reader: `check-kannada.html`
 - [ ] Reader approves or corrects stories 1 to 3
 - [ ] Owner tests story 1 with a real microphone
-- [ ] Draw and animate stories 2 and 3 after their text is approved
+- [x] Draw and animate stories 2 and 3 (the owner chose not to wait for the reader; a corrected sentence may need its animation changed)
 - [ ] Plan the remaining stories
 - [ ] Decide on spoken help: a recorded family voice, or a computer-made one
 
 **Done when:** three approved Kannada stories play one after another, and at least 8 of 10 words she reads correctly fill without help.
+
+## Milestone S: Speech services
+
+Agreed with the owner on 1 January 2027: be able to plug in several speech services, compare them, and begin with TinyASR, for Hindi and Kannada.
+
+- [x] One interface that every service follows (`src/speech/service.ts`), and a list of them (`src/speech/services.ts`)
+- [x] TinyASR, which runs on the device, so her voice is not sent anywhere
+- [x] A choice in the parent area. The browser's own service stays the first choice until another proves better
+- [x] A page that plays one recording to every service: `compare-speech.html`
+- [ ] Owner compares them with her voice, in Hindi and in Kannada, with a few misread words
+- [ ] Choose the first service for each language
+- [ ] If neither is good enough, decide about an online service. It needs a small server to protect its key, and her voice would leave the device
+
+**Done when:** each language uses the service that understands her best, chosen from her own recordings.
+
+Measured on the development computer (4 cores, Core i5-6400) with a recording of an adult: TinyASR needs about 0.4 s to hear 4 seconds of Hindi and 0.5 s for Kannada with three cores, and about twice as long with one.

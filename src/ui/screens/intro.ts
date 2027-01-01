@@ -1,6 +1,6 @@
 import { h } from '../dom';
-import { canRecognise } from '../../speech/recogniser';
 import { say } from '../../speech/say';
+import type { SpeechService } from '../../speech/service';
 import type { Language } from '../../stories/languages';
 import { artUrl, type Story } from '../../stories/library';
 import { showScreen } from './screen';
@@ -18,14 +18,15 @@ export interface IntroDetails {
   language: Language;
   practice: string[];
   microphone: boolean;
+  service: SpeechService;
   warning?: string;
 }
 
 export const showIntro = (
-  { story, language, practice, microphone, warning }: IntroDetails,
+  { story, language, practice, microphone, service, warning }: IntroDetails,
   { start, home }: IntroActions,
 ): void => {
-  const can = canRecognise() && microphone;
+  const can = service.works() && microphone;
   const first = h('input', { type: 'checkbox', checked: true });
   const begin = (withMicrophone: boolean) => start({ withMicrophone, practise: practice.length > 0 && first.checked });
   showScreen(
@@ -85,8 +86,8 @@ export const showIntro = (
       'p',
       { className: 'note' },
       can
-        ? 'For parents: choose Allow when the browser asks for the microphone. To recognise words, the browser may send her voice to its online speech service. The recording for her film stays in this window.'
-        : canRecognise()
+        ? `For parents: choose Allow when the browser asks for the microphone. ${service.leavesDevice ? 'To recognise words, the browser may send her voice to its online speech service.' : 'Her words are recognised on this device, and her voice is not sent anywhere.'} The recording for her film stays in this window.`
+        : service.works()
           ? 'For parents: the microphone is switched off in the parent area.'
           : 'For parents: this browser cannot recognise speech. Open this page in Chrome, or play without the microphone.',
     ),

@@ -1,5 +1,6 @@
 // What every browser test needs. Import `test` from here: it fails on any page error or request to another site.
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { expect, test as base, type Page } from '@playwright/test';
 
 export { expect };
@@ -82,3 +83,15 @@ export const openParentArea = async (page: Page): Promise<void> => {
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Parent area' })).toBeVisible();
 };
+
+/** Makes the pretend microphone play a recording, over and over. */
+export const microphonePlays = (file: string) => ({
+  launchOptions: {
+    args: [
+      '--use-fake-device-for-media-stream',
+      '--use-fake-ui-for-media-stream',
+      '--autoplay-policy=no-user-gesture-required',
+      `--use-file-for-fake-audio-capture=${resolve('e2e/sounds', file)}`,
+    ],
+  },
+});

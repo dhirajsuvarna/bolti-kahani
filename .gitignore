@@ -1,10 +1,13 @@
 node_modules/
 dist/
+# Large files that tools/get-speech-files.mjs fetches
+public/tinyasr/
 .env
 .env.*
 
 # Her voice and trial results stay on this computer
 *.wav
+!e2e/sounds/*.wav
 *.webm
 voice-trial/
 test-results/

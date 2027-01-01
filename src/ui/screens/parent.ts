@@ -1,7 +1,10 @@
 import { h } from '../dom';
 import { dayState, type DayState } from '../../app/day-state';
 import type { Saved } from '../../saved/progress';
-import { languages } from '../../stories/languages';
+import { useAllCores } from '../../speech/cores';
+import type { SpeechService } from '../../speech/service';
+import { serviceFor, servicesFor } from '../../speech/services';
+import { languages, type Language } from '../../stories/languages';
 import { daysIn, type DayEntry } from '../../stories/library';
 import { heardTable } from './finish';
 import { showScreen } from './screen';
@@ -76,6 +79,47 @@ const dayRow = (saved: Saved, { day, title }: DayEntry, open: ParentActions['ope
   );
 };
 
+/** Lets a parent choose who recognises her words. A choice that needs a download starts it at once. */
+const speechChoice = (saved: Saved, language: Language): HTMLElement => {
+  const state = h('p', { className: 'note', role: 'status' });
+  const choose = async (service: SpeechService) => {
+    saved.speech = service.id;
+    const mine = () => saved.speech === service.id && state.isConnected;
+    state.textContent = '';
+    try {
+      await service.prepare(language, (percent) => {
+        if (mine()) state.textContent = `Downloading: ${percent}%`;
+      });
+      if (mine()) state.textContent = service.leavesDevice ? '' : 'Ready.';
+    } catch (e) {
+      console.warn(e);
+      if (mine()) state.textContent = 'The download did not finish. It will be tried again when a story starts.';
+    }
+  };
+  const chosen = serviceFor(language, saved.speech);
+  return h(
+    'section',
+    {},
+    h('h3', {}, 'Speech service'),
+    ...servicesFor(language).map((service) =>
+      h(
+        'label',
+        { className: 'switch' },
+        h('input', {
+          type: 'radio',
+          name: 'speech',
+          checked: service === chosen,
+          disabled: !service.works(),
+          onchange: () => void choose(service),
+        }),
+        h('span', {}, h('b', {}, service.name), h('br'), service.about),
+      ),
+    ),
+    state,
+    h('p', {}, h('a', { href: './compare-speech.html' }, 'Compare them with a recording of her')),
+  );
+};
+
 const showParentArea = (saved: Saved, on: ParentActions): void => {
   const microphone = h('input', {
     type: 'checkbox',
@@ -111,6 +155,10 @@ const showParentArea = (saved: Saved, on: ParentActions): void => {
       h('button', { className: 'alt', type: 'button', onclick: ask }, 'Keep it'),
     );
   ask();
+  // Recognition on the device wants all the cores, and for that the page may have to load again.
+  const leave = async () => {
+    if (serviceFor(language, saved.speech).leavesDevice || !(await useAllCores())) on.home();
+  };
   showScreen(
     'parent',
     h(
@@ -120,7 +168,7 @@ const showParentArea = (saved: Saved, on: ParentActions): void => {
         'div',
         { className: 'day' },
         h('h2', {}, 'Parent area'),
-        h('button', { className: 'alt', type: 'button', onclick: on.home }, 'Back to the stories'),
+        h('button', { className: 'alt', type: 'button', onclick: leave }, 'Back to the stories'),
       ),
       h(
         'section',
@@ -148,6 +196,7 @@ const showParentArea = (saved: Saved, on: ParentActions): void => {
           ' Listen to her reading. When this is off, you fill each word with Space or ✓.',
         ),
       ),
+      speechChoice(saved, language),
       h(
         'section',
         {},
