@@ -8,6 +8,7 @@ import type { Stage } from '../stage/stage';
 import { languages, type Language, type LanguageCode } from '../stories/languages';
 import { daysIn, storyOf, type Story } from '../stories/library';
 import { practiceRound, wordsOf } from '../stories/words';
+import type { DeveloperPanel } from '../ui/developer-panel';
 import { $ } from '../ui/dom';
 import { showFinish } from '../ui/screens/finish';
 import { showHome } from '../ui/screens/home';
@@ -23,6 +24,7 @@ export class App {
     private saved: Saved,
     private stage: Stage,
     private session: Session,
+    private developer: DeveloperPanel,
   ) {}
 
   home = (): void => {
@@ -54,8 +56,21 @@ export class App {
   /** Stops whatever is playing and gives the next activity its own signal. */
   private begin(): AbortSignal {
     this.current.abort();
+    this.developer.clear();
+    this.tellDeveloper();
     this.current = new AbortController();
     return this.current.signal;
+  }
+
+  /** Developer mode shows which speech service is in use, and what it hears. */
+  switchDeveloperMode(): void {
+    this.saved.developer = !this.saved.developer;
+    this.developer.show(this.saved.developer);
+  }
+  private tellDeveloper(listening = this.saved.microphone): void {
+    const { name } = serviceFor(languages[this.saved.language], this.saved.speech);
+    this.developer.listeningWith(listening ? name : undefined);
+    this.developer.show(this.saved.developer);
   }
 
   private async playDay(day: number, signal: AbortSignal): Promise<void> {
@@ -76,6 +91,7 @@ export class App {
       signal,
     );
     if (signal.aborted) return;
+    this.tellDeveloper(!!recorder);
     hideScreen();
     const listening = { language, recorder, service, signal };
     if (practise) {

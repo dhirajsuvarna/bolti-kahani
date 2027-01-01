@@ -143,5 +143,12 @@
     "old.version === 2 && old.speech",
     "false && old.version === 2 && old.speech",
     "progress: the chosen speech service is forgotten"
+  ],
+  ["src/saved/progress.ts", "old.version === 2 && old.developer", "false", "progress: developer mode is forgotten"],
+  [
+    "src/reading/reader.ts",
+    "helping: this.helping }",
+    "helping: false }",
+    "reader: words during help reported as counted"
   ]
 ]

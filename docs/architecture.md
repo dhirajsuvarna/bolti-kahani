@@ -17,8 +17,8 @@ flowchart TD
     stage["Stage<br/>moves the scene"]
     stories["Story loader<br/>and language settings"]
     ui["Screens<br/>what she sees"]
-    service_browserService["Built into the browser"]:::speech
     service_tinyAsr["TinyASR, on this device"]:::speech
+    service_browserService["Built into the browser"]:::speech
     storyFiles["Story files<br/>Hindi, Kannada"]
     art["Drawings<br/>characters and scenes"]
     storage[("Browser storage")]

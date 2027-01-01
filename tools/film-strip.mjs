@@ -15,14 +15,17 @@ const server = await preview({ preview: { port, strictPort: true } });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 900, height: 480 } });
 page.on('pageerror', (e) => console.log('ERROR', e.message));
-await page.goto(`http://localhost:${port}/`);
+await page.goto(`http://localhost:${port}/sw.js`);
 // Open the day from the parent area, where every day is available.
 await page.evaluate(
   (l) =>
-    localStorage.setItem('bolti-kahani', JSON.stringify({ version: 2, language: l, microphone: true, progress: {} })),
+    localStorage.setItem(
+      'bolti-kahani',
+      JSON.stringify({ version: 2, language: l, microphone: true, speech: 'browser', progress: {} }),
+    ),
   language,
 );
-await page.reload();
+await page.goto(`http://localhost:${port}/`);
 await page.click('button:has-text("For parents")');
 const [a, b] = (await page.innerText('.gate label')).match(/\d+/g).map(Number);
 await page.fill('#sum', String(a + b));

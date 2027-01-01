@@ -56,12 +56,18 @@ export const soundKey = (s: string): string =>
     .join('')
     .replace(/(.)\1+/g, '$1');
 
-export const tokensOf = (transcript: string): string[] =>
-  transcript.split(/[\s,.।!?|-]+/).flatMap((part) => {
-    const k = soundKey(part);
+/** Each word of a transcript, as it was written and as it sounds. */
+export const spokenIn = (transcript: string): { written: string; key: string }[] =>
+  transcript.split(/[\s,.।!?|-]+/).flatMap((written) => {
+    const key = soundKey(written);
     // A sung "आआआआ" is written as one word but is four of them.
-    return /^आ{2,}$/.test(toDevanagari(part)) ? Array<string>(part.length).fill(k) : k ? [k] : [];
+    return /^आ{2,}$/.test(toDevanagari(written))
+      ? [...written].map((one) => ({ written: one, key }))
+      : key
+        ? [{ written, key }]
+        : [];
   });
+export const tokensOf = (transcript: string): string[] => spokenIn(transcript).map((s) => s.key);
 
 const distance = (a: string, b: string): number => {
   let prev = [...Array(b.length + 1).keys()];
@@ -79,26 +85,55 @@ export interface Target {
   also: string[];
 }
 
-export const sounds = (token: string, w: Target): boolean =>
-  token === w.key || w.also.includes(token) || (w.key.length > 2 && token.length > 1 && distance(token, w.key) <= 1);
+/** Why a word was accepted, in words for the developer panel. */
+export type Why =
+  | 'exact'
+  | 'same sound'
+  | 'accepted spelling'
+  | 'one sound different'
+  | 'said twice'
+  | 'written as two words'
+  | 'several words written as one'
+  | 'let pass, because the next word matched';
 
-/** Walks through what was heard, matching it to the words that come next. */
-export const align = (tokens: string[], words: Target[], from: number): { next: number; rest: string[] } => {
+const whyItSounds = (token: string, w: Target): Why | undefined => {
+  if (token === w.key) return 'same sound';
+  if (w.also.includes(token)) return 'accepted spelling';
+  return w.key.length > 2 && token.length > 1 && distance(token, w.key) <= 1 ? 'one sound different' : undefined;
+};
+export const sounds = (token: string, w: Target): boolean => !!whyItSounds(token, w);
+
+/** Which tokens filled a word. */
+export interface Match {
+  from: number;
+  to: number;
+  why: Why;
+}
+
+/** Walks through what was heard, matching it to the words that come next. There is one match for each word it passes. */
+export const align = (
+  tokens: string[],
+  words: Target[],
+  from: number,
+): { next: number; rest: string[]; matches: Match[] } => {
   let p = from;
+  const matches: Match[] = [];
   let rest: string[] = [];
-  const readTo = (n: number) => {
-    p = n;
+  const read = (why: Why, token: number, tokens = 1) => {
+    matches.push({ from: token, to: token + tokens, why });
+    p++;
     rest = [];
   };
   for (let i = 0; i < tokens.length && p < words.length; i++) {
     const t = tokens[i];
-    if (sounds(t, words[p]) || t === words[p].key + words[p].key) {
-      readTo(p + 1);
+    const why = whyItSounds(t, words[p]) ?? (t === words[p].key + words[p].key ? 'said twice' : undefined);
+    if (why) {
+      read(why, i);
       continue;
     }
     // One word written as two.
     if (i + 1 < tokens.length && t + tokens[i + 1] === words[p].key) {
-      readTo(p + 1);
+      read('written as two words', i, 2);
       i++;
       continue;
     }
@@ -107,17 +142,19 @@ export const align = (tokens: string[], words: Target[], from: number): { next: 
     let joined = '';
     while (p + n < words.length && joined.length < t.length) joined += words[p + n++].key;
     if (n > 1 && joined === t) {
-      readTo(p + n);
+      while (n--) read('several words written as one', i);
       continue;
     }
     const repeat = p > 0 && sounds(t, words[p - 1]);
     // One word misheard in the middle of fluent reading: let it pass.
-    if (!repeat && i + 1 < tokens.length && p + 1 < words.length && sounds(tokens[i + 1], words[p + 1])) {
-      readTo(p + 2);
-      i++;
+    const nextWhy =
+      !repeat && i + 1 < tokens.length && p + 1 < words.length ? whyItSounds(tokens[i + 1], words[p + 1]) : undefined;
+    if (nextWhy) {
+      read('let pass, because the next word matched', i);
+      read(nextWhy, ++i);
       continue;
     }
     if (!repeat) rest.push(t);
   }
-  return { next: p, rest };
+  return { next: p, rest, matches };
 };

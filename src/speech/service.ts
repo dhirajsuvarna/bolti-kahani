@@ -7,6 +7,8 @@ export interface SpeechService {
   /** For parents. */
   name: string;
   about: string;
+  /** What a parent should know before the first use, if it needs a download. */
+  download?: string;
   /** Whether her voice may be sent to someone else's computer. */
   leavesDevice: boolean;
   understands(language: Language): boolean;

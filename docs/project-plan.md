@@ -21,6 +21,7 @@ Agreed with the owner on 31 December 2026. This file is the source of truth for 
 | 6 | Days 9 to 15 | Not started |
 | 7 | Birthday ending and polish | Not started |
 | 8 | Phones and tablets (optional) | Not started |
+| R | Reading results | Planned, to start once the owner has tried developer mode |
 | S | Speech services | Built, waiting for the comparison with her voice |
 | K | Kannada | New first three stories written, waiting for a fluent reader; the older three are still the playable ones |
 
@@ -127,14 +128,26 @@ Decided with the owner on 31 December 2026: she knows the Kannada letters and mo
 
 **Done when:** three approved Kannada stories play one after another, and at least 8 of 10 words she reads correctly fill without help.
 
+## Milestone R: Reading results
+
+Agreed with the owner on 1 January 2027. The rule against scores stays for her; only parents see numbers.
+
+- [ ] She sees a flower for every word of the story, however it was read: no number, and nothing missing
+- [ ] Parents see, on the last screen and for each day in the parent area, how many words were read on the first try, on the second try and with help
+- [ ] Words a parent filled are left out, and with the microphone off there is no result
+- [ ] Say beside the numbers that they are not a pronunciation score, and that the service's mistakes count against her
+
+**Done when:** the owner has read a story with her and finds the numbers fair.
+
 ## Milestone S: Speech services
 
 Agreed with the owner on 1 January 2027: be able to plug in several speech services, compare them, and begin with TinyASR, for Hindi and Kannada.
 
 - [x] One interface that every service follows (`src/speech/service.ts`), and a list of them (`src/speech/services.ts`)
 - [x] TinyASR, which runs on the device, so her voice is not sent anywhere
-- [x] A choice in the parent area. The browser's own service stays the first choice until another proves better
+- [x] A choice in the parent area. TinyASR is used unless a parent chooses another (the owner's decision, 1 January 2027)
 - [x] A page that plays one recording to every service: `compare-speech.html`
+- [x] Developer mode (Ctrl + Alt + D): which service is in use, what it hears with its early guesses, why each word matched, and a log to copy
 - [ ] Owner compares them with her voice, in Hindi and in Kannada, with a few misread words
 - [ ] Choose the first service for each language
 - [ ] If neither is good enough, decide about an online service. It needs a small server to protect its key, and her voice would leave the device

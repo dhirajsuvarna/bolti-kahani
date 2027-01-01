@@ -21,6 +21,8 @@ interface Data {
   microphone: boolean;
   /** The speech service a parent chose. Nothing is saved until they do. */
   speech?: string;
+  /** Shows technical details on screen. Nothing is saved while it is off. */
+  developer?: true;
   progress: Partial<Record<LanguageCode, Progress>>;
 }
 /** Version 1 kept Hindi at the top level, and later put other languages under `others`. */
@@ -40,6 +42,7 @@ const read = (text: string | null): Data => {
     language: isLanguage(old.language) ? old.language : 'hi',
     microphone: old.microphone ?? true,
     ...(old.version === 2 && old.speech ? { speech: old.speech } : {}),
+    ...(old.version === 2 && old.developer ? { developer: true } : {}),
     progress,
   };
 };
@@ -85,6 +88,14 @@ export class Saved {
   }
   set speech(id: string) {
     this.data.speech = id;
+    this.save();
+  }
+  get developer(): boolean {
+    return !!this.data.developer;
+  }
+  set developer(on: boolean) {
+    if (on) this.data.developer = true;
+    else delete this.data.developer;
     this.save();
   }
 

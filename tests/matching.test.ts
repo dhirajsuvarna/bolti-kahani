@@ -57,9 +57,25 @@ describe('a phrase', () => {
     expect(heard('ಆಆ', ['ಆ', 'ಆ', 'ಆ']).next).toBe(2);
   });
   it('does not hold it against her when she repeats the word before', () =>
-    expect(heard('एक', start, 1)).toEqual({ next: 1, rest: [] }));
+    expect(heard('एक', start, 1)).toMatchObject({ next: 1, rest: [] }));
   it('lets one misheard word pass when the next one matches', () => expect(heard('एक कुर्सी था', start).next).toBe(3));
   it('does not skip two misheard words', () => expect(heard('एक कुर्सी मेज़ पका', start).next).toBe(1));
+  it('says what filled each word, and why', () => {
+    const why = (text: string, words: string[]) => heard(text, words).matches.map((m) => [m.from, m.to, m.why]);
+    expect(why('एक हम', ['एक'])).toEqual([[0, 1, 'same sound']]);
+    expect(why('बादर', ['बादल'])).toEqual([[0, 1, 'one sound different']]);
+    expect(why('छमछम', ['छम'])).toEqual([[0, 1, 'said twice']]);
+    expect(why('बा दल', ['बादल'])).toEqual([[0, 2, 'written as two words']]);
+    expect(why('आमपका', ['आम', 'पका'])).toEqual([
+      [0, 1, 'several words written as one'],
+      [0, 1, 'several words written as one'],
+    ]);
+    expect(why('कुर्सी था', ['आम', 'था'])).toEqual([
+      [0, 1, 'let pass, because the next word matched'],
+      [1, 2, 'same sound'],
+    ]);
+    expect(align(['1'], [{ key: soundKey('एक'), also: ['1'] }], 0).matches[0].why).toBe('accepted spelling');
+  });
   it('stays put for stray talk, and reports it', () =>
-    expect(heard('चलो बेटा', start)).toEqual({ next: 0, rest: tokensOf('चलो बेटा') }));
+    expect(heard('चलो बेटा', start)).toMatchObject({ next: 0, rest: tokensOf('चलो बेटा') }));
 });

@@ -13,7 +13,7 @@ const setup = ({ sayTakes = 0 } = {}) => {
     track: undefined,
     onSound: (_loudness: number, _voice: boolean, _seconds: number) => {},
   };
-  const events = { filled: vi.fn(), nudge: vi.fn(), sound: vi.fn(), problem: vi.fn() };
+  const events = { heard: vi.fn(), filled: vi.fn(), nudge: vi.fn(), sound: vi.fn(), problem: vi.fn() };
   const say = vi.fn(() => new Promise<void>((r) => setTimeout(r, sayTakes)));
   const reader = new Reader(practiceRound('hi', ['एक', 'आम', 'था']), { recogniser, recorder, say, events });
   const ended = vi.fn();
@@ -64,6 +64,18 @@ describe('reader', () => {
     expect(say).not.toHaveBeenCalled();
     speak('मेज़');
     expect(say).toHaveBeenCalledExactlyOnceWith('एक');
+  });
+
+  it('reports everything that was heard, and what came of it', async () => {
+    const { events, speak } = setup({ sayTakes: 1000 });
+    speak('एक कुर्सी');
+    speak('मेज़');
+    speak('आम');
+    expect(events.heard.mock.calls.map(([r]) => [r.phrase.alternatives[0], r.filled, r.missed, r.helping])).toEqual([
+      ['एक कुर्सी', [{ word: 'एक', heard: 'एक', why: 'exact' }], { word: 'आम', tries: 1 }, false],
+      ['मेज़', [], { word: 'आम', tries: 2 }, false],
+      ['आम', [], undefined, true],
+    ]);
   });
 
   it('moves on 6 seconds after helping, even if she says nothing', async () => {

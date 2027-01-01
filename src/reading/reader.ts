@@ -3,7 +3,7 @@ import type { Problem, Recogniser } from '../speech/recogniser';
 import type { Recorder } from '../speech/recorder';
 import type { Word } from '../stories/words';
 import { wait } from '../wait';
-import { PhraseTracker, type HeardPhrase } from './phrases';
+import { PhraseTracker, type Filling, type HeardPhrase } from './phrases';
 
 export interface WordResult {
   word: string;
@@ -11,7 +11,18 @@ export interface WordResult {
   heard: string[];
   helped: boolean;
 }
+/** What the speech service sent, before the matching rules, and what the game made of it. */
+export interface HeardReport {
+  phrase: HeardPhrase;
+  /** The words this report filled, and why. */
+  filled: (Filling & { word: string })[];
+  /** The word that the rest of it did not match, and which try at that word this was. */
+  missed?: { word: string; tries: number };
+  /** The game was helping, so it did not count. */
+  helping: boolean;
+}
 export interface ReaderEvents {
+  heard(report: HeardReport): void;
   filled(index: number): void;
   nudge(index: number): void;
   sound(loudness: number): void;
@@ -138,12 +149,24 @@ export class Reader {
 
   private hear(phrase: HeardPhrase): void {
     if (!this.active || this.index >= this.words.length) return;
-    const heard = this.tracker.hear(phrase, this.index);
+    const from = this.index;
+    const heard = this.tracker.hear(phrase, from);
+    const report = { phrase, filled: [], helping: this.helping };
     if (this.helping) {
       this.spokeAfterHelp ||= heard.spoke;
+      this.parts.events.heard(report);
       return;
     }
     while (this.index < heard.next) this.fill('voice');
+    const current = this.results[this.index];
+    this.parts.events.heard({
+      ...report,
+      filled: this.results.slice(from, this.index).map(({ word }, i) => {
+        const { heard: written, why } = heard.fillings[i];
+        return { word, heard: written, why: why === 'same sound' && written === word ? 'exact' : why };
+      }),
+      missed: heard.missed === undefined ? undefined : { word: current.word, tries: current.heard.length + 1 },
+    });
     if (heard.missed !== undefined) this.miss(heard.missed);
   }
 

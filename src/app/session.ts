@@ -8,6 +8,7 @@ import { say } from '../speech/say';
 import type { Stage } from '../stage/stage';
 import type { Language } from '../stories/languages';
 import type { Word } from '../stories/words';
+import type { DeveloperPanel } from '../ui/developer-panel';
 import type { ReadingBar } from '../ui/reading-bar';
 import type { Strip } from '../ui/strip';
 import { wait } from '../wait';
@@ -31,6 +32,7 @@ export class Session {
     private stage: Stage,
     private strip: Strip,
     private bar: ReadingBar,
+    private developer: DeveloperPanel,
   ) {}
 
   get isReading(): boolean {
@@ -90,6 +92,8 @@ export class Session {
   private async read(words: Word[], { language, recorder, service, signal }: Listening): Promise<WordResult[] | null> {
     this.strip.load(words);
     this.bar.open(!!recorder);
+    this.developer.clear();
+    this.developer.waitingFor(words[0]?.bare);
     const askParent = async () => {
       this.bar.tell('She needs help with this word. Say it to her, then let her say it.');
       await wait(PARENT_SAYS);
@@ -101,8 +105,10 @@ export class Session {
       events: {
         filled: (i) => {
           this.bar.wordRead();
+          this.developer.waitingFor(words[i + 1]?.bare);
           this.showRead(i);
         },
+        heard: (report) => this.developer.heard(report),
         nudge: () => this.strip.nudge(),
         sound: (loudness) => this.bar.loudness(loudness),
         problem: (problem) => this.bar.problem(problem),

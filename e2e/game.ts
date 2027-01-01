@@ -43,13 +43,18 @@ export const fakeSpeech = (page: Page) =>
     }
     Object.assign(window, { SpeechRecognition: Fake, webkitSpeechRecognition: Fake });
   });
-export const hear = async (page: Page, text: string): Promise<void> => {
+/** With `final` false the service is still guessing, and what is heard next replaces it. */
+export const hear = async (page: Page, text: string, final = true): Promise<void> => {
   await page.waitForFunction(() => !!(window as any).fakeSpeech);
-  await page.evaluate((transcript) => {
-    const f = (window as any).fakeSpeech;
-    f.results.push({ isFinal: true, 0: { transcript }, length: 1 });
-    f.onresult({ resultIndex: f.results.length - 1, results: f.results });
-  }, text);
+  await page.evaluate(
+    ([transcript, isFinal]) => {
+      const f = (window as any).fakeSpeech;
+      if (f.results.at(-1)?.isFinal === false) f.results.pop();
+      f.results.push({ isFinal, 0: { transcript }, length: 1 });
+      f.onresult({ resultIndex: f.results.length - 1, results: f.results });
+    },
+    [text, final] as const,
+  );
 };
 
 /** Shortens the game's waits. Only for tests without sound, since real sound cannot be hurried. */
@@ -59,14 +64,15 @@ export const hurry = (page: Page) =>
     (window as any).setTimeout = (run: () => void, ms = 0, ...rest: unknown[]) => real(run, ms / 5, ...rest);
   });
 
-/** Starts the game with progress already saved. A reload during the test keeps what the game saved since. */
+/** Starts the game with progress already saved, and the browser's speech service, which `fakeSpeech` stands in for. A reload during the test keeps what the game saved since. */
 export const startWith = async (page: Page, saved: object = {}): Promise<void> => {
-  await page.goto('/');
+  // Not the game itself: on a first visit it may load again by itself, in the middle of this.
+  await page.goto('/sw.js');
   await page.evaluate(
     (s) => localStorage.setItem('bolti-kahani', s),
-    JSON.stringify({ version: 2, language: 'hi', microphone: true, progress: {}, ...saved }),
+    JSON.stringify({ version: 2, language: 'hi', microphone: true, speech: 'browser', progress: {}, ...saved }),
   );
-  await page.reload();
+  await page.goto('/');
 };
 export const savedNow = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('bolti-kahani') ?? 'null'));
 

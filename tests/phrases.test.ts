@@ -19,18 +19,26 @@ describe('phrases that the recogniser is still changing', () => {
   it('moves on as words appear, without counting any twice', () => {
     expect(t.hear(phrase('एक'), 0).next).toBe(1);
     expect(t.hear(phrase('एक आम'), 1).next).toBe(2);
-    expect(t.hear(phrase('एक आम था', done), 2)).toEqual({ next: 3, spoke: true });
+    expect(t.hear(phrase('एक आम था', done), 2)).toEqual({
+      next: 3,
+      spoke: true,
+      fillings: [{ heard: 'था', why: 'same sound' }],
+    });
   });
   it('ignores more news about a phrase that was finished', () => {
     t.hear(phrase('एक', done), 0);
-    expect(t.hear(phrase('एक आम था', done), 1)).toEqual({ next: 1, spoke: false });
+    expect(t.hear(phrase('एक आम था', done), 1)).toEqual({ next: 1, spoke: false, fillings: [] });
   });
   it('waits for the end of the phrase before calling it a miss', () => {
     expect(t.hear(phrase('कुर्सी'), 0).missed).toBeUndefined();
     expect(t.hear(phrase('कुर्सी', done), 0).missed).toBe('कुर्सी');
   });
   it('uses whichever alternative reads furthest', () => {
-    expect(t.hear(phrase('कुर्सी', { ...done, others: ['एक', 'एक आम'] }), 0)).toEqual({ next: 2, spoke: true });
+    expect(t.hear(phrase('कुर्सी', { ...done, others: ['एक', 'एक आम'] }), 0)).toMatchObject({
+      next: 2,
+      spoke: true,
+      fillings: [{ heard: 'एक' }, { heard: 'आम' }],
+    });
   });
   it('does not call it a miss when a parent has already filled the word it was about', () => {
     t.hear(phrase('कुर्सी'), 0);

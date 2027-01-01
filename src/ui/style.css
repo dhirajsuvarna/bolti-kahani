@@ -1,6 +1,8 @@
 :root {
   --ink: #2b1a12;
   --hot: #f2511b;
+  /* A word she has read. */
+  --read: #1fa83c;
   --story: #ffd45c;
 }
 * {
@@ -96,7 +98,7 @@ summary:focus-visible {
   inset: -0.2em;
   padding: 0.2em;
   font-style: normal;
-  color: var(--hot);
+  color: var(--read);
   clip-path: inset(0 100% 0 0);
   transition: clip-path 0.45s linear;
 }
@@ -147,6 +149,71 @@ summary:focus-visible {
   padding: 8px 16px;
   z-index: 3;
   font-size: 16px;
+}
+/* Developer mode only. It lies over every screen but never catches a tap. */
+#developer {
+  position: absolute;
+  left: 12px;
+  bottom: calc(25vh + 14px);
+  max-width: min(640px, 75vw);
+  overflow-wrap: anywhere;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: #1d1410e6;
+  color: #fff;
+  font-size: 15px;
+  pointer-events: none;
+  z-index: 6;
+}
+#developer .target {
+  font-size: 18px;
+}
+#developer .target b {
+  font-size: 26px;
+  color: #ffd45c;
+}
+#developer th {
+  color: #cbbfb4;
+  font-size: 13px;
+}
+#developer th,
+#developer td {
+  padding: 2px 18px 2px 0;
+  border-color: #ffffff2b;
+  vertical-align: top;
+}
+#developer td:last-child {
+  min-width: 220px;
+}
+#developer td {
+  font-size: 17px;
+  color: #cbbfb4;
+}
+#developer td:first-child {
+  color: #fff;
+}
+#developer small {
+  display: block;
+  color: #cbbfb4;
+}
+#developer .yes {
+  color: #7be08f;
+}
+#developer .no {
+  color: #ffc46b;
+}
+#developer small {
+  line-height: 1.4;
+}
+#developer button {
+  pointer-events: auto;
+  margin-top: 6px;
+  padding: 2px 14px;
+  background: #fff;
+  color: var(--ink);
+}
+body:has(.card.on) #developer {
+  bottom: 8px;
 }
 #fill {
   position: absolute;

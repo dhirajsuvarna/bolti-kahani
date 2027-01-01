@@ -67,14 +67,15 @@ Words that needed help are saved for practice.
 
 Put recognition behind one small interface (`start`, `stop`, `onWords`, `onError`), so that it can be swapped.
 
-1. **Browser speech recognition (first choice).** Free, no server. Chrome may send audio to an online service. Desktop Chrome from version 135 can recognise from the same audio track that records her; the mobile browsers and Safari listed do not support this ([support table](https://caniuse.com/mdn-api_speechrecognition_start_audiotrack)). On phones, recording and recognising at once must be tested before it is promised.
-2. **A cloud service (if the first is not good enough, or for phones).** Google's Chirp 3 lists Hindi, streaming and phrase hints ([documentation](https://docs.cloud.google.com/speech-to-text/docs/models/chirp-3)). It costs money for each minute and needs a small server to protect the key. Phrase hints could be the words of the current sentence.
+1. **TinyASR, on the device (used unless a parent chooses another).** Free, no server, and her voice is not sent anywhere. It downloads 30 to 40 MB once for each language, and needs a fairly fast computer. The owner chose it on 1 January 2027.
+2. **Browser speech recognition (a parent can choose it).** Free, no server. Chrome may send audio to an online service. Desktop Chrome from version 135 can recognise from the same audio track that records her; the mobile browsers and Safari listed do not support this ([support table](https://caniuse.com/mdn-api_speechrecognition_start_audiotrack)). On phones, recording and recognising at once must be tested before it is promised.
+3. **A cloud service (if neither is good enough, or for phones).** Google's Chirp 3 lists Hindi, streaming and phrase hints ([documentation](https://docs.cloud.google.com/speech-to-text/docs/models/chirp-3)). It costs money for each minute and needs a small server to protect the key. Phrase hints could be the words of the current sentence.
 
 Never put a service key in the web page.
 
 ## 9. Privacy and safety
 
-- Say plainly, before the microphone starts, that her voice may go to an online speech service. A parent starts it.
+- Say plainly, before the microphone starts, whether her voice may go to an online speech service. A parent starts it.
 - Collect nothing else. No ads, chat, outside links in the child's screens, or tracking.
 - If other families will use the site, get advice on India's data protection rules before launch. The 2025 rules require verifiable consent from a parent for children's data, and that part takes effect 18 months after they were published in November 2025 ([summary](https://www.scconline.com/blog/post/2025/12/26/digital-personal-data-protection-rules-2025-key-highlights/)).
 

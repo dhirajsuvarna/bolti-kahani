@@ -61,6 +61,8 @@ Work is finished only when `npm run check` passes and any new animation has been
 | `stories/<language>/` | The stories, their `index.json`, extra spellings the recogniser writes (`alternatives.json`) and, when there are any, `drafts/` |
 | `art/kannada.mjs` | Draws the Kannada scenes; `node tools/make-kannada-scenes.mjs` writes them to `art/scenes/kn/` |
 
+`docs/adr/` records why the important choices were made. Read the ones that touch your work before changing it, and add one when the owner makes such a choice.
+
 `docs/architecture.md` is drawn by `tools/draw-architecture.mjs`, so do not edit it by hand. When you add a folder to `src/`, describe it in `ABOUT` in that file.
 
 Pass the language to a function that needs it. Do not read it from a shared variable.
@@ -70,6 +72,7 @@ Pass the language to a function that needs it. Do not read it from a shared vari
 - To add one: write a `SpeechService` in its own file and list it in `services.ts`. The parent area and the comparison page then show it.
 - `leavesDevice` must be true if her voice may be sent anywhere. Ask the owner before adding such a service, and never put its key in the page.
 - TinyASR's files are fetched at a fixed version and checked against fingerprints. They are not in git.
+- Ctrl + Alt + D turns developer mode on and off. Its panel (`src/ui/developer-panel.ts`) shows which service is in use, what it hears (with its early guesses), what the game did and why each word matched. Its button copies the log of the whole story. Put other technical details there too, never where she sees them by default.
 - `public/sw.js` only adds two headers, which browsers require before a page may use several cores. It must not store anything.
 
 ## Tests

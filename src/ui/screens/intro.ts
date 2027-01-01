@@ -86,7 +86,7 @@ export const showIntro = (
       'p',
       { className: 'note' },
       can
-        ? `For parents: choose Allow when the browser asks for the microphone. ${service.leavesDevice ? 'To recognise words, the browser may send her voice to its online speech service.' : 'Her words are recognised on this device, and her voice is not sent anywhere.'} The recording for her film stays in this window.`
+        ? `For parents: choose Allow when the browser asks for the microphone. ${service.leavesDevice ? 'To recognise words, the browser may send her voice to its online speech service.' : 'Her words are recognised on this device, and her voice is not sent anywhere.'} ${service.download ?? ''} The recording for her film stays in this window.`
         : service.works()
           ? 'For parents: the microphone is switched off in the parent area.'
           : 'For parents: this browser cannot recognise speech. Open this page in Chrome, or play without the microphone.',

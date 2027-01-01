@@ -13,19 +13,26 @@ import { serviceFor } from './speech/services';
 import { Stage } from './stage/stage';
 import { languages } from './stories/languages';
 import { $ } from './ui/dom';
+import { DeveloperPanel } from './ui/developer-panel';
 import { ReadingBar } from './ui/reading-bar';
 import { Strip } from './ui/strip';
 
 const stage = new Stage($('stage'));
 const strip: Strip = new Strip($('strip'), () => session.helpWithWord());
-const session = new Session(stage, strip, new ReadingBar());
+const developer = new DeveloperPanel($('developer'));
+const session = new Session(stage, strip, new ReadingBar(), developer);
 const saved = new Saved();
-const app = new App(saved, stage, session);
+const app = new App(saved, stage, session, developer);
 
 addEventListener('keydown', (e) => {
   if (e.code !== 'Space' || !session.isReading) return;
   e.preventDefault();
   if (!e.repeat) session.fillByHand();
+});
+addEventListener('keydown', (e) => {
+  if (e.code !== 'KeyD' || !e.ctrlKey || !e.altKey || e.repeat) return;
+  e.preventDefault();
+  app.switchDeveloperMode();
 });
 $('fill').onclick = () => session.fillByHand();
 $('leave').onclick = app.home;
