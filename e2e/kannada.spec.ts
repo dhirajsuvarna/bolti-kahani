@@ -42,13 +42,13 @@ test('a reader can approve and correct sentences, and copy the answers', async (
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/check-kannada.html');
   await page.getByRole('checkbox', { name: 'Good' }).nth(0).check();
-  await page.getByRole('textbox', { name: 'Better version of: ಇದು ಉಮಾ.' }).fill('ಇವಳು ಉಮಾ.');
+  await page.getByRole('textbox', { name: 'Better version of: “ಬಾ, ಉಮಾ, ಬಾ!”' }).fill('ಉಮಾ, ಬಾ!');
   await page.reload();
   await expect(page.getByRole('status')).toContainText('2 of');
   await page.getByRole('button', { name: 'Copy my answers' }).click();
   await expect(page.getByText('Copied')).toBeVisible();
   const lines = (await page.evaluate(() => navigator.clipboard.readText())).split(/\r?\n/);
-  expect(lines[0]).toBe(`1.title\t${storyFile('kn', 1).title}\tgood`);
-  expect(lines[1]).toBe('1.1.1\tಇದು ಉಮಾ.\tCHANGE TO: ಇವಳು ಉಮಾ.');
+  expect(lines[0]).toBe('1.title\tಯಾರ ಬಾಲ?\tgood');
+  expect(lines[1]).toBe('1.1.1\t“ಬಾ, ಉಮಾ, ಬಾ!”\tCHANGE TO: ಉಮಾ, ಬಾ!');
   expect(lines[2]).toMatch(/not answered$/);
 });

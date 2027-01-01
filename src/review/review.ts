@@ -13,13 +13,18 @@ interface Draft {
   scenes: { sentences: { text: string }[]; roman: string; english: string }[];
 }
 const files = import.meta.glob<Draft>('../../stories/kn/**/day-*.json', { import: 'default', eager: true });
-const stories = Object.values(files).sort((a, b) => a.day - b.day);
+// A draft replaces the older story of the same day, so the reader sees only the newer text.
+const byDay = new Map<number, Draft>();
+for (const [path, story] of Object.entries(files))
+  if (path.includes('/drafts/') || !byDay.has(story.day)) byDay.set(story.day, story);
+const stories = [...byDay.values()].sort((a, b) => a.day - b.day);
 
 interface Answer {
   ok?: boolean;
   change?: string;
 }
-const KEY = 'bolti-kahani-review-kn';
+// Change the number when stories are replaced, so that old answers are not shown beside new sentences.
+const KEY = 'bolti-kahani-review-kn-2';
 let answers: Record<string, Answer | undefined> = {};
 try {
   answers = JSON.parse(localStorage.getItem(KEY) ?? '{}') as typeof answers;

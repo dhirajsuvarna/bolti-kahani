@@ -20,16 +20,24 @@ const checks = {
         for (const c of t) if (!ok.has(c)) problem(`${file}: "${c}" is not taught yet, in: ${t}`);
     }
   },
-  // Kannada readers know the letters and vowel signs. For now, the only joined letters are doubled ones, such as ಕ್ಕ.
+  // The first three Kannada stories use only the letters and ಾ. After them, the only joined letters are doubled ones, such as ಕ್ಕ.
   kn() {
-    for (const { file, story } of storiesIn('kn'))
+    const all = storiesIn('kn');
+    for (const { file, story, draft } of all) {
+      // A story that is about to be replaced by a draft for the same day keeps the older, wider rule.
+      const replaced = !draft && all.some((other) => other.draft && other.story.day === story.day);
+      const first = story.day <= 3 && !replaced;
       for (const t of textsOf(story)) {
+        if (first)
+          for (const c of t)
+            if (/[\u0c81-\u0c83\u0cbc\u0cbf-\u0ce3]/.test(c)) problem(`${file}: "${c}" is not taught yet, in: ${t}`);
         for (const c of t)
           if (!/[\u0c82\u0c83\u0c85-\u0cb9\u0cbe-\u0ccd.“”!,? ]/.test(c))
             problem(`${file}: "${c}" does not belong in: ${t}`);
         for (const [pair, a, b] of t.matchAll(/(.)\u0ccd(.?)/g))
           if (a !== b) problem(`${file}: "${pair}" is not a doubled letter, in: ${t}`);
       }
+    }
   },
 };
 for (const language of languages)
