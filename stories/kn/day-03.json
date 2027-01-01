@@ -1,26 +1,26 @@
 {
  "day": 3,
- "title": "ಇಲಿಯ ದೋಣಿ",
- "titleEnglish": "The mouse's boat",
- "checked": false,
- "newSigns": "all vowel signs, doubled letters",
+ "title": "ಉಮಾಳ ಪಟ",
+ "titleEnglish": "Uma's kite",
+ "checked": true,
+ "newSigns": "practice of ಾ",
  "color": "#8fd3ea",
  "cover": "art/scenes/kn/day-03-scene-1.svg",
  "pictureWords": [
   {
-   "word": "ಇಲಿ",
-   "icon": "art/icons/mouse.svg"
+   "word": "ಪಟ",
+   "icon": "art/icons/kite.svg"
   },
   {
-   "word": "ದೋಣಿ",
-   "icon": "art/icons/boat.svg"
+   "word": "ಮರ",
+   "icon": "art/icons/tree.svg"
   },
   {
-   "word": "ಬೆಕ್ಕು",
-   "icon": "art/icons/cat.svg"
+   "word": "ರಾಜ",
+   "icon": "art/icons/monkey.svg"
   },
   {
-   "word": "ಆನೆ",
+   "word": "ಗಜ",
    "icon": "art/icons/elephant.svg"
   }
  ],
@@ -30,152 +30,154 @@
    "art": "art/scenes/kn/day-03-scene-1.svg",
    "sentences": [
     {
-     "text": "ಇಲಿಗೆ ಒಂದು ದೋಣಿ ಇತ್ತು.",
+     "text": "ಉಮಾಳ ಪಟ!",
      "words": [
-      "ಇಲಿಗೆ",
-      "ಒಂದು",
-      "ದೋಣಿ",
-      "ಇತ್ತು"
+      "ಉಮಾಳ",
+      "ಪಟ"
      ],
-     "animation": "A mouse stands proudly beside a boat"
+     "animation": "Uma runs with her kite"
     },
     {
-     "text": "ದೋಣಿ ತುಂಬಾ ಚಿಕ್ಕದು.",
+     "text": "ಪಟ ಪಟ ಪಟ!",
      "words": [
-      "ದೋಣಿ",
-      "ತುಂಬಾ",
-      "ಚಿಕ್ಕದು"
+      "ಪಟ",
+      "ಪಟ",
+      "ಪಟ"
      ],
-     "animation": "The boat shrinks to show how small it is"
+     "animation": "The kite flaps in the wind"
     }
    ],
-   "roman": "ilige ondu dONi ittu. dONi tumbaa chikkadu.",
-   "english": "The mouse had a boat. The boat was very small."
+   "roman": "umaaLa paTa! paTa paTa paTa!",
+   "english": "Uma's kite! Flap, flap, flap!"
   },
   {
    "scene": 2,
    "art": "art/scenes/kn/day-03-scene-2.svg",
    "sentences": [
     {
-     "text": "ಇಲಿ ನೀರಿಗೆ ಇಳಿಯಿತು.",
+     "text": "ಹಾ!",
      "words": [
-      "ಇಲಿ",
-      "ನೀರಿಗೆ",
-      "ಇಳಿಯಿತು"
+      "ಹಾ"
      ],
-     "animation": "The mouse pushes the boat into the water and gets in"
+     "animation": "The wind pulls the kite away"
     },
     {
-     "text": "ಬೆಕ್ಕು ಬಂತು.",
+     "text": "ಮರ!",
      "words": [
-      "ಬೆಕ್ಕು",
-      "ಬಂತು"
+      "ಮರ"
      ],
-     "animation": "A cat walks up to the bank"
+     "animation": "The kite gets stuck in a tree"
     }
    ],
-   "roman": "ili nIrige iLiyitu. bekku bantu.",
-   "english": "The mouse went into the water. A cat came."
+   "roman": "haa! mara!",
+   "english": "Oh! A tree!"
   },
   {
    "scene": 3,
    "art": "art/scenes/kn/day-03-scene-3.svg",
    "sentences": [
     {
-     "text": "“ನಾನೂ ಬರಲಾ?”",
-     "words": [
-      "ನಾನೂ",
-      "ಬರಲಾ"
-     ],
-     "animation": "The cat asks, with a paw up"
-    },
-    {
-     "text": "“ಬಾ, ಬಾ!”",
+     "text": "“ಬಾ, ರಾಜ!”",
      "words": [
       "ಬಾ",
-      "ಬಾ"
+      "ರಾಜ"
      ],
-     "animation": "The mouse waves and the cat hops in"
+     "animation": "Uma calls and Raja hops in"
+    },
+    {
+     "text": "“ಮರ ಏರಲಾ?”",
+     "words": [
+      "ಮರ",
+      "ಏರಲಾ"
+     ],
+     "animation": "Raja points up the tree"
     }
    ],
-   "roman": "naanU baralaa? baa, baa!",
-   "english": "May I come too? Come, come!"
+   "roman": "baa, raaja! mara Eralaa?",
+   "english": "Come, Raja! Shall I climb the tree?"
   },
   {
    "scene": 4,
    "art": "art/scenes/kn/day-03-scene-4.svg",
    "sentences": [
     {
-     "text": "ಆನೆ ಬಂತು.",
+     "text": "ಗಡ ಗಡ ಗಡ!",
      "words": [
-      "ಆನೆ",
-      "ಬಂತು"
+      "ಗಡ",
+      "ಗಡ",
+      "ಗಡ"
      ],
-     "animation": "An elephant walks up to the bank"
-    },
-    {
-     "text": "“ನಾನೂ ಬರಲಾ?”",
-     "words": [
-      "ನಾನೂ",
-      "ಬರಲಾ"
-     ],
-     "animation": "The elephant asks, and the other two look worried"
+     "animation": "The branch shakes, and so does Raja"
     }
    ],
-   "roman": "aane bantu. naanU baralaa?",
-   "english": "An elephant came. May I come too?"
+   "roman": "gaDa gaDa gaDa!",
+   "english": "Shake, shake, shake!"
   },
   {
    "scene": 5,
    "art": "art/scenes/kn/day-03-scene-5.svg",
    "sentences": [
     {
-     "text": "ಆನೆ ದೋಣಿ ಹತ್ತಿತು.",
+     "text": "“ಬಾ, ಗಜ!”",
      "words": [
-      "ಆನೆ",
-      "ದೋಣಿ",
-      "ಹತ್ತಿತು"
+      "ಬಾ",
+      "ಗಜ"
      ],
-     "animation": "The elephant climbs in and the boat dips"
+     "animation": "Uma calls and Gaja walks in"
     },
     {
-     "text": "ದೋಣಿ ಮುಳುಗಿತು!",
+     "text": "“ಪಟ ತರಲಾ?”",
      "words": [
-      "ದೋಣಿ",
-      "ಮುಳುಗಿತು"
+      "ಪಟ",
+      "ತರಲಾ"
      ],
-     "animation": "The boat sinks with bubbles"
+     "animation": "Gaja stretches up his trunk"
+    },
+    {
+     "text": "“ತಾ, ಗಜ, ತಾ!”",
+     "words": [
+      "ತಾ",
+      "ಗಜ",
+      "ತಾ"
+     ],
+     "animation": "Gaja lifts the kite out of the tree"
     }
    ],
-   "roman": "aane dONi hattitu. dONi muLugitu!",
-   "english": "The elephant got into the boat. The boat sank!"
+   "roman": "baa, gaja! paTa taralaa? taa, gaja, taa!",
+   "english": "Come, Gaja! Shall I bring the kite? Bring it, Gaja, bring it!"
   },
   {
    "scene": 6,
    "art": "art/scenes/kn/day-03-scene-6.svg",
    "sentences": [
     {
-     "text": "ಎಲ್ಲರೂ ನೀರಿಗೆ ಬಿದ್ದರು.",
+     "text": "ಆಹಾ!",
      "words": [
-      "ಎಲ್ಲರೂ",
-      "ನೀರಿಗೆ",
-      "ಬಿದ್ದರು"
+      "ಆಹಾ"
      ],
-     "animation": "All three splash about in the shallow water"
+     "animation": "Gaja gives the kite back"
     },
     {
-     "text": "ಎಲ್ಲರೂ ನಕ್ಕರು!",
+     "text": "ಉಮಾಳ ಪಟ!",
      "words": [
-      "ಎಲ್ಲರೂ",
-      "ನಕ್ಕರು"
+      "ಉಮಾಳ",
+      "ಪಟ"
      ],
-     "animation": "They laugh, and the elephant sprays water"
+     "animation": "Uma hugs her kite"
+    },
+    {
+     "text": "ಈಗ ಆಟ!",
+     "words": [
+      "ಈಗ",
+      "ಆಟ"
+     ],
+     "animation": "The kite flies high and her friends dance"
     }
    ],
-   "roman": "ellarU nIrige biddaru. ellarU nakkaru!",
-   "english": "Everyone fell into the water. Everyone laughed!"
+   "roman": "aahaa! umaaLa paTa! Iga aaTa!",
+   "english": "Aha! Uma's kite! Now let's play!"
   }
  ],
- "parentQuestion": "Why did the boat sink? Would you have let the elephant in?",
- "wordCount": 30
+ "parentQuestion": "How did Gaja help? Who helps you when something is stuck?",
+ "wordCount": 26
 }

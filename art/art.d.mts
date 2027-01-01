@@ -5,7 +5,8 @@ export interface Pose {
   /** 1 for running or jumping legs. */
   k?: 0 | 1;
   m?: 'happy' | 'sad' | 'scared' | 'sing' | 'shut' | '';
-  up?: 0 | 1;
+  /** The elephant's trunk: curled up, dipped into something on its left, or stretched up to the right. */
+  up?: 0 | 1 | 'pot' | 'high';
 }
 type Draw = (pose?: Pose) => string;
 export const characters: Record<'uma' | 'papa' | 'donkey' | 'goat' | 'cow' | 'tiger' | 'deer' | 'elephant' | 'mouse' | 'monkey' | 'cat' | 'amrita' | 'bull' | 'nani' | 'ma' | 'farmer', Draw>;

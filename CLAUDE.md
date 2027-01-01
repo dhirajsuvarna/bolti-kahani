@@ -14,8 +14,9 @@ A hosted web game in which a 6-year-old reads Hindi stories aloud. Each word she
 
 - Story text comes from `stories/hi/day-XX.json`. Do not retype or reword Hindi in code.
 - Each day may use only the letters and matras taught so far. Run `node tools/check-letters.mjs` after any change to a story.
-- Each language has its own folder: `stories/hi/` for Hindi and `stories/kn/` for Kannada. The first three Kannada stories use only the letters and ಾ: no other vowel sign, no ಂ, and no doubled or joined letters. Later stories add the other signs, then doubled letters (ಕ್ಕ).
+- Each language has its own folder: `stories/hi/` for Hindi and `stories/kn/` for Kannada. The first three Kannada stories use only the letters and ಾ: no other vowel sign, no ಂ, and no doubled or joined letters. Later stories add the other signs, then doubled letters (ಕ್ಕ). Stories 4 to 6 were written before this order was chosen, and use every sign already.
 - A story with `"checked": false` stays closed on the child's path. Set it to true only when the owner says a fluent reader has approved the text. A draft that has no pictures yet goes in `stories/<language>/drafts/`.
+- Never publish a story as text alone. Before a story is pushed to `main`, draw its scenes, animate every sentence and look at it with `npm run pictures` (the owner's rule, 1 January 2027). `"checked": false` still keeps it closed until a reader approves it.
 - Text the child must read in the game's own screens follows the same limit. Instructions for parents are in English.
 
 ## Artwork

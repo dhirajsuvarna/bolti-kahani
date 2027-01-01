@@ -1,26 +1,26 @@
 {
  "day": 2,
- "title": "ದೊಡ್ಡ ಮಾವು",
- "titleEnglish": "The big mango",
- "checked": false,
- "newSigns": "all vowel signs, doubled letters",
- "color": "#ffd76a",
+ "title": "ಪಾಯಸ!",
+ "titleEnglish": "Payasa!",
+ "checked": true,
+ "newSigns": "practice of ಾ",
+ "color": "#ffe08a",
  "cover": "art/scenes/kn/day-02-scene-1.svg",
  "pictureWords": [
   {
-   "word": "ಮಾವು",
-   "icon": "art/icons/mango.svg"
+   "word": "ಪಾಯಸ",
+   "icon": "art/icons/payasa.svg"
   },
   {
-   "word": "ಮರ",
-   "icon": "art/icons/tree.svg"
+   "word": "ಉಮಾ",
+   "icon": "art/icons/uma.svg"
   },
   {
-   "word": "ಕೋತಿ",
+   "word": "ರಾಜ",
    "icon": "art/icons/monkey.svg"
   },
   {
-   "word": "ಆನೆ",
+   "word": "ಗಜ",
    "icon": "art/icons/elephant.svg"
   }
  ],
@@ -30,158 +30,133 @@
    "art": "art/scenes/kn/day-02-scene-1.svg",
    "sentences": [
     {
-     "text": "ಮರದಲ್ಲಿ ಒಂದು ಮಾವು ಇತ್ತು.",
+     "text": "ಘಮ ಘಮ!",
      "words": [
-      "ಮರದಲ್ಲಿ",
-      "ಒಂದು",
-      "ಮಾವು",
-      "ಇತ್ತು"
+      "ಘಮ",
+      "ಘಮ"
      ],
-     "animation": "A mango swings on the tree"
+     "animation": "Steam curls up from a pot and Uma sniffs"
     },
     {
-     "text": "ಅದು ತುಂಬಾ ದೊಡ್ಡದು!",
+     "text": "ಪಾಯಸ!",
      "words": [
-      "ಅದು",
-      "ತುಂಬಾ",
-      "ದೊಡ್ಡದು"
+      "ಪಾಯಸ"
      ],
-     "animation": "The mango grows huge and the branch bends"
+     "animation": "Uma lifts the lid and smiles"
     }
    ],
-   "roman": "maradalli ondu maavu ittu. adu tumbaa doDDadu!",
-   "english": "There was a mango on the tree. It was very big!"
+   "roman": "ghama ghama! paayasa!",
+   "english": "What a lovely smell! Payasa!"
   },
   {
    "scene": 2,
    "art": "art/scenes/kn/day-02-scene-2.svg",
    "sentences": [
     {
-     "text": "ಉಮಾ ಎಳೆದಳು.",
+     "text": "“ಬರಲಾ, ಉಮಾ?”",
      "words": [
-      "ಉಮಾ",
-      "ಎಳೆದಳು"
+      "ಬರಲಾ",
+      "ಉಮಾ"
      ],
-     "animation": "Uma pulls the mango with both hands"
+     "animation": "Raja peeps in and asks"
     },
     {
-     "text": "ಮಾವು ಬೀಳಲಿಲ್ಲ.",
+     "text": "“ಬಾ, ರಾಜ, ಬಾ!”",
      "words": [
-      "ಮಾವು",
-      "ಬೀಳಲಿಲ್ಲ"
+      "ಬಾ",
+      "ರಾಜ",
+      "ಬಾ"
      ],
-     "animation": "The mango springs back"
+     "animation": "Uma waves and Raja hops in"
     }
    ],
-   "roman": "umaa eLedaLu. maavu bILalilla.",
-   "english": "Uma pulled. The mango did not fall."
+   "roman": "baralaa, umaa? baa, raaja, baa!",
+   "english": "May I come, Uma? Come, Raja, come!"
   },
   {
    "scene": 3,
    "art": "art/scenes/kn/day-02-scene-3.svg",
    "sentences": [
     {
-     "text": "ಕೋತಿ ಬಂತು.",
+     "text": "“ಬರಲಾ, ಉಮಾ?”",
      "words": [
-      "ಕೋತಿ",
-      "ಬಂತು"
+      "ಬರಲಾ",
+      "ಉಮಾ"
      ],
-     "animation": "A monkey hops in"
+     "animation": "Gaja peeps in and asks"
     },
     {
-     "text": "ಕೋತಿಯೂ ಎಳೆಯಿತು.",
+     "text": "“ಬಾ, ಗಜ, ಬಾ!”",
      "words": [
-      "ಕೋತಿಯೂ",
-      "ಎಳೆಯಿತು"
+      "ಬಾ",
+      "ಗಜ",
+      "ಬಾ"
      ],
-     "animation": "The monkey holds Uma and they pull together"
-    },
-    {
-     "text": "ಮಾವು ಬೀಳಲಿಲ್ಲ.",
-     "words": [
-      "ಮಾವು",
-      "ಬೀಳಲಿಲ್ಲ"
-     ],
-     "animation": "The mango springs back again"
+     "animation": "Uma waves and Gaja walks in"
     }
    ],
-   "roman": "kOti bantu. kOtiyU eLeyitu. maavu bILalilla.",
-   "english": "A monkey came. The monkey pulled too. The mango did not fall."
+   "roman": "baralaa, umaa? baa, gaja, baa!",
+   "english": "May I come, Uma? Come, Gaja, come!"
   },
   {
    "scene": 4,
    "art": "art/scenes/kn/day-02-scene-4.svg",
    "sentences": [
     {
-     "text": "ಆನೆ ಬಂತು.",
+     "text": "ಈಗ ಊಟ!",
      "words": [
-      "ಆನೆ",
-      "ಬಂತು"
+      "ಈಗ",
+      "ಊಟ"
      ],
-     "animation": "An elephant walks in and the ground shakes"
-    },
-    {
-     "text": "ಆನೆಯೂ ಎಳೆಯಿತು.",
-     "words": [
-      "ಆನೆಯೂ",
-      "ಎಳೆಯಿತು"
-     ],
-     "animation": "All three pull in a line"
+     "animation": "Leaf plates appear, and the three friends hop with joy"
     }
    ],
-   "roman": "aane bantu. aaneyU eLeyitu.",
-   "english": "An elephant came. The elephant pulled too."
+   "roman": "Iga UTa!",
+   "english": "Now we eat!"
   },
   {
    "scene": 5,
    "art": "art/scenes/kn/day-02-scene-5.svg",
    "sentences": [
     {
-     "text": "ಮಾವು ಬಿತ್ತು!",
+     "text": "ಸರ ಸರ ಸರ!",
      "words": [
-      "ಮಾವು",
-      "ಬಿತ್ತು"
+      "ಸರ",
+      "ಸರ",
+      "ಸರ"
      ],
-     "animation": "The mango comes off"
-    },
-    {
-     "text": "ಎಲ್ಲರೂ ಬಿದ್ದರು!",
-     "words": [
-      "ಎಲ್ಲರೂ",
-      "ಬಿದ್ದರು"
-     ],
-     "animation": "Everyone tumbles over backwards"
+     "animation": "Gaja's trunk goes into the pot and the payasa disappears"
     }
    ],
-   "roman": "maavu bittu! ellarU biddaru!",
-   "english": "The mango fell! Everyone fell over!"
+   "roman": "sara sara sara!",
+   "english": "Quickly, quickly, quickly!"
   },
   {
    "scene": 6,
    "art": "art/scenes/kn/day-02-scene-6.svg",
    "sentences": [
     {
-     "text": "ಎಲ್ಲರೂ ಮಾವು ತಿಂದರು.",
+     "text": "“ಗಜ! ಪಾಯಸ?”",
      "words": [
-      "ಎಲ್ಲರೂ",
-      "ಮಾವು",
-      "ತಿಂದರು"
+      "ಗಜ",
+      "ಪಾಯಸ"
      ],
-     "animation": "The three friends share the mango"
+     "animation": "Uma tips up the empty pot and turns to Gaja in surprise"
     },
     {
-     "text": "ತುಂಬಾ ಸಿಹಿ!",
+     "text": "ಹಾ ಹಾ ಹಾ!",
      "words": [
-      "ತುಂಬಾ",
-      "ಸಿಹಿ"
+      "ಹಾ",
+      "ಹಾ",
+      "ಹಾ"
      ],
-     "animation": "They rub their tummies and smile"
+     "animation": "Everyone laughs, and Gaja has payasa on his trunk"
     }
    ],
-   "roman": "ellarU maavu tindaru. tumbaa sihi!",
-   "english": "Everyone ate the mango. So sweet!"
+   "roman": "gaja! paayasa? haa haa haa!",
+   "english": "Gaja! The payasa? Ha ha ha!"
   }
  ],
- "parentQuestion": "Who helped Uma? What is hard to do alone but easy together?",
- "wordCount": 30
+ "parentQuestion": "Who finished the payasa? What food do you like to share?",
+ "wordCount": 23
 }

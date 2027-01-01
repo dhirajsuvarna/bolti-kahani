@@ -8,6 +8,9 @@ for (const [language, n] of [
   ['kn', 1],
   ['kn', 2],
   ['kn', 3],
+  ['kn', 4],
+  ['kn', 5],
+  ['kn', 6],
 ] as const)
   test(`${language} day ${n}: every scene plays`, async ({ page }) => {
     const story = storyFile(language, n);

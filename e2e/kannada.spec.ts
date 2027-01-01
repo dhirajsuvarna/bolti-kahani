@@ -11,15 +11,21 @@ import {
   wordsDone,
 } from './game';
 
-test('the language can be changed, is remembered, and keeps drafts closed', async ({ page }) => {
+test('the language can be changed, is remembered, and opens the first story', async ({ page }) => {
   await startWith(page);
   await page.getByRole('button', { name: 'ಕನ್ನಡ' }).click();
   await page.reload();
   await expect(page.getByRole('heading', { name: 'ಉಮಾ' })).toBeVisible();
-  expect(storyFile('kn', 1).checked, 'when a reader approves story 1, change this test to expect an open day').toBe(
-    false,
-  );
-  await expect(day(page, 1)).toBeDisabled();
+  await expect(day(page, 1)).toBeEnabled();
+  await expect(day(page, 2)).toBeDisabled();
+});
+
+test('a story that nobody has approved stays closed, even after the one before it', async ({ page }) => {
+  expect(storyFile('kn', 4).checked, 'when story 4 is approved, use a later draft in this test').toBe(false);
+  const done = { finished: 1, last: '2027-01-01T10:00:00Z', results: [] };
+  await startWith(page, { language: 'kn', progress: { kn: { days: { 1: done, 2: done, 3: done }, practice: [] } } });
+  await expect(day(page, 3)).toBeEnabled();
+  await expect(day(page, 4)).toBeDisabled();
 });
 
 test('listens for Kannada, and asks the parent to say a hard word', async ({ page }) => {
@@ -34,7 +40,7 @@ test('listens for Kannada, and asks the parent to say a hard word', async ({ pag
   await expect(page.getByText('Say it to her')).toBeVisible();
   await expect(wordsDone(page)).toHaveCount(1, { timeout: 12_000 });
   await expect(page.getByText('Say it to her')).toBeHidden();
-  await hear(page, 'ಉಮಾ ಇದು ಉಮಾಳ ಬೆಕ್ಕು');
+  await hear(page, 'ಉಮಾ ಬಾ ಆಹಾ ಬಾಲ');
   await expect(wordsDone(page)).toHaveCount(5);
 });
 

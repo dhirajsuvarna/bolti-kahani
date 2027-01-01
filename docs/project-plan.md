@@ -23,7 +23,7 @@ Agreed with the owner on 31 December 2026. This file is the source of truth for 
 | 8 | Phones and tablets (optional) | Not started |
 | R | Reading results | Planned, to start once the owner has tried developer mode |
 | S | Speech services | Built, waiting for the comparison with her voice |
-| K | Kannada | New first three stories written, waiting for a fluent reader; the older three are still the playable ones |
+| K | Kannada | New stories 1 to 3 approved and open on her path, waiting for a real-voice test; the older three are now 4 to 6 |
 
 ## Milestone 0: Git and voice trial
 
@@ -116,13 +116,13 @@ Decided with the owner on 31 December 2026: she knows the Kannada letters and mo
 - [x] Listen for Kannada (`kn-IN`) and match close spellings
 - [x] Draft stories 1 to 3, and make story 1 playable from the parent area
 - [x] Page for the reader: `check-kannada.html`
-- [x] Choose new first three stories (agreed with the owner on 1 January 2027): only the letters and ಾ, no other vowel sign, no ಂ and no doubled letters. They are ಯಾರ ಬಾಲ?, ಪಾಯಸ! and ಉಮಾಳ ಪಟ, with Uma, Raja the monkey and Gaja the elephant, in `stories/kn/drafts/`
-- [ ] Reader approves or corrects the new stories 1 to 3
-- [ ] Try the short and repeated words (ಘಮ ಘಮ, ಸರ ಸರ ಸರ) with a real microphone before drawing
-- [ ] Draw and animate the new stories 1 to 3, and put them in place of the older three (cat, mango, boat)
-- [ ] Decide what to do with the older three: they need signs and doubled letters that come later
+- [x] Choose new first three stories (agreed with the owner on 1 January 2027): only the letters and ಾ, no other vowel sign, no ಂ and no doubled letters. They are ಯಾರ ಬಾಲ?, ಪಾಯಸ! and ಉಮಾಳ ಪಟ, with Uma, Raja the monkey and Gaja the elephant
+- [x] The owner, as her parent, approved the new stories 1 to 3 and opened them to her (1 January 2027)
+- [ ] Try the short and repeated words (ಘಮ ಘಮ, ಸರ ಸರ ಸರ) with a real microphone
+- [x] Draw and animate the new stories 1 to 3. The older three (cat, mango, boat) moved to 4 to 6 and stay closed
+- [ ] Write the stories between 3 and 4 that bring in the other signs, then doubled letters, and decide where the older three belong
 - [ ] Owner tests story 1 with a real microphone
-- [x] Draw and animate stories 2 and 3 (the owner chose not to wait for the reader; a corrected sentence may need its animation changed)
+- [x] Draw and animate the older stories (the owner chose not to wait for the reader; a corrected sentence may need its animation changed)
 - [ ] Plan the remaining stories
 - [ ] Decide on spoken help: a recorded family voice, or a computer-made one
 

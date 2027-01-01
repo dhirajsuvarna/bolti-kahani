@@ -3,6 +3,7 @@
 // Characters stand with their feet at 0,0 and are about 210 units tall. Scenes are 800 x 400.
 // Pose options for people and animals: l and r = arm angle (0 down, 90 out, 170 up), k = 1 for running or jumping legs,
 // m = mood ('happy', 'sad', 'scared', 'sing', 'shut' or '').
+// The elephant's trunk hangs down. up = 1 curls it up, 'pot' dips it into something on its left, 'high' stretches it up to the right.
 const named=(name,f)=>{const w=g=>`<g data-name="${name}">${g.replace(/^<g data-name="[^"]*">/,'<g>')}</g>`;return typeof f=='function'?(...x)=>w(f(...x)):w(f)};
 // ---- drawing helpers: characters stand with their feet at 0,0 and are about 210 tall ----
 const at=(x,y,s,g,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">${g}</g>`;
@@ -102,7 +103,7 @@ cloud:at(100,105,.85,cloud('#3c4657')),umbrella:at(100,135,.6,brolly),donkey:at(
 // ---- more characters ----
 let deer=(o={})=>beast(o,'#c68642','#fbe8cc','#5b3a22',el(42,-72,11,8,'#fff'),m=>`${ln('M-14 -190Q-20 -222 -36 -236M-22 -214l-20 -4M14 -190Q20 -222 36 -236M22 -214l20 -4','#7a5230',7)}${pa('M-30 -178Q-66 -196 -64 -168Q-46 -154 -30 -164zM30 -178Q66 -196 64 -168Q46 -154 30 -164z','#b5742f')}${el(0,-158,35,39,'#c68642')}${[[-10,-186],[10,-186],[0,-176]].map(p=>el(...p,3.5,3.5,'#fff')).join('')}${el(0,-134,23,18,'#fbe8cc')}${el(0,-143,7,5,K)}${eyes(-162,17,m)}${mouth(-129,m)}`);
 deer=named('deer',deer);
-let elephant=(o={})=>beast(o,'#8fa3b8','#b9c8d6','#e9eef2',ln('M40 -60q22 4 24 24','#8fa3b8',6),m=>`${el(-52,-164,34,40,'#7d92a8')}${el(52,-164,34,40,'#7d92a8')}${el(-52,-162,22,28,'#f0b7b5')}${el(52,-162,22,28,'#f0b7b5')}${el(0,-162,44,44,'#8fa3b8')}${eyes(-170,20,m)}${o.up?ln('M0 -146Q4 -116 34 -118Q64 -122 62 -158','#8fa3b8',20)+ln('M8 -128l10 -6M28 -126l4 8','#7d92a8',3):ln('M0 -146Q4 -100 -4 -78Q-10 -62 -24 -66','#8fa3b8',20)+ln('M-7 -122h16M-8 -104h15','#7d92a8',3)}${pa('M-24 -138q-10 12 -18 10q4 -12 8 -18zM24 -138q10 12 18 10q-4 -12 -8 -18z','#fff')}`);
+let elephant=(o={})=>beast(o,'#8fa3b8','#b9c8d6','#e9eef2',ln('M40 -60q22 4 24 24','#8fa3b8',6),m=>`${el(-52,-164,34,40,'#7d92a8')}${el(52,-164,34,40,'#7d92a8')}${el(-52,-162,22,28,'#f0b7b5')}${el(52,-162,22,28,'#f0b7b5')}${el(0,-162,44,44,'#8fa3b8')}${eyes(-170,20,m)}${o.up=='pot'?ln('M0 -146Q-34 -176 -84 -146Q-124 -118 -124 -62','#8fa3b8',20):o.up=='high'?ln('M0 -146Q34 -112 62 -146Q84 -180 80 -246','#8fa3b8',20):o.up?ln('M0 -146Q4 -116 34 -118Q64 -122 62 -158','#8fa3b8',20)+ln('M8 -128l10 -6M28 -126l4 8','#7d92a8',3):ln('M0 -146Q4 -100 -4 -78Q-10 -62 -24 -66','#8fa3b8',20)+ln('M-7 -122h16M-8 -104h15','#7d92a8',3)}${pa('M-24 -138q-10 12 -18 10q4 -12 8 -18zM24 -138q10 12 18 10q-4 -12 -8 -18z','#fff')}`);
 elephant=named('elephant',elephant);
 let mouse=(o={})=>beast(o,'#9a8f98','#e8dfe4','#f0b7b5',ln('M34 -30Q80 -20 78 -70','#f0b7b5',5),m=>`${el(-36,-190,26,26,'#9a8f98')}${el(36,-190,26,26,'#9a8f98')}${el(-36,-190,16,16,'#f0b7b5')}${el(36,-190,16,16,'#f0b7b5')}${el(0,-156,38,36,'#9a8f98')}${eyes(-162,15,m)}${ln('M-20 -142h-28M-20 -136l-26 8M20 -142h28M20 -136l26 8','#5d545b',2.5)}${el(0,-146,6,5,'#d6576a')}${mouth(-132,m)}`);
 mouse=named('mouse',mouse);

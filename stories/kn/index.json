@@ -1,23 +1,44 @@
 [
  {
   "day": 1,
-  "title": "ಬೆಕ್ಕು ಎಲ್ಲಿ?",
-  "newSigns": "all vowel signs, doubled letters",
-  "wordCount": 31,
+  "title": "ಯಾರ ಬಾಲ?",
+  "newSigns": "ಾ",
+  "wordCount": 20,
   "file": "stories/kn/day-01.json"
  },
  {
   "day": 2,
-  "title": "ದೊಡ್ಡ ಮಾವು",
-  "newSigns": "all vowel signs, doubled letters",
-  "wordCount": 30,
+  "title": "ಪಾಯಸ!",
+  "newSigns": "practice of ಾ",
+  "wordCount": 23,
   "file": "stories/kn/day-02.json"
  },
  {
   "day": 3,
+  "title": "ಉಮಾಳ ಪಟ",
+  "newSigns": "practice of ಾ",
+  "wordCount": 26,
+  "file": "stories/kn/day-03.json"
+ },
+ {
+  "day": 4,
+  "title": "ಬೆಕ್ಕು ಎಲ್ಲಿ?",
+  "newSigns": "all vowel signs, doubled letters",
+  "wordCount": 31,
+  "file": "stories/kn/day-04.json"
+ },
+ {
+  "day": 5,
+  "title": "ದೊಡ್ಡ ಮಾವು",
+  "newSigns": "all vowel signs, doubled letters",
+  "wordCount": 30,
+  "file": "stories/kn/day-05.json"
+ },
+ {
+  "day": 6,
   "title": "ಇಲಿಯ ದೋಣಿ",
   "newSigns": "all vowel signs, doubled letters",
   "wordCount": 30,
-  "file": "stories/kn/day-03.json"
+  "file": "stories/kn/day-06.json"
  }
 ]

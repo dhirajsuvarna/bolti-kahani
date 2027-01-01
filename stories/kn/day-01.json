@@ -1,27 +1,27 @@
 {
  "day": 1,
- "title": "ಬೆಕ್ಕು ಎಲ್ಲಿ?",
- "titleEnglish": "Where is the cat?",
- "checked": false,
- "newSigns": "all vowel signs, doubled letters",
+ "title": "ಯಾರ ಬಾಲ?",
+ "titleEnglish": "Whose tail?",
+ "checked": true,
+ "newSigns": "ಾ",
  "color": "#ffc27a",
  "cover": "art/scenes/kn/day-01-scene-1.svg",
  "pictureWords": [
   {
-   "word": "ಬೆಕ್ಕು",
-   "icon": "art/icons/cat.svg"
+   "word": "ಉಮಾ",
+   "icon": "art/icons/uma.svg"
   },
   {
-   "word": "ಮರ",
-   "icon": "art/icons/tree.svg"
-  },
-  {
-   "word": "ಹಸು",
-   "icon": "art/icons/cow.svg"
-  },
-  {
-   "word": "ಕೋತಿ",
+   "word": "ರಾಜ",
    "icon": "art/icons/monkey.svg"
+  },
+  {
+   "word": "ಗಜ",
+   "icon": "art/icons/elephant.svg"
+  },
+  {
+   "word": "ಪಟ",
+   "icon": "art/icons/kite.svg"
   }
  ],
  "scenes": [
@@ -30,153 +30,136 @@
    "art": "art/scenes/kn/day-01-scene-1.svg",
    "sentences": [
     {
-     "text": "ಇದು ಉಮಾ.",
+     "text": "“ಬಾ, ಉಮಾ, ಬಾ!”",
      "words": [
-      "ಇದು",
-      "ಉಮಾ"
+      "ಬಾ",
+      "ಉಮಾ",
+      "ಬಾ"
      ],
-     "animation": "Uma walks in and waves"
-    },
-    {
-     "text": "ಇದು ಉಮಾಳ ಬೆಕ್ಕು.",
-     "words": [
-      "ಇದು",
-      "ಉಮಾಳ",
-      "ಬೆಕ್ಕು"
-     ],
-     "animation": "The cat hops up beside her"
+     "animation": "A voice calls from behind a tree, and Uma walks in"
     }
    ],
-   "roman": "idu umaa. idu umaaLa bekku.",
-   "english": "This is Uma. This is Uma's cat."
+   "roman": "baa, umaa, baa!",
+   "english": "Come, Uma, come!"
   },
   {
    "scene": 2,
    "art": "art/scenes/kn/day-01-scene-2.svg",
    "sentences": [
     {
-     "text": "ಬೆಕ್ಕು ಓಡಿತು!",
+     "text": "ಆಹಾ!",
      "words": [
-      "ಬೆಕ್ಕು",
-      "ಓಡಿತು"
+      "ಆಹಾ"
      ],
-     "animation": "The cat runs off to the right"
+     "animation": "Uma stops and points"
     },
     {
-     "text": "“ಬೆಕ್ಕು ಎಲ್ಲಿ?”",
+     "text": "ಬಾಲ!",
      "words": [
-      "ಬೆಕ್ಕು",
-      "ಎಲ್ಲಿ"
+      "ಬಾಲ"
      ],
-     "animation": "Uma looks one way and then the other"
+     "animation": "A tail wiggles out from behind the tree"
     }
    ],
-   "roman": "bekku ODitu! bekku elli?",
-   "english": "The cat ran! Where is the cat?"
+   "roman": "aahaa! baala!",
+   "english": "Aha! A tail!"
   },
   {
    "scene": 3,
    "art": "art/scenes/kn/day-01-scene-3.svg",
    "sentences": [
     {
-     "text": "ಮರದ ಹಿಂದೆ ಇದೆಯಾ?",
+     "text": "ಯಾರ ಬಾಲ?",
      "words": [
-      "ಮರದ",
-      "ಹಿಂದೆ",
-      "ಇದೆಯಾ"
+      "ಯಾರ",
+      "ಬಾಲ"
      ],
-     "animation": "Uma walks up to the tree and it rustles"
+     "animation": "Uma tiptoes up to the tail"
     },
     {
-     "text": "ಇಲ್ಲ! ಅಲ್ಲಿ ಕೋತಿ ಇದೆ!",
+     "text": "ರಾಜನ ಬಾಲ!",
      "words": [
-      "ಇಲ್ಲ",
-      "ಅಲ್ಲಿ",
-      "ಕೋತಿ",
-      "ಇದೆ"
+      "ರಾಜನ",
+      "ಬಾಲ"
      ],
-     "animation": "A monkey peeks out from behind the tree"
+     "animation": "Raja the monkey pops out from behind the tree"
     }
    ],
-   "roman": "marada hinde ideyaa? illa! alli kOti ide!",
-   "english": "Is it behind the tree? No! A monkey is there!"
+   "roman": "yaara baala? raajana baala!",
+   "english": "Whose tail? Raja's tail!"
   },
   {
    "scene": 4,
    "art": "art/scenes/kn/day-01-scene-4.svg",
    "sentences": [
     {
-     "text": "ಮನೆಯ ಹಿಂದೆ ಇದೆಯಾ?",
+     "text": "ಯಾರ ಬಾಲ?",
      "words": [
-      "ಮನೆಯ",
-      "ಹಿಂದೆ",
-      "ಇದೆಯಾ"
+      "ಯಾರ",
+      "ಬಾಲ"
      ],
-     "animation": "Uma walks up to the house"
+     "animation": "Another tail swings beside a small bush"
     },
     {
-     "text": "ಇಲ್ಲ! ಅಲ್ಲಿ ಹಸು ಇದೆ!",
+     "text": "ಗಜನ ಬಾಲ!",
      "words": [
-      "ಇಲ್ಲ",
-      "ಅಲ್ಲಿ",
-      "ಹಸು",
-      "ಇದೆ"
+      "ಗಜನ",
+      "ಬಾಲ"
      ],
-     "animation": "A cow peeks out from behind the house"
+     "animation": "Gaja the elephant stands up, far too big for the bush"
     }
    ],
-   "roman": "maneya hinde ideyaa? illa! alli hasu ide!",
-   "english": "Is it behind the house? No! A cow is there!"
+   "roman": "yaara baala? gajana baala!",
+   "english": "Whose tail? Gaja's tail!"
   },
   {
    "scene": 5,
    "art": "art/scenes/kn/day-01-scene-5.svg",
    "sentences": [
     {
-     "text": "ಪೆಟ್ಟಿಗೆ ಅಲುಗಿತು!",
+     "text": "ಯಾರ ಬಾಲ?",
      "words": [
-      "ಪೆಟ್ಟಿಗೆ",
-      "ಅಲುಗಿತು"
+      "ಯಾರ",
+      "ಬಾಲ"
      ],
-     "animation": "The box shakes by itself"
-    },
-    {
-     "text": "“ಅಲ್ಲಿ ಯಾರು?”",
-     "words": [
-      "ಅಲ್ಲಿ",
-      "ಯಾರು"
-     ],
-     "animation": "Uma steps closer and the box shakes again"
+     "animation": "Uma finds a third, very long tail and pulls it"
     }
    ],
-   "roman": "peTTige alugitu! alli yaaru?",
-   "english": "The box moved! Who is there?"
+   "roman": "yaara baala?",
+   "english": "Whose tail?"
   },
   {
    "scene": 6,
    "art": "art/scenes/kn/day-01-scene-6.svg",
    "sentences": [
     {
-     "text": "ಬೆಕ್ಕು ಸಿಕ್ಕಿತು!",
+     "text": "ಹಾ ಹಾ!",
      "words": [
-      "ಬೆಕ್ಕು",
-      "ಸಿಕ್ಕಿತು"
+      "ಹಾ",
+      "ಹಾ"
      ],
-     "animation": "The cat pops up out of the box"
+     "animation": "Raja and Gaja laugh"
     },
     {
-     "text": "ಉಮಾ ನಕ್ಕಳು.",
+     "text": "ದಾರ!",
      "words": [
-      "ಉಮಾ",
-      "ನಕ್ಕಳು"
+      "ದಾರ"
      ],
-     "animation": "Uma laughs and jumps; hearts float up"
+     "animation": "The tail turns out to be a string"
+    },
+    {
+     "text": "ಉಮಾಳ ಪಟ!",
+     "words": [
+      "ಉಮಾಳ",
+      "ಪಟ"
+     ],
+     "animation": "The kite on the string flies up, and her friends dance"
     }
    ],
-   "roman": "bekku sikkitu! umaa nakkaLu.",
-   "english": "The cat was found! Uma laughed."
+   "roman": "haa haa! daara! umaaLa paTa!",
+   "english": "Ha ha! A string! Uma's kite!"
   }
  ],
- "parentQuestion": "Where did Uma look for the cat? Where would you hide?",
- "wordCount": 31
+ "parentQuestion": "Whose tails did Uma find? Which one was not a tail?",
+ "wordCount": 20
 }
