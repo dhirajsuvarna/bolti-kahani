@@ -9,8 +9,25 @@ export interface Pose {
   up?: 0 | 1 | 'pot' | 'high';
 }
 type Draw = (pose?: Pose) => string;
-export const characters: Record<'uma' | 'papa' | 'donkey' | 'goat' | 'cow' | 'tiger' | 'deer' | 'elephant' | 'mouse' | 'monkey' | 'cat' | 'amrita' | 'bull' | 'nani' | 'ma' | 'farmer', Draw>;
-export const things: { mango: (size?: number) => string; cloud: (colour: string) => string; tree: (light?: string, dark?: string, lean?: number) => string } & Record<string, unknown>;
+export const characters: Record<'uma' | 'papa' | 'donkey' | 'goat' | 'cow' | 'tiger' | 'deer' | 'elephant' | 'mouse' | 'monkey' | 'cat' | 'amrita' | 'bull' | 'nani' | 'ma' | 'farmer', Draw> &
+  Record<'crow' | 'parrot' | 'mynah', (flying?: 0 | 1) => string> & {
+    /** The second cat in a story wears another colour. */
+    cat: (pose?: Pose, colour?: string) => string;
+    peacock: () => string;
+    /** A mood ('', 'shy' or 'sing'), and 1 when its head is inside the shell. */
+    turtle: (mood?: string, hidden?: 0 | 1) => string;
+    fish: (colour?: string) => string;
+    butterfly: (colour?: string) => string;
+  };
+type Coloured = (colour?: string) => string;
+export const things: Record<'umbrella' | 'house' | 'harmonium' | 'rose' | 'key' | 'sweet' | 'book' | 'crown' | 'bananas' | 'apple' | 'jalebi' | 'coin' | 'drum' | 'boat' | 'plant' | 'milk' | 'grass' | 'letter' | 'cake', string> &
+  Record<'bush' | 'shoe' | 'bag' | 'flower', Coloured> & {
+    mango: (size?: number) => string;
+    cloud: (colour: string) => string;
+    tree: (light?: string, dark?: string, lean?: number) => string;
+    kite: (size?: number) => string;
+    roti: (turn?: number, mood?: Pose['m']) => string;
+  };
 export const backgrounds: Record<string, string>;
 export function at(x: number, y: number, size: number, drawing: string, flip?: boolean): string;
 export function ln(path: string, colour: string, width: number, extra?: string): string;

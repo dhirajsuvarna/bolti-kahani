@@ -1,0 +1,259 @@
+{
+ "day": 18,
+ "title": "ढोल कौन बजा रहा है?",
+ "newSigns": "ो and ौ together",
+ "color": "#c9b8ea",
+ "cover": "art/scenes/hi/day-18-scene-4.svg",
+ "pictureWords": [
+  {
+   "word": "ढोल",
+   "icon": "art/icons/drum.svg"
+  },
+  {
+   "word": "कौआ",
+   "icon": "art/icons/crow.svg"
+  },
+  {
+   "word": "मोर",
+   "icon": "art/icons/peacock.svg"
+  },
+  {
+   "word": "नौ",
+   "icon": "art/icons/nine.svg"
+  }
+ ],
+ "checked": false,
+ "scenes": [
+  {
+   "scene": 1,
+   "art": "art/scenes/hi/day-18-scene-1.svg",
+   "sentences": [
+    {
+     "text": "रात के नौ बजे थे। उमा सो रही थी।",
+     "words": [
+      "रात",
+      "के",
+      "नौ",
+      "बजे",
+      "थे",
+      "उमा",
+      "सो",
+      "रही",
+      "थी"
+     ],
+     "animation": "The clock ticks; Uma's blanket rises and falls"
+    },
+    {
+     "text": "ढोल बोला, “धम! धम! धम!”",
+     "words": [
+      "ढोल",
+      "बोला",
+      "धम",
+      "धम",
+      "धम"
+     ],
+     "animation": "The room shakes with every beat"
+    }
+   ],
+   "roman": "raat ke nau baje the. umaa so rahee thee. dhol bolaa, dham! dham! dham!",
+   "english": "It was nine at night. Uma was sleeping. The drum said, Dham! Dham! Dham!"
+  },
+  {
+   "scene": 2,
+   "art": "art/scenes/hi/day-18-scene-2.svg",
+   "sentences": [
+    {
+     "text": "उमा उठ बैठी। “यह शोर कौन कर रहा है?”",
+     "words": [
+      "उमा",
+      "उठ",
+      "बैठी",
+      "यह",
+      "शोर",
+      "कौन",
+      "कर",
+      "रहा",
+      "है"
+     ],
+     "animation": "Uma sits up with wide eyes"
+    },
+    {
+     "text": "उसने बाहर देखा। बाहर कोई न था।",
+     "words": [
+      "उसने",
+      "बाहर",
+      "देखा",
+      "बाहर",
+      "कोई",
+      "न",
+      "था"
+     ],
+     "animation": "She looks out; only the moon is there"
+    }
+   ],
+   "roman": "umaa uth baithee. yah shor kaun kar rahaa hai? usne baahar dekhaa. baahar koee na thaa.",
+   "english": "Uma sat up. Who is making this noise? She looked outside. There was nobody outside."
+  },
+  {
+   "scene": 3,
+   "art": "art/scenes/hi/day-18-scene-3.svg",
+   "sentences": [
+    {
+     "text": "उमा हौले हौले बाहर गई। मोर भी साथ गया।",
+     "words": [
+      "उमा",
+      "हौले",
+      "हौले",
+      "बाहर",
+      "गई",
+      "मोर",
+      "भी",
+      "साथ",
+      "गया"
+     ],
+     "animation": "Uma tiptoes; the peacock tiptoes behind her"
+    },
+    {
+     "text": "मोर बोला, “कौन है?”",
+     "words": [
+      "मोर",
+      "बोला",
+      "कौन",
+      "है"
+     ],
+     "animation": "The peacock calls and his tail shakes"
+    }
+   ],
+   "roman": "umaa haule haule baahar gaee. mor bhee saath gayaa. mor bolaa, kaun hai?",
+   "english": "Uma went out very softly. The peacock came along too. The peacock said, Who is it?"
+  },
+  {
+   "scene": 4,
+   "art": "art/scenes/hi/day-18-scene-4.svg",
+   "sentences": [
+    {
+     "text": "शोर चौक से आ रहा था। चौक पर एक गोल ढोल था।",
+     "words": [
+      "शोर",
+      "चौक",
+      "से",
+      "आ",
+      "रहा",
+      "था",
+      "चौक",
+      "पर",
+      "एक",
+      "गोल",
+      "ढोल",
+      "था"
+     ],
+     "animation": "They reach the square; the drum bounces"
+    },
+    {
+     "text": "पर ढोल बजाने वाला कोई न था!",
+     "words": [
+      "पर",
+      "ढोल",
+      "बजाने",
+      "वाला",
+      "कोई",
+      "न",
+      "था"
+     ],
+     "animation": "The drum beats by itself; Uma and the peacock hold each other"
+    }
+   ],
+   "roman": "shor chauk se aa rahaa thaa. chauk par ek gol dhol thaa. par dhol bajaane vaalaa koee na thaa!",
+   "english": "The noise was coming from the square. In the square was a round drum. But there was nobody playing it!"
+  },
+  {
+   "scene": 5,
+   "art": "art/scenes/hi/day-18-scene-5.svg",
+   "sentences": [
+    {
+     "text": "तभी ढोल के पीछे से एक कौआ निकला!",
+     "words": [
+      "तभी",
+      "ढोल",
+      "के",
+      "पीछे",
+      "से",
+      "एक",
+      "कौआ",
+      "निकला"
+     ],
+     "animation": "The crow pops up with two drumsticks"
+    },
+    {
+     "text": "कौआ बोला, “माफ करो! मुझे ढोल बजाना सीखना है।”",
+     "words": [
+      "कौआ",
+      "बोला",
+      "माफ",
+      "करो",
+      "मुझे",
+      "ढोल",
+      "बजाना",
+      "सीखना",
+      "है"
+     ],
+     "animation": "The crow hides the sticks behind his back"
+    }
+   ],
+   "roman": "tabhee dhol ke peechhe se ek kauaa niklaa! kauaa bolaa, maaf karo! mujhe dhol bajaanaa seekhnaa hai.",
+   "english": "Just then a crow came out from behind the drum! The crow said, Forgive me! I want to learn to play the drum."
+  },
+  {
+   "scene": 6,
+   "art": "art/scenes/hi/day-18-scene-6.svg",
+   "sentences": [
+    {
+     "text": "उमा बोली, “रात को सो लो। दिन को ढोल बजाओ!”",
+     "words": [
+      "उमा",
+      "बोली",
+      "रात",
+      "को",
+      "सो",
+      "लो",
+      "दिन",
+      "को",
+      "ढोल",
+      "बजाओ"
+     ],
+     "animation": "Uma points at the moon, then at a sun in a bubble"
+    },
+    {
+     "text": "कौआ लौट गया।",
+     "words": [
+      "कौआ",
+      "लौट",
+      "गया"
+     ],
+     "animation": "The crow waves and flies home"
+    },
+    {
+     "text": "भोर होते ही ढोल बजा। उमा, अमृता और मोर खूब नाचे!",
+     "words": [
+      "भोर",
+      "होते",
+      "ही",
+      "ढोल",
+      "बजा",
+      "उमा",
+      "अमृता",
+      "और",
+      "मोर",
+      "खूब",
+      "नाचे"
+     ],
+     "animation": "The sun rises, the crow drums and the others dance"
+    }
+   ],
+   "roman": "umaa bolee, raat ko so lo. din ko dhol bajaao! kauaa laut gayaa. bhor hote hee dhol bajaa. umaa, amritaa aur mor khoob naache!",
+   "english": "Uma said, Sleep at night. Play the drum by day! The crow went back. At dawn the drum played. Uma, Amrita and the peacock danced a lot!"
+  }
+ ],
+ "parentQuestion": "Who was playing the drum? When is a good time to play a drum?",
+ "wordCount": 103
+}

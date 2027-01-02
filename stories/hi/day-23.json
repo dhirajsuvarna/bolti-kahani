@@ -1,0 +1,270 @@
+{
+ "day": 23,
+ "title": "लड्डू और मक्खी",
+ "newSigns": "doubled letters, ड़ ढ़",
+ "color": "#ffc98f",
+ "cover": "art/scenes/hi/day-23-scene-2.svg",
+ "pictureWords": [
+  {
+   "word": "लड्डू",
+   "icon": "art/icons/sweet.svg"
+  },
+  {
+   "word": "मक्खी",
+   "icon": "art/icons/fly.svg"
+  },
+  {
+   "word": "बिल्ली",
+   "icon": "art/icons/cat.svg"
+  },
+  {
+   "word": "पत्ता",
+   "icon": "art/icons/leaf.svg"
+  }
+ ],
+ "checked": false,
+ "scenes": [
+  {
+   "scene": 1,
+   "art": "art/scenes/hi/day-23-scene-1.svg",
+   "sentences": [
+    {
+     "text": "नानी ने दस लड्डू बनाए।",
+     "words": [
+      "नानी",
+      "ने",
+      "दस",
+      "लड्डू",
+      "बनाए"
+     ],
+     "animation": "Ten laddus pop onto the plate"
+    },
+    {
+     "text": "उमा ने उन्हें थाली में रखा।",
+     "words": [
+      "उमा",
+      "ने",
+      "उन्हें",
+      "थाली",
+      "में",
+      "रखा"
+     ],
+     "animation": "Uma straightens them"
+    },
+    {
+     "text": "“छूना मत, अभी गरम हैं!”",
+     "words": [
+      "छूना",
+      "मत",
+      "अभी",
+      "गरम",
+      "हैं"
+     ],
+     "animation": "Nani wags a finger"
+    }
+   ],
+   "roman": "naanee ne das laddoo banaae. umaa ne unhen thaalee mein rakhaa. chhoonaa mat, abhee garam hain!",
+   "english": "Grandma made ten laddus. Uma put them on a plate. Don't touch, they are still hot!"
+  },
+  {
+   "scene": 2,
+   "art": "art/scenes/hi/day-23-scene-2.svg",
+   "sentences": [
+    {
+     "text": "तभी एक छोटी मक्खी आई। “भिन भिन भिन!”",
+     "words": [
+      "तभी",
+      "एक",
+      "छोटी",
+      "मक्खी",
+      "आई",
+      "भिन",
+      "भिन",
+      "भिन"
+     ],
+     "animation": "A fly loops into the kitchen"
+    },
+    {
+     "text": "मक्खी सबसे बड़े लड्डू पर बैठ गई।",
+     "words": [
+      "मक्खी",
+      "सबसे",
+      "बड़े",
+      "लड्डू",
+      "पर",
+      "बैठ",
+      "गई"
+     ],
+     "animation": "It lands on the biggest laddu and rubs its hands"
+    }
+   ],
+   "roman": "tabhee ek chhotee makkhee aaee. bhin bhin bhin! makkhee sabse bade laddoo par baith gaee.",
+   "english": "Just then a little fly came. Buzz, buzz, buzz! The fly sat on the biggest laddu."
+  },
+  {
+   "scene": 3,
+   "art": "art/scenes/hi/day-23-scene-3.svg",
+   "sentences": [
+    {
+     "text": "बिल्ली मक्खी के पीछे दौड़ी।",
+     "words": [
+      "बिल्ली",
+      "मक्खी",
+      "के",
+      "पीछे",
+      "दौड़ी"
+     ],
+     "animation": "The cat leaps after the fly"
+    },
+    {
+     "text": "मक्खी उड़कर गधे की नाक पर बैठ गई। गधे को गुस्सा आया!",
+     "words": [
+      "मक्खी",
+      "उड़कर",
+      "गधे",
+      "की",
+      "नाक",
+      "पर",
+      "बैठ",
+      "गई",
+      "गधे",
+      "को",
+      "गुस्सा",
+      "आया"
+     ],
+     "animation": "The fly lands on the donkey's nose; he goes cross-eyed and stamps"
+    }
+   ],
+   "roman": "billee makkhee ke peechhe daudee. makkhee udkar gadhe kee naak par baith gaee. gadhe ko gussaa aayaa!",
+   "english": "The cat ran after the fly. The fly flew up and sat on the donkey's nose. The donkey got angry!"
+  },
+  {
+   "scene": 4,
+   "art": "art/scenes/hi/day-23-scene-4.svg",
+   "sentences": [
+    {
+     "text": "गधा कूदा, बिल्ली फिसली और थाली उलट गई!",
+     "words": [
+      "गधा",
+      "कूदा",
+      "बिल्ली",
+      "फिसली",
+      "और",
+      "थाली",
+      "उलट",
+      "गई"
+     ],
+     "animation": "The donkey jumps, the cat slides and the plate flips"
+    },
+    {
+     "text": "लड्डू लुढ़ककर बाहर चले गए।",
+     "words": [
+      "लड्डू",
+      "लुढ़ककर",
+      "बाहर",
+      "चले",
+      "गए"
+     ],
+     "animation": "The laddus roll out of the door in a line"
+    }
+   ],
+   "roman": "gadhaa koodaa, billee phislee aur thaalee ulat gaee! laddoo ludhakkar baahar chale gae.",
+   "english": "The donkey jumped, the cat slipped and the plate turned over! The laddus rolled outside."
+  },
+  {
+   "scene": 5,
+   "art": "art/scenes/hi/day-23-scene-5.svg",
+   "sentences": [
+    {
+     "text": "लड्डू पेड़ के नीचे एक बड़े पत्ते पर रुके।",
+     "words": [
+      "लड्डू",
+      "पेड़",
+      "के",
+      "नीचे",
+      "एक",
+      "बड़े",
+      "पत्ते",
+      "पर",
+      "रुके"
+     ],
+     "animation": "The laddus roll onto the leaf and stop in a heap"
+    },
+    {
+     "text": "वहाँ मृग और कौआ बैठे थे।",
+     "words": [
+      "वहाँ",
+      "मृग",
+      "और",
+      "कौआ",
+      "बैठे",
+      "थे"
+     ],
+     "animation": "The deer and the crow look up"
+    },
+    {
+     "text": "“वाह! आज मिठाई खुद चलकर आई!”",
+     "words": [
+      "वाह",
+      "आज",
+      "मिठाई",
+      "खुद",
+      "चलकर",
+      "आई"
+     ],
+     "animation": "They clap"
+    }
+   ],
+   "roman": "laddoo ped ke neeche ek bade patte par ruke. vahaan mrig aur kauaa baithe the. vaah! aaj mithaaee khud chalkar aaee!",
+   "english": "The laddus stopped on a big leaf under a tree. A deer and a crow were sitting there. Wow! Today the sweets came walking to us!"
+  },
+  {
+   "scene": 6,
+   "art": "art/scenes/hi/day-23-scene-6.svg",
+   "sentences": [
+    {
+     "text": "नानी हँस पड़ीं। “चलो, सब मिलकर खाते हैं!”",
+     "words": [
+      "नानी",
+      "हँस",
+      "पड़ीं",
+      "चलो",
+      "सब",
+      "मिलकर",
+      "खाते",
+      "हैं"
+     ],
+     "animation": "Nani laughs and sits down; the others join her"
+    },
+    {
+     "text": "मक्खी को भी एक छोटा टुकड़ा मिला।",
+     "words": [
+      "मक्खी",
+      "को",
+      "भी",
+      "एक",
+      "छोटा",
+      "टुकड़ा",
+      "मिला"
+     ],
+     "animation": "The fly hugs its crumb"
+    },
+    {
+     "text": "मक्खी बोली, “भिन भिन! धन्यवाद!”",
+     "words": [
+      "मक्खी",
+      "बोली",
+      "भिन",
+      "भिन",
+      "धन्यवाद"
+     ],
+     "animation": "It loops for joy"
+    }
+   ],
+   "roman": "naanee hans padeen. chalo, sab milkar khaate hain! makkhee ko bhee ek chhotaa tukdaa milaa. makkhee bolee, bhin bhin! dhanyavaad!",
+   "english": "Grandma burst out laughing. Come, let's all eat together! The fly got a little piece too. The fly said, Buzz, buzz! Thank you!"
+  }
+ ],
+ "parentQuestion": "How did one little fly cause so much trouble? Who got laddus in the end?",
+ "wordCount": 102
+}

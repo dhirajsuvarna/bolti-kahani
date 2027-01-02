@@ -1,0 +1,109 @@
+{
+ "english": "Hindi",
+ "script": "Devanagari",
+ "confirmed": true,
+ "letters": "अआइईउऊऋएऐओऔकखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह",
+ "stages": [
+  {
+   "stage": 1,
+   "adds": [
+    [
+     "ा"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "stage": 2,
+   "adds": [
+    [
+     "ि"
+    ],
+    [
+     "ी"
+    ],
+    []
+   ]
+  },
+  {
+   "stage": 3,
+   "adds": [
+    [
+     "ु"
+    ],
+    [
+     "ू"
+    ],
+    []
+   ]
+  },
+  {
+   "stage": 4,
+   "adds": [
+    [
+     "ृ"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "stage": 5,
+   "adds": [
+    [
+     "े"
+    ],
+    [
+     "ै"
+    ],
+    []
+   ]
+  },
+  {
+   "stage": 6,
+   "adds": [
+    [
+     "ो"
+    ],
+    [
+     "ौ"
+    ],
+    []
+   ]
+  },
+  {
+   "stage": 7,
+   "adds": [
+    [
+     "ं",
+     "ँ"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "stage": 8,
+   "adds": [
+    [
+     "्",
+     "ड़",
+     "ढ़"
+    ],
+    [],
+    [
+     "ः",
+     "-"
+    ]
+   ]
+  }
+ ],
+ "leftOut": {
+  "़": "only ड़ and ढ़ are taught; the stories leave the dot off borrowed words such as माफ",
+  "ॅ": "only in borrowed English words",
+  "ॉ": "only in borrowed English words",
+  "ॆॊ": "not used in Hindi",
+  "ऌऍऎऑऒऩऱळऴ": "not in everyday Hindi, or only in borrowed words"
+ }
+}

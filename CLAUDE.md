@@ -13,9 +13,11 @@ A hosted web game in which a 6-year-old reads Hindi stories aloud. Each word she
 ## Content
 
 - Story text comes from `stories/hi/day-XX.json`. Do not retype or reword Hindi in code.
-- Each day may use only the letters and matras taught so far. Run `node tools/check-letters.mjs` after any change to a story.
-- Each language has its own folder: `stories/hi/` for Hindi and `stories/kn/` for Kannada. The first three Kannada stories use only the letters and ಾ: no other vowel sign, no ಂ, and no doubled or joined letters. Later stories add the other signs, then doubled letters (ಕ್ಕ). Stories 4 to 6 were written before this order was chosen, and use every sign already.
+- Each story may use only the letters and matras taught so far. `stories/<language>/stages.json` is the plan: stages of three stories, and the signs each story brings in. Run `npm run stories` after any change to a story or a plan.
+- Each language has its own folder: `stories/hi/` for Hindi and `stories/kn/` for Kannada. Kannada's stories 1 to 3 are stage 1, and 22 to 24 use every sign and doubled letters (ಕ್ಕ). The stories between are still to write.
+- To write stories for a language, use the skill `/create-stories <language> [stage]`. There is one checker for all languages (`tools/check-stories.mjs`, with its rules in `tools/story-rules.mjs`). Never change a rule to let a story pass.
 - A story with `"checked": false` stays closed on the child's path. Set it to true only when the owner says a fluent reader has approved the text. A draft that has no pictures yet goes in `stories/<language>/drafts/`.
+- Hindi has 24 stories in eight sets of three. `npm run stories` also suggests earlier matras that have faded from a story; use them only where they fit.
 - Never publish a story as text alone. Before a story is pushed to `main`, draw its scenes, animate every sentence and look at it with `npm run pictures` (the owner's rule, 1 January 2027). `"checked": false` still keeps it closed until a reader approves it.
 - Text the child must read in the game's own screens follows the same limit. Instructions for parents are in English.
 
@@ -55,12 +57,12 @@ Work is finished only when `npm run check` passes and any new animation has been
 | `src/reading/` | Matching what was heard, and the rules for tries, help and moving on. It knows nothing about the screen |
 | `src/speech/` | Microphone, spoken help, and the speech services: `service.ts` is what each must offer, `services.ts` lists them, `tinyasr/` runs on the device |
 | `src/compare/` and `compare-speech.html` | The page where a parent plays one recording to every speech service |
-| `src/stage/` | Scenes and movement. Each story's animation is `days/<language>/day-XX.ts`, listed in `choreography.ts`. Distances are in scene units (800 x 400) |
+| `src/stage/` | Scenes and movement. `effects.ts` has shared moves: walking in, speaking, flying, hearts, notes. Each story's animation is `days/<language>/day-XX.ts`, listed in `choreography.ts`. Distances are in scene units (800 x 400) |
 | `src/stories/` | Loading stories, and `languages.ts`: everything that differs between languages |
 | `src/film/`, `src/saved/`, `src/ui/` | Her film; what is remembered on the device; the screens, the word strip and the styles |
 | `src/review/` and `check-kannada.html` | The page for the Kannada reader |
 | `stories/<language>/` | The stories, their `index.json`, extra spellings the recogniser writes (`alternatives.json`) and, when there are any, `drafts/` |
-| `art/kannada.mjs` | Draws the Kannada scenes; `node tools/make-kannada-scenes.mjs` writes them to `art/scenes/kn/` |
+| `art/kannada.mjs`, `art/hindi.mjs` | Draw the Kannada scenes and the newer Hindi ones; `node tools/make-scenes.mjs` writes them to `art/scenes/` |
 
 `docs/adr/` records why the important choices were made. Read the ones that touch your work before changing it, and add one when the owner makes such a choice.
 
@@ -81,4 +83,4 @@ Pass the language to a function that needs it. Do not read it from a shared vari
 - `tests/` checks the logic and `e2e/` plays the built game in a browser. Import `test` from `e2e/game.ts`: it fails on any page error or request to another site.
 - A test must be able to fail. When you add a rule, add a way to break it to `tests/breaks.json` and see that `npm run test:strength` notices.
 - Test what she or a parent would notice, not how the code is written. Do not test the same thing twice, copy settings into a test, or skip a check with an `if`.
-- To add a language: a folder in `stories/`, an entry in `languages.ts`, `library.ts`, `words.ts` and `choreography.ts`, a rule in `tools/check-letters.mjs`, and a font.
+- To add a language: a folder in `stories/`, an entry in `languages.ts`, `library.ts`, `words.ts` and `choreography.ts`, its `stages.json`, and a font. A language that has only drafts needs none of the code yet.

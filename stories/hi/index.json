@@ -36,72 +36,135 @@
  },
  {
   "day": 6,
-  "title": "चुप कछुआ",
-  "newSigns": "ु",
-  "wordCount": 50,
+  "title": "हाथी छिप गया",
+  "newSigns": "ि and ी together",
+  "wordCount": 65,
   "file": "stories/hi/day-06.json"
  },
  {
   "day": 7,
-  "title": "जूता किसका?",
-  "newSigns": "ू",
-  "wordCount": 51,
+  "title": "चुप कछुआ",
+  "newSigns": "ु",
+  "wordCount": 50,
   "file": "stories/hi/day-07.json"
  },
  {
   "day": 8,
-  "title": "भूखा मृग",
-  "newSigns": "ृ",
-  "wordCount": 61,
+  "title": "जूता किसका?",
+  "newSigns": "ू",
+  "wordCount": 49,
   "file": "stories/hi/day-08.json"
  },
  {
   "day": 9,
-  "title": "मेले की रेल",
-  "newSigns": "े",
-  "wordCount": 68,
+  "title": "फूली पूरी",
+  "newSigns": "ु and ू together",
+  "wordCount": 66,
   "file": "stories/hi/day-09.json"
  },
  {
   "day": 10,
-  "title": "मैना का थैला",
-  "newSigns": "ै",
-  "wordCount": 77,
+  "title": "भूखा मृग",
+  "newSigns": "ृ",
+  "wordCount": 61,
   "file": "stories/hi/day-10.json"
  },
  {
   "day": 11,
-  "title": "गोल रोटी",
-  "newSigns": "ो",
-  "wordCount": 73,
+  "title": "कृषक और मृग",
+  "newSigns": "practice of ृ",
+  "wordCount": 60,
   "file": "stories/hi/day-11.json"
  },
  {
   "day": 12,
-  "title": "मेरी नौका कौन ले गया?",
-  "newSigns": "ौ",
-  "wordCount": 87,
+  "title": "बादल की आकृति",
+  "newSigns": "practice of ृ",
+  "wordCount": 73,
   "file": "stories/hi/day-12.json"
  },
  {
   "day": 13,
-  "title": "चाँद और पतंग",
-  "newSigns": "ं ँ",
-  "wordCount": 98,
+  "title": "मेले की रेल",
+  "newSigns": "े",
+  "wordCount": 71,
   "file": "stories/hi/day-13.json"
  },
  {
   "day": 14,
-  "title": "बिल्ली का बच्चा",
-  "newSigns": "half letters, ड़ ढ़",
-  "wordCount": 95,
+  "title": "मैना का थैला",
+  "newSigns": "ै",
+  "wordCount": 77,
   "file": "stories/hi/day-14.json"
  },
  {
   "day": 15,
+  "title": "मैले पैर",
+  "newSigns": "े and ै together",
+  "wordCount": 87,
+  "file": "stories/hi/day-15.json"
+ },
+ {
+  "day": 16,
+  "title": "गोल रोटी",
+  "newSigns": "ो",
+  "wordCount": 74,
+  "file": "stories/hi/day-16.json"
+ },
+ {
+  "day": 17,
+  "title": "मेरी नौका कौन ले गया?",
+  "newSigns": "ौ",
+  "wordCount": 87,
+  "file": "stories/hi/day-17.json"
+ },
+ {
+  "day": 18,
+  "title": "ढोल कौन बजा रहा है?",
+  "newSigns": "ो and ौ together",
+  "wordCount": 103,
+  "file": "stories/hi/day-18.json"
+ },
+ {
+  "day": 19,
+  "title": "चाँद और पतंग",
+  "newSigns": "ं ँ",
+  "wordCount": 102,
+  "file": "stories/hi/day-19.json"
+ },
+ {
+  "day": 20,
+  "title": "अंडा किसका है?",
+  "newSigns": "ं and ँ together",
+  "wordCount": 102,
+  "file": "stories/hi/day-20.json"
+ },
+ {
+  "day": 21,
+  "title": "साँप या पूँछ?",
+  "newSigns": "ं and ँ together",
+  "wordCount": 88,
+  "file": "stories/hi/day-21.json"
+ },
+ {
+  "day": 22,
+  "title": "बिल्ली का बच्चा",
+  "newSigns": "half letters, ड़ ढ़",
+  "wordCount": 95,
+  "file": "stories/hi/day-22.json"
+ },
+ {
+  "day": 23,
+  "title": "लड्डू और मक्खी",
+  "newSigns": "doubled letters, ड़ ढ़",
+  "wordCount": 102,
+  "file": "stories/hi/day-23.json"
+ },
+ {
+  "day": 24,
   "title": "उमा का जन्मदिन",
   "newSigns": "ः",
-  "wordCount": 111,
-  "file": "stories/hi/day-15.json"
+  "wordCount": 114,
+  "file": "stories/hi/day-24.json"
  }
 ]

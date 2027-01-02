@@ -189,18 +189,23 @@ export class Scene {
   private frame(e: SVGElement, p: Place): Record<string, string> {
     const out: Record<string, string> = {};
     const { x = 0, y = 0, size = 1, sx = 1, sy = 1, turn = 0, skew = 0 } = p;
-    const s = this.sizeOf(e);
-    out.transform = `translate(${x / s}px, ${y / s}px) rotate(${turn}deg) skewX(${skew}deg) scale(${size * sx}, ${size * sy})`;
+    const [across, down] = this.sizeOf(e);
+    out.transform = `translate(${x / across}px, ${y / down}px) rotate(${turn}deg) skewX(${skew}deg) scale(${size * sx}, ${size * sy})`;
     if (p.o !== undefined) out.opacity = String(p.o);
     return out;
   }
 
-  /** How much the picture has already scaled this group. */
-  private sizeOf(e: Element): number {
-    let s = 1;
-    for (let p = e.parentElement; p && p !== (this.svg as Element); p = p.parentElement)
-      s *= Number(/scale\((-?[\d.]+)/.exec(p.getAttribute('transform') ?? '')?.[1] ?? 1);
-    return s;
+  /** How much the picture has already scaled this group, across and down. Across is negative when it is flipped. */
+  private sizeOf(e: Element): [number, number] {
+    let across = 1;
+    let down = 1;
+    for (let p = e.parentElement; p && p !== (this.svg as Element); p = p.parentElement) {
+      const [, sx = '1', sy = sx] =
+        /scale\((-?[\d.]+)(?:[ ,]+(-?[\d.]+))?/.exec(p.getAttribute('transform') ?? '') ?? [];
+      across *= Number(sx);
+      down *= Number(sy);
+    }
+    return [across, down];
   }
 
   /** The pictures are 800 wide. Mirror the background on both sides, so that wide windows have no empty edges. */

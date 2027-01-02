@@ -1,250 +1,228 @@
 {
  "day": 10,
- "title": "मैना का थैला",
- "newSigns": "ै",
- "color": "#c9b0ee",
+ "title": "भूखा मृग",
+ "newSigns": "ृ",
+ "color": "#f3cf6d",
  "cover": "art/scenes/hi/day-10-scene-2.svg",
  "pictureWords": [
   {
-   "word": "मैना",
-   "icon": "art/icons/mynah.svg"
+   "word": "मृग",
+   "icon": "art/icons/deer.svg"
   },
   {
-   "word": "थैला",
-   "icon": "art/icons/bag.svg"
+   "word": "अमृता",
+   "icon": "art/icons/amrita.svg"
   },
   {
-   "word": "बैल",
-   "icon": "art/icons/bull.svg"
+   "word": "कृषक",
+   "icon": "art/icons/farmer.svg"
   },
   {
-   "word": "पैसा",
-   "icon": "art/icons/coin.svg"
+   "word": "गृह",
+   "icon": "art/icons/house.svg"
   }
  ],
  "scenes": [
   {
    "scene": 1,
    "art": "art/scenes/hi/day-10-scene-1.svg",
-   "artKey": "j1",
+   "artKey": "h1",
    "sentences": [
     {
-     "text": "यह मैना है।",
+     "text": "अमृता उमा की सखी थी।",
      "words": [
-      "यह",
-      "मैना",
-      "है"
+      "अमृता",
+      "उमा",
+      "की",
+      "सखी",
+      "थी"
      ],
-     "animation": "The mynah hops in"
+     "animation": "Amrita waves beside Uma"
     },
     {
-     "text": "मैना के पास एक थैला है।",
+     "text": "वह फूल चुन रही थी।",
      "words": [
-      "मैना",
-      "के",
-      "पास",
-      "एक",
-      "थैला",
-      "है"
+      "वह",
+      "फूल",
+      "चुन",
+      "रही",
+      "थी"
      ],
-     "animation": "She pulls her bag into view"
-    },
-    {
-     "text": "थैला बहुत मैला है।",
-     "words": [
-      "थैला",
-      "बहुत",
-      "मैला",
-      "है"
-     ],
-     "animation": "Dust puffs off the bag"
+     "animation": "She picks flowers one by one"
     }
    ],
-   "roman": "yah mainaa hai. mainaa ke paas ek thailaa hai. thailaa bahut mailaa hai.",
-   "english": "This is a mynah. The mynah has a bag. The bag is very dirty."
+   "roman": "amritaa umaa kee sakhee thee. vah phool chun rahee thee.",
+   "english": "Amrita was Uma's friend. She was picking flowers."
   },
   {
    "scene": 2,
    "art": "art/scenes/hi/day-10-scene-2.svg",
-   "artKey": "j2",
+   "artKey": "h2",
    "sentences": [
     {
-     "text": "उमा ने पूछा, “मैना, यह थैला किसका है?”",
+     "text": "फिर एक मृग आया।",
      "words": [
-      "उमा",
-      "ने",
-      "पूछा",
-      "मैना",
-      "यह",
-      "थैला",
-      "किसका",
-      "है"
+      "फिर",
+      "एक",
+      "मृग",
+      "आया"
      ],
-     "animation": "Uma leans in and points at the bag"
+     "animation": "A deer walks in"
     },
     {
-     "text": "“यह मेरा है!”",
+     "text": "मृग भूखा था, बहुत भूखा!",
      "words": [
-      "यह",
-      "मेरा",
-      "है"
+      "मृग",
+      "भूखा",
+      "था",
+      "बहुत",
+      "भूखा"
      ],
-     "animation": "The mynah hugs the bag"
+     "animation": "His stomach rumbles; grass appears in a thought bubble"
     }
    ],
-   "roman": "umaa ne poochhaa, mainaa, yah thailaa kiskaa hai? yah meraa hai!",
-   "english": "Uma asked, Mynah, whose bag is this? It is mine!"
+   "roman": "phir ek mrig aayaa. mrig bhookhaa thaa, bahut bhookhaa!",
+   "english": "Then a deer came. The deer was hungry, very hungry!"
   },
   {
    "scene": 3,
    "art": "art/scenes/hi/day-10-scene-3.svg",
-   "artKey": "j3",
+   "artKey": "h3",
    "sentences": [
     {
-     "text": "बैल ने पूछा, “मैना, थैले के भीतर कितना पैसा है?”",
+     "text": "मृग अमृता का फूल खा गया!",
      "words": [
-      "बैल",
-      "ने",
-      "पूछा",
-      "मैना",
-      "थैले",
-      "के",
-      "भीतर",
-      "कितना",
-      "पैसा",
-      "है"
+      "मृग",
+      "अमृता",
+      "का",
+      "फूल",
+      "खा",
+      "गया"
      ],
-     "animation": "The bull walks up; a coin appears in a thought bubble"
+     "animation": "The deer stretches over and eats the flower"
     },
     {
-     "text": "“पैसा? न न न!”",
+     "text": "“हाय! फूल गायब!”",
      "words": [
-      "पैसा",
-      "न",
-      "न",
-      "न"
+      "हाय",
+      "फूल",
+      "गायब"
      ],
-     "animation": "The mynah shakes her head three times"
+     "animation": "Amrita throws up her hands"
     }
    ],
-   "roman": "bail ne poochhaa, mainaa, thaile ke bheetar kitnaa paisaa hai? paisaa? na na na!",
-   "english": "The bull asked, Mynah, how much money is in the bag? Money? No, no, no!"
+   "roman": "mrig amritaa kaa phool khaa gayaa! haay! phool gaayab!",
+   "english": "The deer ate up Amrita's flower! Oh no! The flower is gone!"
   },
   {
    "scene": 4,
    "art": "art/scenes/hi/day-10-scene-4.svg",
-   "artKey": "j4",
+   "artKey": "h4",
    "sentences": [
     {
-     "text": "मैना बैल की पीठ पर बैठ गई।",
+     "text": "मृग का सिर झुक गया।",
      "words": [
-      "मैना",
-      "बैल",
-      "की",
-      "पीठ",
-      "पर",
-      "बैठ",
-      "गई"
+      "मृग",
+      "का",
+      "सिर",
+      "झुक",
+      "गया"
      ],
-     "animation": "The mynah flies up and lands on the bull's back"
+     "animation": "The deer lowers his head"
     },
     {
-     "text": "“चलिए, मैदान पर चलिए!”",
+     "text": "“कृपया माफ करना! बहुत भूख लगी थी।”",
      "words": [
-      "चलिए",
-      "मैदान",
-      "पर",
-      "चलिए"
+      "कृपया",
+      "माफ",
+      "करना",
+      "बहुत",
+      "भूख",
+      "लगी",
+      "थी"
      ],
-     "animation": "The bull trots off with the bag"
+     "animation": "He folds his hooves and says sorry"
     }
    ],
-   "roman": "mainaa bail kee peeth par baith gaee. chaliye, maidaan par chaliye!",
-   "english": "The mynah sat on the bull's back. Come, let's go to the field!"
+   "roman": "mrig kaa sir jhuk gayaa. kripyaa maaf karnaa! bahut bhookh lagee thee.",
+   "english": "The deer hung his head. Please forgive me! I was very hungry."
   },
   {
    "scene": 5,
    "art": "art/scenes/hi/day-10-scene-5.svg",
-   "artKey": "j5",
+   "artKey": "h5",
    "sentences": [
     {
-     "text": "मैना ने थैला हिलाया।",
+     "text": "अमृता हरी घास लाई।",
      "words": [
-      "मैना",
-      "ने",
-      "थैला",
-      "हिलाया"
+      "अमृता",
+      "हरी",
+      "घास",
+      "लाई"
      ],
-     "animation": "The mynah flies up and shakes the bag"
+     "animation": "Amrita brings a bundle of green grass"
     },
     {
-     "text": "थैले से बीज गिरे।",
+     "text": "“आओ मृग, अब घास खाओ!”",
      "words": [
-      "थैले",
-      "से",
-      "बीज",
-      "गिरे"
+      "आओ",
+      "मृग",
+      "अब",
+      "घास",
+      "खाओ"
      ],
-     "animation": "Seeds pour out"
-    },
-    {
-     "text": "मैदान पर बीज ही बीज!",
-     "words": [
-      "मैदान",
-      "पर",
-      "बीज",
-      "ही",
-      "बीज"
-     ],
-     "animation": "Seeds scatter over the whole field"
+     "animation": "The deer walks over and munches"
     }
    ],
-   "roman": "mainaa ne thailaa hilaayaa. thaile se beej gire. maidaan par beej hee beej!",
-   "english": "The mynah shook the bag. Seeds fell from the bag. Seeds all over the field!"
+   "roman": "amritaa haree ghaas laaee. aao mrig, ab ghaas khaao!",
+   "english": "Amrita brought green grass. Come deer, eat grass now!"
   },
   {
    "scene": 6,
    "art": "art/scenes/hi/day-10-scene-6.svg",
-   "artKey": "j6",
+   "artKey": "h6",
    "sentences": [
     {
-     "text": "कुछ दिन बाद मैदान कैसा है?",
+     "text": "मृग खुश हुआ।",
      "words": [
-      "कुछ",
-      "दिन",
-      "बाद",
-      "मैदान",
-      "कैसा",
-      "है"
+      "मृग",
+      "खुश",
+      "हुआ"
      ],
-     "animation": "Sun and moon pass quickly and the soil turns green"
+     "animation": "The deer smiles"
     },
     {
-     "text": "लाल है, पीला है, नीला है।",
+     "text": "वह खूब उछला।",
      "words": [
-      "लाल",
-      "है",
-      "पीला",
-      "है",
-      "नीला",
-      "है"
+      "वह",
+      "खूब",
+      "उछला"
      ],
-     "animation": "Red, yellow and blue flowers open in turn"
+     "animation": "He leaps high"
     },
     {
-     "text": "फूल ही फूल!",
+     "text": "अमृता भी उछली।",
      "words": [
-      "फूल",
-      "ही",
-      "फूल"
+      "अमृता",
+      "भी",
+      "उछली"
      ],
-     "animation": "Flowers fill the whole screen"
+     "animation": "Amrita leaps too"
+    },
+    {
+     "text": "उमा भी उछली!",
+     "words": [
+      "उमा",
+      "भी",
+      "उछली"
+     ],
+     "animation": "Uma leaps too"
     }
    ],
-   "roman": "kuchh din baad maidaan kaisaa hai? laal hai, peelaa hai, neelaa hai. phool hee phool!",
-   "english": "How is the field after some days? It is red, it is yellow, it is blue. Flowers everywhere!"
+   "roman": "mrig khush huaa. vah khoob uchhlaa. amritaa bhee uchhlee. umaa bhee uchhlee!",
+   "english": "The deer was happy. He jumped a lot. Amrita jumped too. Uma jumped too!"
   }
  ],
- "parentQuestion": "What was in the bag? What happened after some days?",
- "wordCount": 77
+ "parentQuestion": "What did the deer say sorry for? What did Amrita do?",
+ "wordCount": 61
 }

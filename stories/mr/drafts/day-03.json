@@ -1,0 +1,238 @@
+{
+ "day": 3,
+ "title": "लाल कावळा",
+ "titleEnglish": "The red crow",
+ "color": "#ff9c8a",
+ "pictureWords": [
+  {
+   "word": "कावळा",
+   "picture": "a crow"
+  },
+  {
+   "word": "वाघ",
+   "picture": "a tiger"
+  },
+  {
+   "word": "ससा",
+   "picture": "a rabbit"
+  },
+  {
+   "word": "पाऊस",
+   "picture": "rain"
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "picture": "A wall with a tub of red ink below it",
+   "sentences": [
+    {
+     "text": "हा काळा कावळा.",
+     "animation": "The crow struts along the wall",
+     "words": [
+      "हा",
+      "काळा",
+      "कावळा"
+     ]
+    },
+    {
+     "text": "काळा काळा कावळा!",
+     "animation": "He admires his wings",
+     "words": [
+      "काळा",
+      "काळा",
+      "कावळा"
+     ]
+    }
+   ],
+   "roman": "haa kaalaa kaavlaa. kaalaa kaalaa kaavlaa!",
+   "english": "This is a black crow. A black, black crow!"
+  },
+  {
+   "scene": 2,
+   "picture": "The tub of red ink below the wall",
+   "sentences": [
+    {
+     "text": "“बघ, लाल शाई!”",
+     "animation": "The crow leans over to look at the ink",
+     "words": [
+      "बघ",
+      "लाल",
+      "शाई"
+     ]
+    },
+    {
+     "text": "कावळा शाईत पडला!",
+     "animation": "He drops in with a soft splash",
+     "words": [
+      "कावळा",
+      "शाईत",
+      "पडला"
+     ]
+    },
+    {
+     "text": "कावळा लाल लाल झाला!",
+     "animation": "He climbs out, red all over, and blinks",
+     "words": [
+      "कावळा",
+      "लाल",
+      "लाल",
+      "झाला"
+     ]
+    }
+   ],
+   "roman": "bagh, laal shaaee! kaavlaa shaaeet padlaa! kaavlaa laal laal jhaalaa!",
+   "english": "Look, red ink! The crow fell into the ink! The crow became red all over!"
+  },
+  {
+   "scene": 3,
+   "picture": "The garden, a tiger walking by",
+   "sentences": [
+    {
+     "text": "एक वाघ आला.",
+     "animation": "The tiger walks in and stares",
+     "words": [
+      "एक",
+      "वाघ",
+      "आला"
+     ]
+    },
+    {
+     "text": "“लाल कावळा? पळा, पळा!”",
+     "animation": "His eyes grow wide",
+     "words": [
+      "लाल",
+      "कावळा",
+      "पळा",
+      "पळा"
+     ]
+    },
+    {
+     "text": "वाघ पळाला.",
+     "animation": "He runs away",
+     "words": [
+      "वाघ",
+      "पळाला"
+     ]
+    }
+   ],
+   "roman": "ek vaagh aalaa. laal kaavlaa? palaa, palaa! vaagh palaalaa.",
+   "english": "A tiger came. A red crow? Run, run! The tiger ran away."
+  },
+  {
+   "scene": 4,
+   "picture": "The garden, a rabbit hopping by",
+   "sentences": [
+    {
+     "text": "एक ससा आला.",
+     "animation": "The rabbit hops in and stares",
+     "words": [
+      "एक",
+      "ससा",
+      "आला"
+     ]
+    },
+    {
+     "text": "“लाल कावळा? पळा, पळा!”",
+     "animation": "His ears stand up",
+     "words": [
+      "लाल",
+      "कावळा",
+      "पळा",
+      "पळा"
+     ]
+    },
+    {
+     "text": "ससा पण पळाला.",
+     "animation": "He runs away too",
+     "words": [
+      "ससा",
+      "पण",
+      "पळाला"
+     ]
+    }
+   ],
+   "roman": "ek sasaa aalaa. laal kaavlaa? palaa, palaa! sasaa pan palaalaa.",
+   "english": "A rabbit came. A red crow? Run, run! The rabbit ran away too."
+  },
+  {
+   "scene": 5,
+   "picture": "Uma beside the crow, a dark cloud above",
+   "sentences": [
+    {
+     "text": "कावळा रडला.",
+     "animation": "A tear falls; Uma sits down beside him, and the tiger and the rabbit come back, ashamed",
+     "words": [
+      "कावळा",
+      "रडला"
+     ]
+    },
+    {
+     "text": "“लाल कावळा पण आमचा!”",
+     "animation": "Uma strokes his wing",
+     "words": [
+      "लाल",
+      "कावळा",
+      "पण",
+      "आमचा"
+     ]
+    },
+    {
+     "text": "मग पाऊस आला.",
+     "animation": "Rain begins, and red drops run off his wings",
+     "words": [
+      "मग",
+      "पाऊस",
+      "आला"
+     ]
+    }
+   ],
+   "roman": "kaavlaa radlaa. laal kaavlaa pan aamchaa! mag paaoos aalaa.",
+   "english": "The crow cried. The red crow is ours too! Then the rain came."
+  },
+  {
+   "scene": 6,
+   "picture": "Everyone in the garden after the rain",
+   "sentences": [
+    {
+     "text": "कावळा परत काळा झाला!",
+     "animation": "He shakes himself, black and shining",
+     "words": [
+      "कावळा",
+      "परत",
+      "काळा",
+      "झाला"
+     ]
+    },
+    {
+     "text": "“लाल कावळा आमचा, काळा कावळा आमचा!”",
+     "animation": "The tiger and the rabbit run back to him",
+     "words": [
+      "लाल",
+      "कावळा",
+      "आमचा",
+      "काळा",
+      "कावळा",
+      "आमचा"
+     ]
+    },
+    {
+     "text": "“चला, आता घरात जाऊ!”",
+     "animation": "Uma opens the door and they all run in, arm in arm",
+     "words": [
+      "चला",
+      "आता",
+      "घरात",
+      "जाऊ"
+     ]
+    }
+   ],
+   "roman": "kaavlaa parat kaalaa jhaalaa! laal kaavlaa aamchaa, kaalaa kaavlaa aamchaa! chalaa, aataa gharaat jaaoo!",
+   "english": "The crow became black again! The red crow is ours, the black crow is ours! Come, let us go inside now!"
+  }
+ ],
+ "parentQuestion": "What did Uma tell the crow? What made the crow black again?",
+ "checked": false,
+ "newSigns": "practice",
+ "wordCount": 58
+}

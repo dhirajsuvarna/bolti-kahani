@@ -1,260 +1,241 @@
 {
  "day": 12,
- "title": "मेरी नौका कौन ले गया?",
- "newSigns": "ौ",
- "color": "#86d3c4",
+ "title": "बादल की आकृति",
+ "newSigns": "practice of ृ",
+ "color": "#b9dcf2",
  "cover": "art/scenes/hi/day-12-scene-2.svg",
  "pictureWords": [
   {
-   "word": "कौआ",
-   "icon": "art/icons/crow.svg"
+   "word": "बादल",
+   "icon": "art/icons/cloud.svg"
   },
   {
-   "word": "नौका",
-   "icon": "art/icons/boat.svg"
+   "word": "अमृता",
+   "icon": "art/icons/amrita.svg"
   },
   {
-   "word": "पौधा",
-   "icon": "art/icons/plant.svg"
+   "word": "मछली",
+   "icon": "art/icons/fish.svg"
   },
   {
-   "word": "नौ",
-   "icon": "art/icons/nine.svg"
+   "word": "मृग",
+   "icon": "art/icons/deer.svg"
   }
  ],
+ "checked": false,
  "scenes": [
   {
    "scene": 1,
    "art": "art/scenes/hi/day-12-scene-1.svg",
-   "artKey": "l1",
    "sentences": [
     {
-     "text": "उमा के पास एक खिलौना था।",
+     "text": "उमा अमृता की छत पर गई।",
      "words": [
       "उमा",
-      "के",
-      "पास",
-      "एक",
-      "खिलौना",
+      "अमृता",
+      "की",
+      "छत",
+      "पर",
+      "गई"
+     ],
+     "animation": "Uma walks onto the roof; Amrita waves"
+    },
+    {
+     "text": "आकाश नीला था।",
+     "words": [
+      "आकाश",
+      "नीला",
       "था"
      ],
-     "animation": "Uma holds up her toy"
+     "animation": "The sky brightens"
     },
     {
-     "text": "वह एक छोटी सी नौका थी।",
+     "text": "एक बादल आया।",
      "words": [
-      "वह",
       "एक",
-      "छोटी",
-      "सी",
-      "नौका",
-      "थी"
+      "बादल",
+      "आया"
      ],
-     "animation": "A little boat with a sail is shown close up"
-    },
-    {
-     "text": "उमा रोज उससे खेलती थी।",
-     "words": [
-      "उमा",
-      "रोज",
-      "उससे",
-      "खेलती",
-      "थी"
-     ],
-     "animation": "Uma floats it back and forth on the water"
+     "animation": "One white cloud drifts in"
     }
    ],
-   "roman": "umaa ke paas ek khilaunaa thaa. vah ek chhotee see naukaa thee. umaa roz usse kheltee thee.",
-   "english": "Uma had a toy. It was a small little boat. Uma played with it every day."
+   "roman": "umaa amritaa kee chhat par gaee. aakaash neelaa thaa. ek baadal aayaa.",
+   "english": "Uma went to Amrita's roof. The sky was blue. A cloud came."
   },
   {
    "scene": 2,
    "art": "art/scenes/hi/day-12-scene-2.svg",
-   "artKey": "l2",
    "sentences": [
     {
-     "text": "एक दिन नौका गायब हो गई!",
+     "text": "बादल की आकृति हाथी सी थी।",
      "words": [
-      "एक",
-      "दिन",
-      "नौका",
-      "गायब",
-      "हो",
-      "गई"
+      "बादल",
+      "की",
+      "आकृति",
+      "हाथी",
+      "सी",
+      "थी"
      ],
-     "animation": "The boat fades away"
+     "animation": "The cloud grows a trunk and big ears"
     },
     {
-     "text": "“मेरी नौका कौन ले गया?”",
+     "text": "“वाह, अमृता! हाथी!”",
      "words": [
-      "मेरी",
-      "नौका",
-      "कौन",
-      "ले",
-      "गया"
+      "वाह",
+      "अमृता",
+      "हाथी"
      ],
-     "animation": "Uma looks under and behind things"
-    },
-    {
-     "text": "उमा रोने लगी।",
-     "words": [
-      "उमा",
-      "रोने",
-      "लगी"
-     ],
-     "animation": "Uma sits down and cries"
+     "animation": "Uma points; the cloud elephant swings its trunk"
     }
    ],
-   "roman": "ek din naukaa gaayab ho gaee! meree naukaa kaun le gayaa? umaa rone lagee.",
-   "english": "One day the boat went missing! Who took my boat? Uma began to cry."
+   "roman": "baadal kee aakriti haathee see thee. vaah, amritaa! haathee!",
+   "english": "The cloud's shape was like an elephant. Wow, Amrita! An elephant!"
   },
   {
    "scene": 3,
    "art": "art/scenes/hi/day-12-scene-3.svg",
-   "artKey": "l3",
    "sentences": [
     {
-     "text": "एक कौआ आकर बोला, “मत रो, उमा! मौसम साफ है। चलो, नौका को खोजो!”",
+     "text": "हवा आई। आकृति बदल गई।",
      "words": [
-      "एक",
-      "कौआ",
-      "आकर",
-      "बोला",
-      "मत",
-      "रो",
-      "उमा",
-      "मौसम",
-      "साफ",
-      "है",
-      "चलो",
-      "नौका",
-      "को",
-      "खोजो"
+      "हवा",
+      "आई",
+      "आकृति",
+      "बदल",
+      "गई"
      ],
-     "animation": "The crow lands, wipes away her tear and points the way"
+     "animation": "Wind lines sweep across; the cloud changes shape"
+    },
+    {
+     "text": "अब वह मछली थी। मछली खूब घूमी!",
+     "words": [
+      "अब",
+      "वह",
+      "मछली",
+      "थी",
+      "मछली",
+      "खूब",
+      "घूमी"
+     ],
+     "animation": "The cloud fish swims in a circle"
     }
    ],
-   "roman": "ek kauaa aakar bolaa, mat ro, umaa! mausam saaf hai. chalo, naukaa ko khojo!",
-   "english": "A crow came and said, Don't cry, Uma! The weather is clear. Come, look for the boat!"
+   "roman": "havaa aaee. aakriti badal gaee. ab vah machhlee thee. machhlee khoob ghoomee!",
+   "english": "The wind came. The shape changed. Now it was a fish. The fish swam round and round!"
   },
   {
    "scene": 4,
    "art": "art/scenes/hi/day-12-scene-4.svg",
-   "artKey": "l4",
    "sentences": [
     {
-     "text": "कौए ने नौ पौधे देखे।",
+     "text": "फिर हवा आई।",
      "words": [
-      "कौए",
-      "ने",
-      "नौ",
-      "पौधे",
-      "देखे"
+      "फिर",
+      "हवा",
+      "आई"
      ],
-     "animation": "The crow flies over nine plants; they light up one by one"
+     "animation": "Wind lines sweep across again"
     },
     {
-     "text": "उसने सौ फूल भी देखे।",
+     "text": "अब आकृति मृग सी थी। मृग खूब कूदा!",
      "words": [
-      "उसने",
-      "सौ",
-      "फूल",
-      "भी",
-      "देखे"
+      "अब",
+      "आकृति",
+      "मृग",
+      "सी",
+      "थी",
+      "मृग",
+      "खूब",
+      "कूदा"
      ],
-     "animation": "He flies over a wide patch of flowers"
-    },
-    {
-     "text": "पर नौका न दिखी।",
-     "words": [
-      "पर",
-      "नौका",
-      "न",
-      "दिखी"
-     ],
-     "animation": "He shakes his head"
+     "animation": "The cloud deer leaps over the roof"
     }
    ],
-   "roman": "kaue ne nau paudhe dekhe. usne sau phool bhee dekhe. par naukaa na dikhee.",
-   "english": "The crow looked at nine plants. He looked at a hundred flowers too. But the boat was not seen."
+   "roman": "phir havaa aaee. ab aakriti mrig see thee. mrig khoob koodaa!",
+   "english": "The wind came again. Now the shape was like a deer. The deer jumped a lot!"
   },
   {
    "scene": 5,
    "art": "art/scenes/hi/day-12-scene-5.svg",
-   "artKey": "l5",
    "sentences": [
     {
-     "text": "फिर कौआ तालाब पर गया।",
+     "text": "अब एक काला बादल आया।",
      "words": [
-      "फिर",
-      "कौआ",
-      "तालाब",
-      "पर",
-      "गया"
+      "अब",
+      "एक",
+      "काला",
+      "बादल",
+      "आया"
      ],
-     "animation": "The crow glides to the pond"
+     "animation": "A dark cloud covers the sky"
     },
     {
-     "text": "“देखो, देखो! नौका मिल गई!”",
+     "text": "उसकी आकृति बाघ सी थी। “गुर! गुर!”",
      "words": [
-      "देखो",
-      "देखो",
-      "नौका",
-      "मिल",
+      "उसकी",
+      "आकृति",
+      "बाघ",
+      "सी",
+      "थी",
+      "गुर",
+      "गुर"
+     ],
+     "animation": "It becomes a tiger and rumbles"
+    },
+    {
+     "text": "अमृता डर गई।",
+     "words": [
+      "अमृता",
+      "डर",
       "गई"
      ],
-     "animation": "He flaps and points at the boat"
-    },
-    {
-     "text": "नौका पर चूहा बैठा था!",
-     "words": [
-      "नौका",
-      "पर",
-      "चूहा",
-      "बैठा",
-      "था"
-     ],
-     "animation": "The mouse waves from the boat"
+     "animation": "Amrita hides behind Uma"
     }
    ],
-   "roman": "phir kauaa taalaab par gayaa. dekho, dekho! naukaa mil gaee! naukaa par choohaa baithaa thaa!",
-   "english": "Then the crow went to the pond. Look, look! The boat is found! A mouse was sitting on the boat!"
+   "roman": "ab ek kaalaa baadal aayaa. uskee aakriti baagh see thee. gur! gur! amritaa dar gaee.",
+   "english": "Now a black cloud came. Its shape was like a tiger. Grr! Grr! Amrita was scared."
   },
   {
    "scene": 6,
    "art": "art/scenes/hi/day-12-scene-6.svg",
-   "artKey": "l6",
    "sentences": [
     {
-     "text": "चूहा बोला, “माफ करो! मुझे सैर करनी थी।”",
+     "text": "टप टप टप! बाघ पिघल गया।",
      "words": [
-      "चूहा",
-      "बोला",
-      "माफ",
-      "करो",
-      "मुझे",
-      "सैर",
-      "करनी",
-      "थी"
+      "टप",
+      "टप",
+      "टप",
+      "बाघ",
+      "पिघल",
+      "गया"
      ],
-     "animation": "The mouse folds his hands and points at the water"
+     "animation": "The tiger melts into raindrops"
     },
     {
-     "text": "उमा बोली, “चलो, साथ खेलो!”",
+     "text": "पानी ही पानी!",
      "words": [
-      "उमा",
-      "बोली",
-      "चलो",
-      "साथ",
-      "खेलो"
+      "पानी",
+      "ही",
+      "पानी"
      ],
-     "animation": "Uma laughs and they push the boat together"
+     "animation": "Puddles spread over the roof"
+    },
+    {
+     "text": "अमृता नाची। उमा भी नाची!",
+     "words": [
+      "अमृता",
+      "नाची",
+      "उमा",
+      "भी",
+      "नाची"
+     ],
+     "animation": "Both girls dance and splash"
     }
    ],
-   "roman": "choohaa bolaa, maaf karo! mujhe sair karnee thee. umaa bolee, chalo, saath khelo!",
-   "english": "The mouse said, Forgive me! I wanted to go for a ride. Uma said, Come, play together!"
+   "roman": "tap tap tap! baagh pighal gayaa. paanee hee paanee! amritaa naachee. umaa bhee naachee!",
+   "english": "Drip, drip, drip! The tiger melted. Water everywhere! Amrita danced. Uma danced too!"
   }
  ],
- "parentQuestion": "Why did the mouse take the boat? Was Uma angry?",
- "wordCount": 87
+ "parentQuestion": "Which shapes did the cloud make? What shapes have you seen in clouds?",
+ "wordCount": 73
 }

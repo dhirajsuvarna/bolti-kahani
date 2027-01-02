@@ -1,0 +1,252 @@
+{
+ "day": 20,
+ "title": "अंडा किसका है?",
+ "newSigns": "ं and ँ together",
+ "color": "#f6e7b4",
+ "cover": "art/scenes/hi/day-20-scene-5.svg",
+ "pictureWords": [
+  {
+   "word": "अंडा",
+   "icon": "art/icons/egg.svg"
+  },
+  {
+   "word": "बंदर",
+   "icon": "art/icons/monkey.svg"
+  },
+  {
+   "word": "कौआ",
+   "icon": "art/icons/crow.svg"
+  },
+  {
+   "word": "तोता",
+   "icon": "art/icons/parrot.svg"
+  }
+ ],
+ "checked": false,
+ "scenes": [
+  {
+   "scene": 1,
+   "art": "art/scenes/hi/day-20-scene-1.svg",
+   "sentences": [
+    {
+     "text": "उमा गाँव के कुएँ पर गई।",
+     "words": [
+      "उमा",
+      "गाँव",
+      "के",
+      "कुएँ",
+      "पर",
+      "गई"
+     ],
+     "animation": "Uma walks to the well"
+    },
+    {
+     "text": "वहाँ घास में एक अंडा था। अंडा सफेद और गोल था।",
+     "words": [
+      "वहाँ",
+      "घास",
+      "में",
+      "एक",
+      "अंडा",
+      "था",
+      "अंडा",
+      "सफेद",
+      "और",
+      "गोल",
+      "था"
+     ],
+     "animation": "The grass parts; a white egg glows"
+    }
+   ],
+   "roman": "umaa gaanv ke kuen par gaee. vahaan ghaas mein ek andaa thaa. andaa safed aur gol thaa.",
+   "english": "Uma went to the village well. There was an egg in the grass there. The egg was white and round."
+  },
+  {
+   "scene": 2,
+   "art": "art/scenes/hi/day-20-scene-2.svg",
+   "sentences": [
+    {
+     "text": "उमा ने पूछा, “बंदर, यह अंडा किसका है?”",
+     "words": [
+      "उमा",
+      "ने",
+      "पूछा",
+      "बंदर",
+      "यह",
+      "अंडा",
+      "किसका",
+      "है"
+     ],
+     "animation": "Uma holds up the egg"
+    },
+    {
+     "text": "बंदर हँसकर बोला, “मेरा नहीं! मैं अंडे नहीं देता!”",
+     "words": [
+      "बंदर",
+      "हँसकर",
+      "बोला",
+      "मेरा",
+      "नहीं",
+      "मैं",
+      "अंडे",
+      "नहीं",
+      "देता"
+     ],
+     "animation": "The monkey rolls about laughing"
+    }
+   ],
+   "roman": "umaa ne poochhaa, bandar, yah andaa kiskaa hai? bandar hanskar bolaa, meraa naheen! main ande naheen detaa!",
+   "english": "Uma asked, Monkey, whose egg is this? The monkey laughed and said, Not mine! I don't lay eggs!"
+  },
+  {
+   "scene": 3,
+   "art": "art/scenes/hi/day-20-scene-3.svg",
+   "sentences": [
+    {
+     "text": "फिर उमा ने कौए से पूछा।",
+     "words": [
+      "फिर",
+      "उमा",
+      "ने",
+      "कौए",
+      "से",
+      "पूछा"
+     ],
+     "animation": "The crow hops closer and looks with one eye"
+    },
+    {
+     "text": "कौआ बोला, “मेरा भी नहीं। हमारे अंडे तो नीले होते हैं।”",
+     "words": [
+      "कौआ",
+      "बोला",
+      "मेरा",
+      "भी",
+      "नहीं",
+      "हमारे",
+      "अंडे",
+      "तो",
+      "नीले",
+      "होते",
+      "हैं"
+     ],
+     "animation": "The crow shakes his head; a blue egg appears in a bubble"
+    }
+   ],
+   "roman": "phir umaa ne kaue se poochhaa. kauaa bolaa, meraa bhee naheen. hamaare ande to neele hote hain.",
+   "english": "Then Uma asked the crow. The crow said, Not mine either. Our eggs are blue."
+  },
+  {
+   "scene": 4,
+   "art": "art/scenes/hi/day-20-scene-4.svg",
+   "sentences": [
+    {
+     "text": "शाम को ठंड हो गई।",
+     "words": [
+      "शाम",
+      "को",
+      "ठंड",
+      "हो",
+      "गई"
+     ],
+     "animation": "The sky turns to evening; a cold wind blows"
+    },
+    {
+     "text": "उमा ने अंडे को ऊनी टोपी में रखा। बंदर उसके पास बैठ गया।",
+     "words": [
+      "उमा",
+      "ने",
+      "अंडे",
+      "को",
+      "ऊनी",
+      "टोपी",
+      "में",
+      "रखा",
+      "बंदर",
+      "उसके",
+      "पास",
+      "बैठ",
+      "गया"
+     ],
+     "animation": "Uma tucks the egg into her cap; the monkey curls around it"
+    }
+   ],
+   "roman": "shaam ko thand ho gaee. umaa ne ande ko oonee topee mein rakhaa. bandar uske paas baith gayaa.",
+   "english": "In the evening it grew cold. Uma put the egg in a woollen cap. The monkey sat down beside it."
+  },
+  {
+   "scene": 5,
+   "art": "art/scenes/hi/day-20-scene-5.svg",
+   "sentences": [
+    {
+     "text": "सुबह अंडा हिला। टक! टक!",
+     "words": [
+      "सुबह",
+      "अंडा",
+      "हिला",
+      "टक",
+      "टक"
+     ],
+     "animation": "The egg rocks and a crack appears"
+    },
+    {
+     "text": "एक लाल चोंच निकली। फिर दो आँखें दिखीं।",
+     "words": [
+      "एक",
+      "लाल",
+      "चोंच",
+      "निकली",
+      "फिर",
+      "दो",
+      "आँखें",
+      "दिखीं"
+     ],
+     "animation": "A red beak pokes out, then two blinking eyes"
+    }
+   ],
+   "roman": "subah andaa hilaa. tak! tak! ek laal chonch niklee. phir do aankhen dikheen.",
+   "english": "In the morning the egg moved. Tap! Tap! A red beak came out. Then two eyes could be seen."
+  },
+  {
+   "scene": 6,
+   "art": "art/scenes/hi/day-20-scene-6.svg",
+   "sentences": [
+    {
+     "text": "“चूँ! चूँ!” वह एक छोटा सा तोता था!",
+     "words": [
+      "चूँ",
+      "चूँ",
+      "वह",
+      "एक",
+      "छोटा",
+      "सा",
+      "तोता",
+      "था"
+     ],
+     "animation": "The shell falls open and a tiny parrot hops out"
+    },
+    {
+     "text": "तभी उसकी माँ आ गई। माँ ने उसे पंखों में छिपा लिया।",
+     "words": [
+      "तभी",
+      "उसकी",
+      "माँ",
+      "आ",
+      "गई",
+      "माँ",
+      "ने",
+      "उसे",
+      "पंखों",
+      "में",
+      "छिपा",
+      "लिया"
+     ],
+     "animation": "The mother parrot lands and folds her wings round it; hearts float up"
+    }
+   ],
+   "roman": "choon! choon! vah ek chhotaa saa totaa thaa! tabhee uskee maan aa gaee. maan ne use pankhon mein chhipaa liyaa.",
+   "english": "Cheep! Cheep! It was a tiny little parrot! Just then its mother came. Mother hid it in her wings."
+  }
+ ],
+ "parentQuestion": "Who was inside the egg? How did Uma and the monkey look after it?",
+ "wordCount": 102
+}

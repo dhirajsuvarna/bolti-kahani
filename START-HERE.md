@@ -20,12 +20,12 @@ Claude Code reads `CLAUDE.md` by itself, and that file points to the rest.
 | --- | --- |
 | `REQUIREMENTS.md` | What the game must do, the build order and the open questions |
 | `CLAUDE.md` | Standing rules for Claude Code |
-| `stories/` | All 15 stories as data, with an animation note for each sentence, English meanings and a question to ask her |
+| `stories/` | All 24 stories as data, with an animation note for each sentence, English meanings and a question to ask her |
 | `art/scenes/` | 90 scene pictures, six for each story |
 | `art/characters/` | 22 characters, most in several poses |
 | `art/things/`, `art/icons/`, `art/backgrounds/` | Objects, picture-word icons and places |
 | `art/art.mjs` | The code that draws all the artwork, for making new poses and scenes |
 | `prototype/` | The Day 1 game that already works, to copy behaviour from |
-| `tools/check-letters.mjs` | Checks that each story uses only the letters and matras taught so far |
+| `tools/check-stories.mjs` | Checks every story, in every language, against its language's stage plan |
 
 There are no sound files. The word help uses the browser's Hindi voice. Your own recorded voice would sound better, and section 10 of the requirements asks about it.

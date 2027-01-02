@@ -1,234 +1,228 @@
 {
  "day": 11,
- "title": "गोल रोटी",
- "newSigns": "ो",
- "color": "#f9c784",
- "cover": "art/scenes/hi/day-11-scene-2.svg",
+ "title": "कृषक और मृग",
+ "newSigns": "practice of ृ",
+ "color": "#d9c7a0",
+ "cover": "art/scenes/hi/day-11-scene-1.svg",
  "pictureWords": [
   {
-   "word": "रोटी",
-   "icon": "art/icons/roti.svg"
+   "word": "कृषक",
+   "icon": "art/icons/farmer.svg"
   },
   {
-   "word": "तोता",
-   "icon": "art/icons/parrot.svg"
+   "word": "मृग",
+   "icon": "art/icons/deer.svg"
   },
   {
-   "word": "मोर",
-   "icon": "art/icons/peacock.svg"
+   "word": "मूली",
+   "icon": "art/icons/radish.svg"
   },
   {
-   "word": "ढोल",
-   "icon": "art/icons/drum.svg"
+   "word": "पानी",
+   "icon": "art/icons/water.svg"
   }
  ],
+ "checked": false,
  "scenes": [
   {
    "scene": 1,
    "art": "art/scenes/hi/day-11-scene-1.svg",
-   "artKey": "k1",
    "sentences": [
     {
-     "text": "दोपहर हो गई थी।",
+     "text": "एक कृषक था।",
      "words": [
-      "दोपहर",
-      "हो",
-      "गई",
-      "थी"
-     ],
-     "animation": "The clock hands move to afternoon"
-    },
-    {
-     "text": "नानी ने एक रोटी बनाई।",
-     "words": [
-      "नानी",
-      "ने",
       "एक",
-      "रोटी",
-      "बनाई"
+      "कृषक",
+      "था"
      ],
-     "animation": "Nani pats and rolls the dough"
+     "animation": "The farmer walks in with a hoe"
     },
     {
-     "text": "रोटी मोटी और गोल थी।",
+     "text": "कृषक मूली उगा रहा था।",
      "words": [
-      "रोटी",
-      "मोटी",
-      "और",
-      "गोल",
-      "थी"
+      "कृषक",
+      "मूली",
+      "उगा",
+      "रहा",
+      "था"
      ],
-     "animation": "The round roti puffs up on the table"
+     "animation": "He digs; radish leaves pop up in a row"
     }
    ],
-   "roman": "dopahar ho gaee thee. naanee ne ek rotee banaaee. rotee motee aur gol thee.",
-   "english": "It was afternoon. Grandma made a roti. The roti was fat and round."
+   "roman": "ek krishak thaa. krishak moolee ugaa rahaa thaa.",
+   "english": "There was a farmer. The farmer was growing radishes."
   },
   {
    "scene": 2,
    "art": "art/scenes/hi/day-11-scene-2.svg",
-   "artKey": "k2",
    "sentences": [
     {
-     "text": "रोटी गोल गोल घूमी और घर से बाहर भाग गई!",
+     "text": "रात हुई।",
      "words": [
-      "रोटी",
-      "गोल",
-      "गोल",
-      "घूमी",
-      "और",
-      "घर",
-      "से",
-      "बाहर",
-      "भाग",
-      "गई"
+      "रात",
+      "हुई"
      ],
-     "animation": "The roti spins, grows legs and rolls out of the door"
+     "animation": "The sky darkens and the moon rises"
+    },
+    {
+     "text": "एक मृग चुपचाप आया।",
+     "words": [
+      "एक",
+      "मृग",
+      "चुपचाप",
+      "आया"
+     ],
+     "animation": "The deer tiptoes in"
+    },
+    {
+     "text": "मृग सारी मूली खा गया!",
+     "words": [
+      "मृग",
+      "सारी",
+      "मूली",
+      "खा",
+      "गया"
+     ],
+     "animation": "The radishes vanish one by one; his tummy grows"
     }
    ],
-   "roman": "rotee gol gol ghoomee aur ghar se baahar bhaag gaee!",
-   "english": "The roti rolled round and round and ran out of the house!"
+   "roman": "raat huee. ek mrig chupchaap aayaa. mrig saaree moolee khaa gayaa!",
+   "english": "Night fell. A deer came quietly. The deer ate up all the radishes!"
   },
   {
    "scene": 3,
    "art": "art/scenes/hi/day-11-scene-3.svg",
-   "artKey": "k3",
    "sentences": [
     {
-     "text": "तोता बोला, “रुको, रोटी, रुको!”",
+     "text": "सुबह कृषक आया।",
      "words": [
-      "तोता",
-      "बोला",
-      "रुको",
-      "रोटी",
-      "रुको"
+      "सुबह",
+      "कृषक",
+      "आया"
      ],
-     "animation": "The parrot flies alongside and calls"
+     "animation": "The farmer walks in, whistling"
     },
     {
-     "text": "पर रोटी न रुकी।",
+     "text": "“हाय! मूली गायब!”",
      "words": [
-      "पर",
-      "रोटी",
-      "न",
-      "रुकी"
+      "हाय",
+      "मूली",
+      "गायब"
      ],
-     "animation": "The roti laughs and keeps running"
+     "animation": "He sees the holes and throws up his hands"
     }
    ],
-   "roman": "totaa bolaa, ruko, rotee, ruko! par rotee na rukee.",
-   "english": "The parrot said, Stop, roti, stop! But the roti did not stop."
+   "roman": "subah krishak aayaa. haay! moolee gaayab!",
+   "english": "In the morning the farmer came. Oh no! The radishes are gone!"
   },
   {
    "scene": 4,
    "art": "art/scenes/hi/day-11-scene-4.svg",
-   "artKey": "k4",
    "sentences": [
     {
-     "text": "मोर भी पीछे भागा।",
+     "text": "मृग का कान दिखा।",
      "words": [
-      "मोर",
-      "भी",
-      "पीछे",
-      "भागा"
+      "मृग",
+      "का",
+      "कान",
+      "दिखा"
      ],
-     "animation": "The peacock joins the chase"
+     "animation": "An ear pokes out from behind the haystack"
     },
     {
-     "text": "गधा भी पीछे भागा।",
+     "text": "मृग बहुत डर गया।",
      "words": [
-      "गधा",
-      "भी",
-      "पीछे",
-      "भागा"
+      "मृग",
+      "बहुत",
+      "डर",
+      "गया"
      ],
-     "animation": "The donkey joins the chase"
+     "animation": "The deer comes out trembling"
     },
     {
-     "text": "“रोको! रोटी को रोको!”",
+     "text": "“कृपा करना, कृषक भाई!”",
      "words": [
-      "रोको",
-      "रोटी",
-      "को",
-      "रोको"
+      "कृपा",
+      "करना",
+      "कृषक",
+      "भाई"
      ],
-     "animation": "Everyone calls out with raised arms"
+     "animation": "He bows his head"
     }
    ],
-   "roman": "mor bhee peechhe bhaagaa. gadhaa bhee peechhe bhaagaa. roko! rotee ko roko!",
-   "english": "The peacock ran after it too. The donkey ran after it too. Stop it! Stop the roti!"
+   "roman": "mrig kaa kaan dikhaa. mrig bahut dar gayaa. kripaa karnaa, krishak bhaaee!",
+   "english": "The deer's ear could be seen. The deer was very scared. Have mercy, brother farmer!"
   },
   {
    "scene": 5,
    "art": "art/scenes/hi/day-11-scene-5.svg",
-   "artKey": "k5",
    "sentences": [
     {
-     "text": "रोटी उमा के पैर से टकराई और रुक गई।",
+     "text": "कृषक कृपालु था।",
      "words": [
-      "रोटी",
-      "उमा",
-      "के",
-      "पैर",
-      "से",
-      "टकराई",
-      "और",
-      "रुक",
-      "गई"
+      "कृषक",
+      "कृपालु",
+      "था"
      ],
-     "animation": "The roti bumps into Uma's foot, wobbles and stops"
+     "animation": "The farmer's face softens; a heart floats up"
     },
     {
-     "text": "उमा ने रोटी उठा ली।",
+     "text": "“डर मत, मृग! भूख लगी थी न?”",
      "words": [
-      "उमा",
-      "ने",
-      "रोटी",
-      "उठा",
-      "ली"
+      "डर",
+      "मत",
+      "मृग",
+      "भूख",
+      "लगी",
+      "थी",
+      "न"
      ],
-     "animation": "Uma picks it up"
+     "animation": "He strokes the deer's head"
     }
    ],
-   "roman": "rotee umaa ke pair se takraaee aur ruk gaee. umaa ne rotee uthaa lee.",
-   "english": "The roti bumped into Uma's foot and stopped. Uma picked up the roti."
+   "roman": "krishak kripaalu thaa. dar mat, mrig! bhookh lagee thee na?",
+   "english": "The farmer was kind. Don't be afraid, deer! You were hungry, weren't you?"
   },
   {
    "scene": 6,
    "art": "art/scenes/hi/day-11-scene-6.svg",
-   "artKey": "k6",
    "sentences": [
     {
-     "text": "उमा ने रोटी सबको दी।",
+     "text": "अब मृग कृषक का साथी था।",
      "words": [
-      "उमा",
-      "ने",
-      "रोटी",
-      "सबको",
-      "दी"
+      "अब",
+      "मृग",
+      "कृषक",
+      "का",
+      "साथी",
+      "था"
      ],
-     "animation": "Uma hands a piece to each friend"
+     "animation": "They walk in side by side"
     },
     {
-     "text": "नानी बोली, “सब बैठो! लो, दो रोटी और लो!”",
+     "text": "मृग पानी लाया।",
      "words": [
-      "नानी",
-      "बोली",
-      "सब",
-      "बैठो",
-      "लो",
-      "दो",
-      "रोटी",
-      "और",
-      "लो"
+      "मृग",
+      "पानी",
+      "लाया"
      ],
-     "animation": "Everyone sits and Nani holds out two more rotis"
+     "animation": "The deer pours water from a pot"
+    },
+    {
+     "text": "फिर मूली खूब उगी!",
+     "words": [
+      "फिर",
+      "मूली",
+      "खूब",
+      "उगी"
+     ],
+     "animation": "Radishes pop up everywhere; both dance"
     }
    ],
-   "roman": "umaa ne rotee sabko dee. naanee bolee, sab baitho! lo, do rotee aur lo!",
-   "english": "Uma gave roti to everyone. Grandma said, Sit down, everyone! Here, have two more rotis!"
+   "roman": "ab mrig krishak kaa saathee thaa. mrig paanee laayaa. phir moolee khoob ugee!",
+   "english": "Now the deer was the farmer's friend. The deer brought water. Then lots of radishes grew!"
   }
  ],
- "parentQuestion": "Who ran after the roti, and who stopped it?",
- "wordCount": 73
+ "parentQuestion": "Why did the farmer forgive the deer? How did the deer help him?",
+ "wordCount": 60
 }

@@ -150,5 +150,19 @@
     "helping: this.helping }",
     "helping: false }",
     "reader: words during help reported as counted"
-  ]
+  ],
+  [
+    "tools/story-rules.mjs",
+    "...earlier, ...fresh]),",
+    "...earlier, ...fresh, ...plan.stages.flatMap((s) => list(s.adds))]),",
+    "stories: signs of later stages allowed"
+  ],
+  [
+    "tools/story-rules.mjs",
+    "if (!count(unit)) problems",
+    "if (false) problems",
+    "stories: the new sign may be missing"
+  ],
+  ["tools/story-rules.mjs", "if (a !== b) problems", "if (false) problems", "stories: any joined letters allowed"],
+  ["tools/story-rules.mjs", "if (signs.length) out", "if (false) out", "stage plan: a forgotten sign"]
 ]

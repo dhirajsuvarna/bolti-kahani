@@ -5,7 +5,7 @@ import { expect, test as base, type Page } from '@playwright/test';
 
 export { expect };
 export const storyFile = (language: string, day: number) =>
-  JSON.parse(readFileSync(`stories/${language}/day-0${day}.json`, 'utf8'));
+  JSON.parse(readFileSync(`stories/${language}/day-${String(day).padStart(2, '0')}.json`, 'utf8'));
 export const sentencesOf = (story: any): string[] =>
   story.scenes.flatMap((s: any) => s.sentences.map((x: any) => x.text));
 
@@ -76,7 +76,7 @@ export const startWith = async (page: Page, saved: object = {}): Promise<void> =
 };
 export const savedNow = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('bolti-kahani') ?? 'null'));
 
-export const day = (page: Page, n: number) => page.locator(`.path li:nth-child(${n}) button`);
+export const day = (page: Page, n: number) => page.getByRole('button', { name: new RegExp(`^Day ${n}\\b`) });
 export const wordsDone = (page: Page) => page.locator('.word.done');
 export const lastScreen = (page: Page) => page.getByRole('button', { name: 'Read the story again' });
 export const withMicrophone = (page: Page) => page.getByRole('button', { name: 'Start with the microphone' });

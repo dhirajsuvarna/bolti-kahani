@@ -1,228 +1,216 @@
 {
  "day": 8,
- "title": "भूखा मृग",
- "newSigns": "ृ",
- "color": "#f3cf6d",
+ "title": "जूता किसका?",
+ "newSigns": "ू",
+ "color": "#f7a8bd",
  "cover": "art/scenes/hi/day-08-scene-2.svg",
  "pictureWords": [
   {
-   "word": "मृग",
-   "icon": "art/icons/deer.svg"
+   "word": "चूहा",
+   "icon": "art/icons/mouse.svg"
   },
   {
-   "word": "अमृता",
-   "icon": "art/icons/amrita.svg"
+   "word": "जूता",
+   "icon": "art/icons/shoe.svg"
   },
   {
-   "word": "कृषक",
-   "icon": "art/icons/farmer.svg"
+   "word": "झूला",
+   "icon": "art/icons/swing.svg"
   },
   {
-   "word": "गृह",
-   "icon": "art/icons/house.svg"
+   "word": "सूरज",
+   "icon": "art/icons/sun.svg"
   }
  ],
  "scenes": [
   {
    "scene": 1,
    "art": "art/scenes/hi/day-08-scene-1.svg",
-   "artKey": "h1",
+   "artKey": "g1",
    "sentences": [
     {
-     "text": "अमृता उमा की सखी थी।",
+     "text": "सूरज निकला।",
      "words": [
-      "अमृता",
-      "उमा",
-      "की",
-      "सखी",
-      "थी"
+      "सूरज",
+      "निकला"
      ],
-     "animation": "Amrita waves beside Uma"
+     "animation": "The sun rises from behind the hill"
     },
     {
-     "text": "वह फूल चुन रही थी।",
+     "text": "धूप निकली।",
      "words": [
-      "वह",
-      "फूल",
-      "चुन",
+      "धूप",
+      "निकली"
+     ],
+     "animation": "Sunlight spreads over the grass"
+    },
+    {
+     "text": "उमा झूला झूल रही थी।",
+     "words": [
+      "उमा",
+      "झूला",
+      "झूल",
       "रही",
       "थी"
      ],
-     "animation": "She picks flowers one by one"
+     "animation": "Uma swings back and forth"
     }
    ],
-   "roman": "amritaa umaa kee sakhee thee. vah phool chun rahee thee.",
-   "english": "Amrita was Uma's friend. She was picking flowers."
+   "roman": "sooraj niklaa. dhoop niklee. umaa jhoolaa jhool rahee thee.",
+   "english": "The sun came out. It was sunny. Uma was swinging on a swing."
   },
   {
    "scene": 2,
    "art": "art/scenes/hi/day-08-scene-2.svg",
-   "artKey": "h2",
+   "artKey": "g2",
    "sentences": [
     {
-     "text": "एक मृग आया।",
+     "text": "उमा का एक जूता बहुत दूर जा गिरा!",
      "words": [
+      "उमा",
+      "का",
       "एक",
-      "मृग",
-      "आया"
-     ],
-     "animation": "A deer walks in"
-    },
-    {
-     "text": "मृग भूखा था, बहुत भूखा!",
-     "words": [
-      "मृग",
-      "भूखा",
-      "था",
+      "जूता",
       "बहुत",
-      "भूखा"
+      "दूर",
+      "जा",
+      "गिरा"
      ],
-     "animation": "His stomach rumbles; grass appears in a thought bubble"
+     "animation": "One shoe flies off her foot in a big arc and lands far away"
     }
    ],
-   "roman": "ek mrig aayaa. mrig bhookhaa thaa, bahut bhookhaa!",
-   "english": "A deer came. The deer was hungry, very hungry!"
+   "roman": "umaa kaa ek jootaa bahut door jaa giraa!",
+   "english": "One of Uma's shoes fell very far away!"
   },
   {
    "scene": 3,
    "art": "art/scenes/hi/day-08-scene-3.svg",
-   "artKey": "h3",
+   "artKey": "g3",
    "sentences": [
     {
-     "text": "मृग अमृता का फूल खा गया!",
+     "text": "एक चूहा आया।",
      "words": [
-      "मृग",
-      "अमृता",
-      "का",
-      "फूल",
-      "खा",
-      "गया"
+      "एक",
+      "चूहा",
+      "आया"
      ],
-     "animation": "The deer stretches over and eats the flower"
+     "animation": "A mouse scurries in"
     },
     {
-     "text": "“हाय! यह फूल गया!”",
+     "text": "“वाह! नया घर मिल गया!”",
      "words": [
-      "हाय",
-      "यह",
-      "फूल",
+      "वाह",
+      "नया",
+      "घर",
+      "मिल",
       "गया"
      ],
-     "animation": "Amrita throws up her hands"
+     "animation": "He looks inside the shoe and his eyes light up"
     }
    ],
-   "roman": "mrig amritaa kaa phool khaa gayaa! haay! yah phool gayaa!",
-   "english": "The deer ate up Amrita's flower! Oh no! This flower is gone!"
+   "roman": "ek choohaa aayaa. vaah! nayaa ghar mil gayaa!",
+   "english": "A mouse came. Wow! I have found a new house!"
   },
   {
    "scene": 4,
    "art": "art/scenes/hi/day-08-scene-4.svg",
-   "artKey": "h4",
+   "artKey": "g4",
    "sentences": [
     {
-     "text": "मृग का सिर झुक गया।",
+     "text": "चूहा खूब कूदा।",
      "words": [
-      "मृग",
-      "का",
-      "सिर",
-      "झुक",
-      "गया"
+      "चूहा",
+      "खूब",
+      "कूदा"
      ],
-     "animation": "The deer lowers his head"
+     "animation": "The mouse jumps up and down inside the shoe"
     },
     {
-     "text": "“कृपया माफ करना! बहुत भूख लगी थी।”",
+     "text": "जूता भी खूब कूदा!",
      "words": [
-      "कृपया",
-      "माफ",
-      "करना",
-      "बहुत",
-      "भूख",
-      "लगी",
-      "थी"
+      "जूता",
+      "भी",
+      "खूब",
+      "कूदा"
      ],
-     "animation": "He folds his hooves and says sorry"
+     "animation": "The shoe bounces with him"
     }
    ],
-   "roman": "mrig kaa sir jhuk gayaa. kripyaa maaf karnaa! bahut bhookh lagee thee.",
-   "english": "The deer hung his head. Please forgive me! I was very hungry."
+   "roman": "choohaa khoob koodaa. jootaa bhee khoob koodaa!",
+   "english": "The mouse jumped a lot. The shoe jumped a lot too!"
   },
   {
    "scene": 5,
    "art": "art/scenes/hi/day-08-scene-5.svg",
-   "artKey": "h5",
+   "artKey": "g5",
    "sentences": [
     {
-     "text": "अमृता हरी घास लाई।",
+     "text": "उमा डर गई।",
      "words": [
-      "अमृता",
-      "हरी",
-      "घास",
-      "लाई"
+      "उमा",
+      "डर",
+      "गई"
      ],
-     "animation": "Amrita brings a bundle of green grass"
+     "animation": "Uma jumps back in surprise"
     },
     {
-     "text": "“आओ मृग, अब घास खाओ!”",
+     "text": "“हाय! जूता कूदा!”",
      "words": [
-      "आओ",
-      "मृग",
-      "अब",
-      "घास",
-      "खाओ"
+      "हाय",
+      "जूता",
+      "कूदा"
      ],
-     "animation": "The deer walks over and munches"
+     "animation": "The shoe hops towards her"
     }
    ],
-   "roman": "amritaa haree ghaas laaee. aao mrig, ab ghaas khaao!",
-   "english": "Amrita brought green grass. Come deer, eat grass now!"
+   "roman": "umaa dar gaee. haay! jootaa koodaa!",
+   "english": "Uma got scared. Oh! The shoe jumped!"
   },
   {
    "scene": 6,
    "art": "art/scenes/hi/day-08-scene-6.svg",
-   "artKey": "h6",
+   "artKey": "g6",
    "sentences": [
     {
-     "text": "मृग खुश हुआ।",
+     "text": "चूहा बाहर आया।",
      "words": [
-      "मृग",
+      "चूहा",
+      "बाहर",
+      "आया"
+     ],
+     "animation": "The mouse climbs out"
+    },
+    {
+     "text": "“भूल हुई!”",
+     "words": [
+      "भूल",
+      "हुई"
+     ],
+     "animation": "He folds his hands and says sorry"
+    },
+    {
+     "text": "उमा दूध लाई।",
+     "words": [
+      "उमा",
+      "दूध",
+      "लाई"
+     ],
+     "animation": "Uma puts down a bowl of milk"
+    },
+    {
+     "text": "चूहा खुश हुआ।",
+     "words": [
+      "चूहा",
       "खुश",
       "हुआ"
      ],
-     "animation": "The deer smiles"
-    },
-    {
-     "text": "वह खूब उछला।",
-     "words": [
-      "वह",
-      "खूब",
-      "उछला"
-     ],
-     "animation": "He leaps high"
-    },
-    {
-     "text": "अमृता भी उछली।",
-     "words": [
-      "अमृता",
-      "भी",
-      "उछली"
-     ],
-     "animation": "Amrita leaps too"
-    },
-    {
-     "text": "उमा भी उछली!",
-     "words": [
-      "उमा",
-      "भी",
-      "उछली"
-     ],
-     "animation": "Uma leaps too"
+     "animation": "The mouse drinks and smiles"
     }
    ],
-   "roman": "mrig khush huaa. vah khoob uchhlaa. amritaa bhee uchhlee. umaa bhee uchhlee!",
-   "english": "The deer was happy. He jumped a lot. Amrita jumped too. Uma jumped too!"
+   "roman": "choohaa baahar aayaa. bhool huee! umaa doodh laaee. choohaa khush huaa.",
+   "english": "The mouse came out. My mistake! Uma brought milk. The mouse was happy."
   }
  ],
- "parentQuestion": "What did the deer say sorry for? What did Amrita do?",
- "wordCount": 61
+ "parentQuestion": "Why did the shoe jump?",
+ "wordCount": 49
 }

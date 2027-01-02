@@ -1,217 +1,227 @@
 {
  "day": 6,
- "title": "चुप कछुआ",
- "newSigns": "ु",
- "color": "#b9d96b",
- "cover": "art/scenes/hi/day-06-scene-2.svg",
+ "title": "हाथी छिप गया",
+ "newSigns": "ि and ी together",
+ "color": "#bfe3a0",
+ "cover": "art/scenes/hi/day-06-scene-3.svg",
  "pictureWords": [
   {
-   "word": "कछुआ",
-   "icon": "art/icons/turtle.svg"
+   "word": "हाथी",
+   "icon": "art/icons/elephant.svg"
   },
   {
-   "word": "गुलाब",
-   "icon": "art/icons/rose.svg"
+   "word": "हिरन",
+   "icon": "art/icons/deer.svg"
   },
   {
-   "word": "सुबह",
-   "icon": "art/icons/sunrise.svg"
+   "word": "तितली",
+   "icon": "art/icons/butterfly.svg"
   },
   {
-   "word": "मुकुट",
-   "icon": "art/icons/crown.svg"
+   "word": "मिठाई",
+   "icon": "art/icons/sweet.svg"
   }
  ],
+ "checked": false,
  "scenes": [
   {
    "scene": 1,
    "art": "art/scenes/hi/day-06-scene-1.svg",
-   "artKey": "f1",
    "sentences": [
     {
-     "text": "सुबह हुई।",
+     "text": "शाम थी। उमा गिनती गिन रही थी।",
      "words": [
-      "सुबह",
-      "हुई"
+      "शाम",
+      "थी",
+      "उमा",
+      "गिनती",
+      "गिन",
+      "रही",
+      "थी"
      ],
-     "animation": "The sun rises"
+     "animation": "Uma covers her eyes and nods as she counts"
     },
     {
-     "text": "एक कछुआ आया।",
+     "text": "“छिप जा, हाथी! छिप जा, हिरन!”",
      "words": [
-      "एक",
-      "कछुआ",
-      "आया"
+      "छिप",
+      "जा",
+      "हाथी",
+      "छिप",
+      "जा",
+      "हिरन"
      ],
-     "animation": "The tortoise walks in slowly"
-    },
-    {
-     "text": "कछुआ बहुत चुप था।",
-     "words": [
-      "कछुआ",
-      "बहुत",
-      "चुप",
-      "था"
-     ],
-     "animation": "He stops and looks down shyly"
+     "animation": "She calls out; the elephant and the deer look left and right"
     }
    ],
-   "roman": "subah huee. ek kachhuaa aayaa. kachhuaa bahut chup thaa.",
-   "english": "It was morning. A tortoise came. The tortoise was very quiet."
+   "roman": "shaam thee. umaa gintee gin rahee thee. chhip jaa, haathee! chhip jaa, hiran!",
+   "english": "It was evening. Uma was counting. Hide, elephant! Hide, deer!"
   },
   {
    "scene": 2,
    "art": "art/scenes/hi/day-06-scene-2.svg",
-   "artKey": "f2",
    "sentences": [
     {
-     "text": "“सुनिए, कछुआ भाई!”",
+     "text": "हिरन झट छिप गया।",
      "words": [
-      "सुनिए",
-      "कछुआ",
-      "भाई"
+      "हिरन",
+      "झट",
+      "छिप",
+      "गया"
      ],
-     "animation": "Uma bends down and waves"
+     "animation": "The deer dives into the tall grass"
     },
     {
-     "text": "कछुआ चुप था।",
+     "text": "तितली भी छिप गई।",
      "words": [
-      "कछुआ",
-      "चुप",
-      "था"
+      "तितली",
+      "भी",
+      "छिप",
+      "गई"
      ],
-     "animation": "The tortoise blinks and does not answer"
+     "animation": "A butterfly folds its wings on a flower"
     }
    ],
-   "roman": "suniye, kachhuaa bhaaee! kachhuaa chup thaa.",
-   "english": "Listen, brother tortoise! The tortoise was quiet."
+   "roman": "hiran jhat chhip gayaa. titlee bhee chhip gaee.",
+   "english": "The deer hid quickly. The butterfly hid too."
   },
   {
    "scene": 3,
    "art": "art/scenes/hi/day-06-scene-3.svg",
-   "artKey": "f3",
    "sentences": [
     {
-     "text": "गधा गा रहा था।",
+     "text": "हाथी का सिर छिप गया।",
      "words": [
-      "गधा",
-      "गा",
-      "रहा",
-      "था"
-     ],
-     "animation": "The donkey sings loudly"
-    },
-    {
-     "text": "कछुआ डर गया।",
-     "words": [
-      "कछुआ",
-      "डर",
+      "हाथी",
+      "का",
+      "सिर",
+      "छिप",
       "गया"
      ],
-     "animation": "The tortoise trembles"
+     "animation": "The elephant pushes only his head into the bush"
     },
     {
-     "text": "वह छुप गया!",
+     "text": "पर हाथी की पीठ न छिपी!",
      "words": [
-      "वह",
-      "छुप",
-      "गया"
+      "पर",
+      "हाथी",
+      "की",
+      "पीठ",
+      "न",
+      "छिपी"
      ],
-     "animation": "He pulls his head into his shell"
+     "animation": "His big back sticks out and wiggles"
     }
    ],
-   "roman": "gadhaa gaa rahaa thaa. kachhuaa dar gayaa. vah chhup gayaa!",
-   "english": "The donkey was singing. The tortoise got scared. He hid!"
+   "roman": "haathee kaa sir chhip gayaa. par haathee kee peeth na chhipee!",
+   "english": "The elephant's head was hidden. But his back was not!"
   },
   {
    "scene": 4,
    "art": "art/scenes/hi/day-06-scene-4.svg",
-   "artKey": "f4",
    "sentences": [
     {
-     "text": "उमा एक गुलाब लाई।",
+     "text": "उमा आई।",
      "words": [
       "उमा",
-      "एक",
-      "गुलाब",
-      "लाई"
+      "आई"
      ],
-     "animation": "Uma tiptoes in with a rose"
+     "animation": "Uma tiptoes in"
     },
     {
-     "text": "गुलाब बहुत लाल था।",
+     "text": "“वाह! पीठ दिखी! हाथी मिल गया!”",
      "words": [
-      "गुलाब",
-      "बहुत",
-      "लाल",
-      "था"
+      "वाह",
+      "पीठ",
+      "दिखी",
+      "हाथी",
+      "मिल",
+      "गया"
      ],
-     "animation": "The rose glows red"
+     "animation": "She points and laughs; the elephant pops out with leaves on his head"
     }
    ],
-   "roman": "umaa ek gulaab laaee. gulaab bahut laal thaa.",
-   "english": "Uma brought a rose. The rose was very red."
+   "roman": "umaa aaee. vaah! peeth dikhee! haathee mil gayaa!",
+   "english": "Uma came. Ha! I saw a back! I have found the elephant!"
   },
   {
    "scene": 5,
    "art": "art/scenes/hi/day-06-scene-5.svg",
-   "artKey": "f5",
    "sentences": [
     {
-     "text": "कुछ हिला।",
+     "text": "पर हिरन न मिला।",
      "words": [
-      "कुछ",
-      "हिला"
+      "पर",
+      "हिरन",
+      "न",
+      "मिला"
      ],
-     "animation": "The shell wiggles"
+     "animation": "Uma looks around and shrugs"
     },
     {
-     "text": "कछुए का सिर बाहर आया!",
+     "text": "तितली हिरन की नाक पर आई।",
      "words": [
-      "कछुए",
-      "का",
-      "सिर",
-      "बाहर",
-      "आया"
+      "तितली",
+      "हिरन",
+      "की",
+      "नाक",
+      "पर",
+      "आई"
      ],
-     "animation": "The tortoise's head comes out and sniffs the rose"
+     "animation": "The butterfly lands on the deer's nose"
+    },
+    {
+     "text": "“आछी! आछी!”",
+     "words": [
+      "आछी",
+      "आछी"
+     ],
+     "animation": "The deer sneezes twice and the grass shakes"
     }
    ],
-   "roman": "kuchh hilaa. kachhue kaa sir baahar aayaa!",
-   "english": "Something moved. The tortoise's head came out!"
+   "roman": "par hiran na milaa. titlee hiran kee naak par aaee. aachhee! aachhee!",
+   "english": "But she could not find the deer. The butterfly landed on the deer's nose. Achoo! Achoo!"
   },
   {
    "scene": 6,
    "art": "art/scenes/hi/day-06-scene-6.svg",
-   "artKey": "f6",
    "sentences": [
     {
-     "text": "कछुआ बहुत खुश हुआ।",
+     "text": "हिरन भी मिल गया!",
      "words": [
-      "कछुआ",
-      "बहुत",
-      "खुश",
-      "हुआ"
+      "हिरन",
+      "भी",
+      "मिल",
+      "गया"
      ],
-     "animation": "The tortoise smiles and sways"
+     "animation": "The deer jumps out of the grass"
     },
     {
-     "text": "अब कछुआ भी गा रहा था!",
+     "text": "नानी मिठाई लाई।",
      "words": [
-      "अब",
-      "कछुआ",
-      "भी",
-      "गा",
-      "रहा",
-      "था"
+      "नानी",
+      "मिठाई",
+      "लाई"
      ],
-     "animation": "He sings with the donkey as notes rise"
+     "animation": "Nani walks in with a plate"
+    },
+    {
+     "text": "“आ, हाथी! आ, हिरन! मिठाई खा!”",
+     "words": [
+      "आ",
+      "हाथी",
+      "आ",
+      "हिरन",
+      "मिठाई",
+      "खा"
+     ],
+     "animation": "Everyone gathers round and eats"
     }
    ],
-   "roman": "kachhuaa bahut khush huaa. ab kachhuaa bhee gaa rahaa thaa!",
-   "english": "The tortoise was very happy. Now the tortoise was singing too!"
+   "roman": "hiran bhee mil gayaa! naanee mithaaee laaee. aa, haathee! aa, hiran! mithaaee khaa!",
+   "english": "The deer was found too! Grandma brought sweets. Come, elephant! Come, deer! Eat some sweets!"
   }
  ],
- "parentQuestion": "Why did the tortoise hide? What made him come out?",
- "wordCount": 50
+ "parentQuestion": "Why was the elephant so easy to find? What gave the deer away?",
+ "wordCount": 65
 }

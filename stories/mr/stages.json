@@ -1,0 +1,107 @@
+{
+ "english": "Marathi",
+ "script": "Devanagari",
+ "confirmed": false,
+ "letters": "अआइईउऊऋएऐओऔकखगघङचछजझञटठडढणतथदधनपफबभमयरलळवशषसह",
+ "stages": [
+  {
+   "stage": 1,
+   "adds": [
+    [
+     "ा"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "stage": 2,
+   "adds": [
+    [
+     "ि"
+    ],
+    [
+     "ी"
+    ],
+    []
+   ]
+  },
+  {
+   "stage": 3,
+   "adds": [
+    [
+     "ु"
+    ],
+    [
+     "ू"
+    ],
+    []
+   ]
+  },
+  {
+   "stage": 4,
+   "adds": [
+    [
+     "ृ"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "stage": 5,
+   "adds": [
+    [
+     "े"
+    ],
+    [
+     "ै"
+    ],
+    []
+   ]
+  },
+  {
+   "stage": 6,
+   "adds": [
+    [
+     "ो"
+    ],
+    [
+     "ौ"
+    ],
+    []
+   ]
+  },
+  {
+   "stage": 7,
+   "adds": [
+    [
+     "ं"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "stage": 8,
+   "adds": [
+    [
+     "्"
+    ],
+    [
+     "ॅ",
+     "ॉ"
+    ],
+    []
+   ]
+  }
+ ],
+ "leftOut": {
+  "ँ": "rare; Marathi writes ं",
+  "ः": "only in a few words, such as दुःख",
+  "़": "not used in Marathi",
+  "ॆॊ": "not used in Marathi",
+  "ऑ": "only in borrowed English words, at the start",
+  "ऌऍऎऒऩऱऴ": "not in everyday Marathi"
+ }
+}

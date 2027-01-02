@@ -4,7 +4,7 @@ Version 1, 31 December 2026. Status: the Day 1 prototype works with simulated sp
 
 ## 1. Goal
 
-A 6-year-old practises reading Hindi by reading 15 short illustrated stories aloud. The stories add one new matra or sign at a time, from ा to half letters. Success means that she reads the words herself, stays cheerful, and asks to play again.
+A 6-year-old practises reading Hindi by reading 24 short illustrated stories aloud. The stories come in eight sets of three; each set adds one matra, a pair or a few signs, from ा to half letters. Success means that she reads the words herself, stays cheerful, and asks to play again.
 
 She knows the swar and yanjan and some matras (about ा to ृ). A parent usually sits beside her.
 
@@ -47,12 +47,12 @@ Words that needed help are saved for practice.
 
 ## 6. The rest of the game
 
-- **Story path:** a home screen with all 15 days. Finished days are marked. The next day opens after the one before it, and a parent can open any day.
+- **Story path:** a home screen with all 24 days. Finished days are marked. The next day opens after the one before it, and a parent can open any day.
 - **Before a story:** four picture words with icons, which she can tap to hear.
 - **After a story:** praise, her film, the practice words, and the parent's question about the story.
 - **Practice:** a short round of the words that needed help on earlier days.
 - **Parent area:** behind a simple check, such as a small sum. It shows progress, what the microphone heard for each word, saved films, a button to delete everything, and a switch to play without the microphone.
-- **Reward:** the friends she has met gather for Uma's birthday, which is the Day 15 story. This is a suggestion that the owner has not confirmed.
+- **Reward:** the friends she has met gather for Uma's birthday, which is the Day 24 story. This is a suggestion that the owner has not confirmed.
 
 ## 7. Hosting and devices
 
@@ -98,12 +98,12 @@ The milestones, their order and when each one is done are in `docs/project-plan.
 
 - Automated tests for matching: exact words, close spellings, several words in one phrase, repeated words, a missed word, and stray talk.
 - A simulated full read of every story that reaches the end.
-- `node tools/check-letters.mjs` passes.
+- `node tools/check-stories.mjs` passes.
 - Every picture named in the story files exists.
 - Real-voice test by the owner in milestone 0 and at the end of milestones 1, 2, 3, 5 and 6.
 
 ## 13. The content supplied
 
-- 15 stories, from 27 to 111 words, with 215 animation notes.
+- 24 stories, from 27 to 114 words, with 342 animation notes.
 - The scene pictures are still. Only Day 1 is animated, in the prototype. The others need their notes turned into motion, using the named groups in each picture. Some notes need an extra pose or object, which `art/art.mjs` can draw.
 - All artwork was drawn in code for this project. The lettering uses Baloo 2 from Google Fonts.

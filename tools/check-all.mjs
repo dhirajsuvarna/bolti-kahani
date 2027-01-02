@@ -14,7 +14,7 @@ const run = (name) =>
     });
   });
 const first = await Promise.all(
-  ['letters', 'content', 'architecture:check', 'types', 'format', 'test', 'build'].map(run),
+  ['stories', 'content', 'architecture:check', 'types', 'format', 'test', 'build'].map(run),
 );
 const ok = first.every(Boolean) && (await run('e2e'));
 console.log(ok ? 'Everything passed.' : 'Something needs fixing.');

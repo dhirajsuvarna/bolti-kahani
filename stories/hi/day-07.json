@@ -1,218 +1,217 @@
 {
  "day": 7,
- "title": "जूता किसका?",
- "newSigns": "ू",
- "color": "#f7a8bd",
+ "title": "चुप कछुआ",
+ "newSigns": "ु",
+ "color": "#b9d96b",
  "cover": "art/scenes/hi/day-07-scene-2.svg",
  "pictureWords": [
   {
-   "word": "चूहा",
-   "icon": "art/icons/mouse.svg"
+   "word": "कछुआ",
+   "icon": "art/icons/turtle.svg"
   },
   {
-   "word": "जूता",
-   "icon": "art/icons/shoe.svg"
+   "word": "गुलाब",
+   "icon": "art/icons/rose.svg"
   },
   {
-   "word": "झूला",
-   "icon": "art/icons/swing.svg"
+   "word": "सुबह",
+   "icon": "art/icons/sunrise.svg"
   },
   {
-   "word": "सूरज",
-   "icon": "art/icons/sun.svg"
+   "word": "मुकुट",
+   "icon": "art/icons/crown.svg"
   }
  ],
  "scenes": [
   {
    "scene": 1,
    "art": "art/scenes/hi/day-07-scene-1.svg",
-   "artKey": "g1",
+   "artKey": "f1",
    "sentences": [
     {
-     "text": "सूरज निकला।",
+     "text": "सुबह हुई।",
      "words": [
-      "सूरज",
-      "निकला"
+      "सुबह",
+      "हुई"
      ],
-     "animation": "The sun rises from behind the hill"
+     "animation": "The sun rises"
     },
     {
-     "text": "धूप निकली।",
+     "text": "एक कछुआ आया।",
      "words": [
-      "धूप",
-      "निकली"
+      "एक",
+      "कछुआ",
+      "आया"
      ],
-     "animation": "Sunlight spreads over the grass"
+     "animation": "The tortoise walks in slowly"
     },
     {
-     "text": "उमा झूला झूल रही थी।",
+     "text": "कछुआ बहुत चुप था।",
      "words": [
-      "उमा",
-      "झूला",
-      "झूल",
-      "रही",
-      "थी"
+      "कछुआ",
+      "बहुत",
+      "चुप",
+      "था"
      ],
-     "animation": "Uma swings back and forth"
+     "animation": "He stops and looks down shyly"
     }
    ],
-   "roman": "sooraj niklaa. dhoop niklee. umaa jhoolaa jhool rahee thee.",
-   "english": "The sun came out. It was sunny. Uma was swinging on a swing."
+   "roman": "subah huee. ek kachhuaa aayaa. kachhuaa bahut chup thaa.",
+   "english": "It was morning. A tortoise came. The tortoise was very quiet."
   },
   {
    "scene": 2,
    "art": "art/scenes/hi/day-07-scene-2.svg",
-   "artKey": "g2",
+   "artKey": "f2",
    "sentences": [
     {
-     "text": "उमा का एक जूता बहुत दूर जा गिरा!",
+     "text": "“सुनिए, कछुआ भाई!”",
      "words": [
-      "उमा",
-      "का",
-      "एक",
-      "जूता",
-      "बहुत",
-      "दूर",
-      "जा",
-      "गिरा"
+      "सुनिए",
+      "कछुआ",
+      "भाई"
      ],
-     "animation": "One shoe flies off her foot in a big arc and lands far away"
+     "animation": "Uma bends down and waves"
+    },
+    {
+     "text": "कछुआ चुप था।",
+     "words": [
+      "कछुआ",
+      "चुप",
+      "था"
+     ],
+     "animation": "The tortoise blinks and does not answer"
     }
    ],
-   "roman": "umaa kaa ek jootaa bahut door jaa giraa!",
-   "english": "One of Uma's shoes fell very far away!"
+   "roman": "suniye, kachhuaa bhaaee! kachhuaa chup thaa.",
+   "english": "Listen, brother tortoise! The tortoise was quiet."
   },
   {
    "scene": 3,
    "art": "art/scenes/hi/day-07-scene-3.svg",
-   "artKey": "g3",
+   "artKey": "f3",
    "sentences": [
     {
-     "text": "एक चूहा आया।",
+     "text": "गधा गा रहा था।",
      "words": [
-      "एक",
-      "चूहा",
-      "आया"
+      "गधा",
+      "गा",
+      "रहा",
+      "था"
      ],
-     "animation": "A mouse scurries in"
+     "animation": "The donkey sings loudly"
     },
     {
-     "text": "“वाह! नया घर मिल गया!”",
+     "text": "कछुआ डर गया।",
      "words": [
-      "वाह",
-      "नया",
-      "घर",
-      "मिल",
+      "कछुआ",
+      "डर",
       "गया"
      ],
-     "animation": "He looks inside the shoe and his eyes light up"
+     "animation": "The tortoise trembles"
+    },
+    {
+     "text": "वह छुप गया!",
+     "words": [
+      "वह",
+      "छुप",
+      "गया"
+     ],
+     "animation": "He pulls his head into his shell"
     }
    ],
-   "roman": "ek choohaa aayaa. vaah! nayaa ghar mil gayaa!",
-   "english": "A mouse came. Wow! I have found a new house!"
+   "roman": "gadhaa gaa rahaa thaa. kachhuaa dar gayaa. vah chhup gayaa!",
+   "english": "The donkey was singing. The tortoise got scared. He hid!"
   },
   {
    "scene": 4,
    "art": "art/scenes/hi/day-07-scene-4.svg",
-   "artKey": "g4",
+   "artKey": "f4",
    "sentences": [
     {
-     "text": "चूहा खूब कूदा।",
+     "text": "उमा एक गुलाब लाई।",
      "words": [
-      "चूहा",
-      "खूब",
-      "कूदा"
+      "उमा",
+      "एक",
+      "गुलाब",
+      "लाई"
      ],
-     "animation": "The mouse jumps up and down inside the shoe"
+     "animation": "Uma tiptoes in with a rose"
     },
     {
-     "text": "जूता भी खूब कूदा!",
+     "text": "गुलाब बहुत लाल था।",
      "words": [
-      "जूता",
-      "भी",
-      "खूब",
-      "कूदा"
+      "गुलाब",
+      "बहुत",
+      "लाल",
+      "था"
      ],
-     "animation": "The shoe bounces with him"
+     "animation": "The rose glows red"
     }
    ],
-   "roman": "choohaa khoob koodaa. jootaa bhee khoob koodaa!",
-   "english": "The mouse jumped a lot. The shoe jumped a lot too!"
+   "roman": "umaa ek gulaab laaee. gulaab bahut laal thaa.",
+   "english": "Uma brought a rose. The rose was very red."
   },
   {
    "scene": 5,
    "art": "art/scenes/hi/day-07-scene-5.svg",
-   "artKey": "g5",
+   "artKey": "f5",
    "sentences": [
     {
-     "text": "उमा डर गई।",
+     "text": "कुछ हिला।",
      "words": [
-      "उमा",
-      "डर",
-      "गई"
+      "कुछ",
+      "हिला"
      ],
-     "animation": "Uma jumps back in surprise"
+     "animation": "The shell wiggles"
     },
     {
-     "text": "“हाय! जूता कूद रहा था!”",
+     "text": "कछुए का सिर बाहर आया!",
      "words": [
-      "हाय",
-      "जूता",
-      "कूद",
-      "रहा",
-      "था"
+      "कछुए",
+      "का",
+      "सिर",
+      "बाहर",
+      "आया"
      ],
-     "animation": "The shoe hops towards her"
+     "animation": "The tortoise's head comes out and sniffs the rose"
     }
    ],
-   "roman": "umaa dar gaee. haay! jootaa kood rahaa thaa!",
-   "english": "Uma got scared. Oh! The shoe was jumping!"
+   "roman": "kuchh hilaa. kachhue kaa sir baahar aayaa!",
+   "english": "Something moved. The tortoise's head came out!"
   },
   {
    "scene": 6,
    "art": "art/scenes/hi/day-07-scene-6.svg",
-   "artKey": "g6",
+   "artKey": "f6",
    "sentences": [
     {
-     "text": "चूहा बाहर आया।",
+     "text": "कछुआ बहुत खुश हुआ।",
      "words": [
-      "चूहा",
-      "बाहर",
-      "आया"
-     ],
-     "animation": "The mouse climbs out"
-    },
-    {
-     "text": "“भूल हुई!”",
-     "words": [
-      "भूल",
-      "हुई"
-     ],
-     "animation": "He folds his hands and says sorry"
-    },
-    {
-     "text": "उमा दूध लाई।",
-     "words": [
-      "उमा",
-      "दूध",
-      "लाई"
-     ],
-     "animation": "Uma puts down a bowl of milk"
-    },
-    {
-     "text": "चूहा खुश हुआ।",
-     "words": [
-      "चूहा",
+      "कछुआ",
+      "बहुत",
       "खुश",
       "हुआ"
      ],
-     "animation": "The mouse drinks and smiles"
+     "animation": "The tortoise smiles and sways"
+    },
+    {
+     "text": "अब कछुआ भी गा रहा था!",
+     "words": [
+      "अब",
+      "कछुआ",
+      "भी",
+      "गा",
+      "रहा",
+      "था"
+     ],
+     "animation": "He sings with the donkey as notes rise"
     }
    ],
-   "roman": "choohaa baahar aayaa. bhool huee! umaa doodh laaee. choohaa khush huaa.",
-   "english": "The mouse came out. My mistake! Uma brought milk. The mouse was happy."
+   "roman": "kachhuaa bahut khush huaa. ab kachhuaa bhee gaa rahaa thaa!",
+   "english": "The tortoise was very happy. Now the tortoise was singing too!"
   }
  ],
- "parentQuestion": "Why did the shoe jump?",
- "wordCount": 51
+ "parentQuestion": "Why did the tortoise hide? What made him come out?",
+ "wordCount": 50
 }

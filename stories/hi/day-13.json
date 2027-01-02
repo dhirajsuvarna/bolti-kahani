@@ -1,283 +1,244 @@
 {
  "day": 13,
- "title": "चाँद और पतंग",
- "newSigns": "ं ँ",
- "color": "#8c9be8",
+ "title": "मेले की रेल",
+ "newSigns": "े",
+ "color": "#ff9d8a",
  "cover": "art/scenes/hi/day-13-scene-2.svg",
  "pictureWords": [
   {
-   "word": "चाँद",
-   "icon": "art/icons/moon.svg"
+   "word": "रेल",
+   "icon": "art/icons/train.svg"
   },
   {
-   "word": "पतंग",
-   "icon": "art/icons/kite.svg"
+   "word": "केला",
+   "icon": "art/icons/banana.svg"
   },
   {
-   "word": "बंदर",
-   "icon": "art/icons/monkey.svg"
+   "word": "मेला",
+   "icon": "art/icons/wheel.svg"
   },
   {
-   "word": "माँ",
-   "icon": "art/icons/maa.svg"
+   "word": "सेब",
+   "icon": "art/icons/apple.svg"
   }
  ],
  "scenes": [
   {
    "scene": 1,
    "art": "art/scenes/hi/day-13-scene-1.svg",
-   "artKey": "m1",
+   "artKey": "i1",
    "sentences": [
     {
-     "text": "शाम हो गई थी।",
+     "text": "आज मेला था।",
      "words": [
-      "शाम",
-      "हो",
-      "गई",
-      "थी"
-     ],
-     "animation": "The sky fades from orange to blue"
-    },
-    {
-     "text": "उमा और माँ छत पर थीं।",
-     "words": [
-      "उमा",
-      "और",
-      "माँ",
-      "छत",
-      "पर",
-      "थीं"
-     ],
-     "animation": "Uma and Ma step out on the roof"
-    },
-    {
-     "text": "आसमान में चाँद चमक रहा था।",
-     "words": [
-      "आसमान",
-      "में",
-      "चाँद",
-      "चमक",
-      "रहा",
+      "आज",
+      "मेला",
       "था"
      ],
-     "animation": "The moon glows brighter"
+     "animation": "The big wheel starts to turn and flags flutter"
+    },
+    {
+     "text": "उमा पापा के साथ मेले गई।",
+     "words": [
+      "उमा",
+      "पापा",
+      "के",
+      "साथ",
+      "मेले",
+      "गई"
+     ],
+     "animation": "Uma and Papa walk in holding hands"
     }
    ],
-   "roman": "shaam ho gaee thee. umaa aur maan chhat par theen. aasmaan mein chaand chamak rahaa thaa.",
-   "english": "It was evening. Uma and Ma were on the roof. The moon was shining in the sky."
+   "roman": "aaj melaa thaa. umaa paapaa ke saath mele gaee.",
+   "english": "There was a fair today. Uma went to the fair with Papa."
   },
   {
    "scene": 2,
    "art": "art/scenes/hi/day-13-scene-2.svg",
-   "artKey": "m2",
+   "artKey": "i2",
    "sentences": [
     {
-     "text": "उमा बोली, “माँ, मैं चाँद को छू लूँ?”",
+     "text": "उमा ने एक नीली रेल देखी।",
      "words": [
       "उमा",
-      "बोली",
-      "माँ",
-      "मैं",
-      "चाँद",
-      "को",
-      "छू",
-      "लूँ"
+      "ने",
+      "एक",
+      "नीली",
+      "रेल",
+      "देखी"
      ],
-     "animation": "Uma reaches up towards the moon on tiptoe"
+     "animation": "A blue train rolls in, puffing"
     },
     {
-     "text": "माँ हँसकर बोलीं, “चाँद तो बहुत दूर है!”",
+     "text": "“पापा, देखिए! रेल!”",
      "words": [
-      "माँ",
-      "हँसकर",
-      "बोलीं",
-      "चाँद",
-      "तो",
-      "बहुत",
-      "दूर",
-      "है"
+      "पापा",
+      "देखिए",
+      "रेल"
      ],
-     "animation": "Ma laughs and the moon slides farther away"
+     "animation": "Uma jumps and points at it"
     }
    ],
-   "roman": "umaa bolee, maan, main chaand ko chhoo loon? maan hanskar boleen, chaand to bahut door hai!",
-   "english": "Uma said, Ma, may I touch the moon? Ma laughed and said, The moon is very far away!"
+   "roman": "umaa ne ek neelee rel dekhee. paapaa, dekhiye! rel!",
+   "english": "Uma saw a blue train. Papa, look! A train!"
   },
   {
    "scene": 3,
    "art": "art/scenes/hi/day-13-scene-3.svg",
-   "artKey": "m3",
+   "artKey": "i3",
    "sentences": [
     {
-     "text": "उमा अपनी पतंग ले आई।",
+     "text": "आगे एक ठेला था।",
      "words": [
-      "उमा",
-      "अपनी",
-      "पतंग",
-      "ले",
-      "आई"
+      "आगे",
+      "एक",
+      "ठेला",
+      "था"
      ],
-     "animation": "Uma runs in with her kite"
+     "animation": "The cart rolls in"
     },
     {
-     "text": "पतंग में पाँच रंग थे।",
+     "text": "ठेले पर पीले केले थे।",
      "words": [
-      "पतंग",
-      "में",
-      "पाँच",
-      "रंग",
+      "ठेले",
+      "पर",
+      "पीले",
+      "केले",
       "थे"
      ],
-     "animation": "Its five colours light up one by one"
+     "animation": "Yellow bananas drop onto it one bunch at a time"
     },
     {
-     "text": "हवा भी तेज थी।",
+     "text": "पापा ने चार केले लिए।",
      "words": [
-      "हवा",
-      "भी",
-      "तेज",
-      "थी"
+      "पापा",
+      "ने",
+      "चार",
+      "केले",
+      "लिए"
      ],
-     "animation": "Wind lines blow and the kite tugs"
+     "animation": "Papa picks up four bananas"
     }
    ],
-   "roman": "umaa apnee patang le aaee. patang mein paanch rang the. havaa bhee tez thee.",
-   "english": "Uma brought her kite. The kite had five colours. The wind was strong too."
+   "roman": "aage ek thelaa thaa. thele par peele kele the. paapaa ne chaar kele liye.",
+   "english": "There was a cart ahead. On the cart were yellow bananas. Papa took four bananas."
   },
   {
    "scene": 4,
    "art": "art/scenes/hi/day-13-scene-4.svg",
-   "artKey": "m4",
+   "artKey": "i4",
    "sentences": [
     {
-     "text": "पतंग ऊँची गई, और ऊँची!",
+     "text": "अरे!",
      "words": [
-      "पतंग",
-      "ऊँची",
-      "गई",
-      "और",
-      "ऊँची"
+      "अरे"
      ],
-     "animation": "The kite climbs higher and higher"
+     "animation": "Papa looks down at his empty hands"
     },
     {
-     "text": "एक बंदर भी देखने आ गया।",
+     "text": "अब केले गायब थे!",
      "words": [
-      "एक",
-      "बंदर",
-      "भी",
-      "देखने",
-      "आ",
-      "गया"
+      "अब",
+      "केले",
+      "गायब",
+      "थे"
      ],
-     "animation": "A monkey climbs onto the roof and looks up"
+     "animation": "An empty outline shows where the bananas were"
     },
     {
-     "text": "“चाँद तक जाओ, पतंग!”",
+     "text": "“मेरे केले किसने लिए?”",
      "words": [
-      "चाँद",
-      "तक",
-      "जाओ",
-      "पतंग"
+      "मेरे",
+      "केले",
+      "किसने",
+      "लिए"
      ],
-     "animation": "The kite heads for the moon"
+     "animation": "Papa looks left and right"
     }
    ],
-   "roman": "patang oonchee gaee, aur oonchee! ek bandar bhee dekhne aa gayaa. chaand tak jaao, patang!",
-   "english": "The kite went high, and higher! A monkey came to watch too. Go up to the moon, kite!"
+   "roman": "are! ab kele gaayab the! mere kele kisne liye?",
+   "english": "Hey! Now the bananas were missing! Who took my bananas?"
   },
   {
    "scene": 5,
    "art": "art/scenes/hi/day-13-scene-5.svg",
-   "artKey": "m5",
+   "artKey": "i5",
    "sentences": [
     {
-     "text": "अचानक पतंग की डोर टूट गई!",
+     "text": "ठेले के पीछे भूखा बकरा था।",
      "words": [
-      "अचानक",
-      "पतंग",
-      "की",
-      "डोर",
-      "टूट",
-      "गई"
-     ],
-     "animation": "The string snaps"
-    },
-    {
-     "text": "पतंग बादलों के पार चली गई।",
-     "words": [
-      "पतंग",
-      "बादलों",
+      "ठेले",
       "के",
-      "पार",
-      "चली",
-      "गई"
+      "पीछे",
+      "भूखा",
+      "बकरा",
+      "था"
      ],
-     "animation": "The kite drifts away behind the clouds"
+     "animation": "The goat's horns rise from behind the cart"
     },
     {
-     "text": "उमा की आँखों में आँसू आ गए।",
+     "text": "बकरे ने सारे केले खा लिए थे!",
      "words": [
-      "उमा",
-      "की",
-      "आँखों",
-      "में",
-      "आँसू",
-      "आ",
-      "गए"
+      "बकरे",
+      "ने",
+      "सारे",
+      "केले",
+      "खा",
+      "लिए",
+      "थे"
      ],
-     "animation": "A tear rolls down Uma's cheek"
+     "animation": "Banana skins fall around him and he burps"
     }
    ],
-   "roman": "achaanak patang kee dor toot gaee! patang baadalon ke paar chalee gaee. umaa kee aankhon mein aansoo aa gaye.",
-   "english": "Suddenly the kite's string broke! The kite went beyond the clouds. Tears came to Uma's eyes."
+   "roman": "thele ke peechhe bhookhaa bakraa thaa. bakre ne saare kele khaa liye the!",
+   "english": "Behind the cart was a hungry goat. The goat had eaten all the bananas!"
   },
   {
    "scene": 6,
    "art": "art/scenes/hi/day-13-scene-6.svg",
-   "artKey": "m6",
+   "artKey": "i6",
    "sentences": [
     {
-     "text": "माँ बोलीं, “ऊपर देखो!”",
+     "text": "पापा ने जलेबी ली।",
      "words": [
-      "माँ",
-      "बोलीं",
-      "ऊपर",
-      "देखो"
+      "पापा",
+      "ने",
+      "जलेबी",
+      "ली"
      ],
-     "animation": "Ma points to the sky"
+     "animation": "Papa is handed hot jalebi"
     },
     {
-     "text": "चाँद के पास एक रंगीन तारा था।",
+     "text": "बकरे ने भी जलेबी खाई।",
      "words": [
-      "चाँद",
-      "के",
-      "पास",
-      "एक",
-      "रंगीन",
-      "तारा",
-      "था"
+      "बकरे",
+      "ने",
+      "भी",
+      "जलेबी",
+      "खाई"
      ],
-     "animation": "A colourful star twinkles beside the moon"
+     "animation": "The goat gobbles one too"
     },
     {
-     "text": "“मेरी पतंग चाँद के घर पहुँच गई!”",
+     "text": "फिर सब खुशी खुशी रेल से घर गए।",
      "words": [
-      "मेरी",
-      "पतंग",
-      "चाँद",
-      "के",
+      "फिर",
+      "सब",
+      "खुशी",
+      "खुशी",
+      "रेल",
+      "से",
       "घर",
-      "पहुँच",
-      "गई"
+      "गए"
      ],
-     "animation": "The star turns into the kite for a moment and Uma cheers"
+     "animation": "All of them ride away on the train"
     }
    ],
-   "roman": "maan boleen, oopar dekho! chaand ke paas ek rangeen taaraa thaa. meree patang chaand ke ghar pahunch gaee!",
-   "english": "Ma said, Look up! There was a colourful star near the moon. My kite has reached the moon's house!"
+   "roman": "paapaa ne jalebee lee. bakre ne bhee jalebee khaaee. phir sab khushee khushee rel se ghar gaye.",
+   "english": "Papa bought jalebi. The goat ate jalebi too. Then everyone went home happily by train."
   }
  ],
- "parentQuestion": "Where did the kite go? What was the colourful star?",
- "wordCount": 98
+ "parentQuestion": "Who took the bananas? What would you buy at the fair?",
+ "wordCount": 71
 }

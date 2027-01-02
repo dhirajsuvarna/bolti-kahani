@@ -21,7 +21,7 @@ let missed = 0;
 const lane = async (n) => {
   const dir = `${folder}/${n}`;
   mkdirSync(dir, { recursive: true });
-  for (const part of ['src', 'stories', 'art', 'tests', 'vite.config.ts', 'package.json', 'tsconfig.json'])
+  for (const part of ['src', 'stories', 'art', 'tools', 'tests', 'vite.config.ts', 'package.json', 'tsconfig.json'])
     cpSync(part, `${dir}/${part}`, { recursive: true });
   if (n === 0 && !(await passes(dir))) throw new Error('The tests fail before anything is broken. Fix them first.');
   for (const [file, from, to, what] of breaks.filter((_, i) => i % LANES === n)) {

@@ -15,11 +15,14 @@ test('finishing a day opens the next one, and a restart remembers it', async ({ 
   await expect(day(page, 3)).toBeDisabled();
 });
 
-test('a day without animation stays closed even after the day before it', async ({ page }) => {
+test('a story that no reader has approved stays closed even after the one before it', async ({ page }) => {
   const done = { finished: 1, last: '2026-12-31T10:00:00Z', results: [] };
-  await startWith(page, { progress: { hi: { days: { 1: done, 2: done, 3: done }, practice: [] } } });
-  await expect(page.locator('.stop.finished')).toHaveCount(3);
-  await expect(day(page, 4)).toBeDisabled();
+  await startWith(page, {
+    progress: { hi: { days: { 1: done, 2: done, 3: done, 4: done, 5: done }, practice: [] } },
+  });
+  await expect(page.locator('.stop.finished')).toHaveCount(5);
+  expect(storyFile('hi', 6).checked, 'when story 6 is approved, use a later story in this test').toBe(false);
+  await expect(day(page, 6)).toBeDisabled();
 });
 
 test('leaving half way stops the story and does not count as finished', async ({ page }) => {

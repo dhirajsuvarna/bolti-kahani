@@ -1,241 +1,240 @@
 {
  "day": 9,
- "title": "मेले की रेल",
- "newSigns": "े",
- "color": "#ff9d8a",
- "cover": "art/scenes/hi/day-09-scene-2.svg",
+ "title": "फूली पूरी",
+ "newSigns": "ु and ू together",
+ "color": "#ffd98a",
+ "cover": "art/scenes/hi/day-09-scene-4.svg",
  "pictureWords": [
   {
-   "word": "रेल",
-   "icon": "art/icons/train.svg"
+   "word": "पूरी",
+   "icon": "art/icons/puri.svg"
   },
   {
-   "word": "केला",
-   "icon": "art/icons/banana.svg"
+   "word": "चूहा",
+   "icon": "art/icons/mouse.svg"
   },
   {
-   "word": "मेला",
-   "icon": "art/icons/wheel.svg"
+   "word": "नानी",
+   "icon": "art/icons/nani.svg"
   },
   {
-   "word": "सेब",
-   "icon": "art/icons/apple.svg"
+   "word": "फूल",
+   "icon": "art/icons/rose.svg"
   }
  ],
+ "checked": false,
  "scenes": [
   {
    "scene": 1,
    "art": "art/scenes/hi/day-09-scene-1.svg",
-   "artKey": "i1",
    "sentences": [
     {
-     "text": "आज मेला था।",
+     "text": "सुबह हुई।",
      "words": [
-      "आज",
-      "मेला",
-      "था"
+      "सुबह",
+      "हुई"
      ],
-     "animation": "The big wheel starts to turn and flags flutter"
+     "animation": "The sun rises in the window"
     },
     {
-     "text": "उमा पापा के साथ मेले गई।",
+     "text": "नानी गरम पूरी बना रही थी।",
      "words": [
-      "उमा",
-      "पापा",
-      "के",
-      "साथ",
-      "मेले",
-      "गई"
+      "नानी",
+      "गरम",
+      "पूरी",
+      "बना",
+      "रही",
+      "थी"
      ],
-     "animation": "Uma and Papa walk in holding hands"
+     "animation": "Nani stirs the pan; steam rises"
     }
    ],
-   "roman": "aaj melaa thaa. umaa paapaa ke saath mele gaee.",
-   "english": "There was a fair today. Uma went to the fair with Papa."
+   "roman": "subah huee. naanee garam pooree banaa rahee thee.",
+   "english": "It was morning. Grandma was making hot puris."
   },
   {
    "scene": 2,
    "art": "art/scenes/hi/day-09-scene-2.svg",
-   "artKey": "i2",
    "sentences": [
     {
-     "text": "उमा ने एक नीली रेल देखी।",
+     "text": "एक पूरी फूल रही थी।",
      "words": [
-      "उमा",
-      "ने",
       "एक",
-      "नीली",
-      "रेल",
-      "देखी"
+      "पूरी",
+      "फूल",
+      "रही",
+      "थी"
      ],
-     "animation": "A blue train rolls in, puffing"
+     "animation": "One puri begins to swell"
     },
     {
-     "text": "“पापा, देखिए! रेल!”",
+     "text": "“फूल, पूरी, फूल!”",
      "words": [
-      "पापा",
-      "देखिए",
-      "रेल"
+      "फूल",
+      "पूरी",
+      "फूल"
      ],
-     "animation": "Uma jumps and points at it"
+     "animation": "Uma claps and it swells a little more with each word"
     }
    ],
-   "roman": "umaa ne ek neelee rel dekhee. paapaa, dekhiye! rel!",
-   "english": "Uma saw a blue train. Papa, look! A train!"
+   "roman": "ek pooree phool rahee thee. phool, pooree, phool!",
+   "english": "One puri was puffing up. Puff up, puri, puff up!"
   },
   {
    "scene": 3,
    "art": "art/scenes/hi/day-09-scene-3.svg",
-   "artKey": "i3",
    "sentences": [
     {
-     "text": "आगे एक ठेला था।",
+     "text": "पूरी खूब फूल गई।",
      "words": [
-      "आगे",
-      "एक",
-      "ठेला",
-      "था"
+      "पूरी",
+      "खूब",
+      "फूल",
+      "गई"
      ],
-     "animation": "The cart rolls in"
+     "animation": "The puri becomes a big balloon"
     },
     {
-     "text": "ठेले पर पीले केले थे।",
+     "text": "वह ऊपर उठ गई!",
      "words": [
-      "ठेले",
+      "वह",
+      "ऊपर",
+      "उठ",
+      "गई"
+     ],
+     "animation": "It floats up from the pan"
+    },
+    {
+     "text": "चूहा झट पूरी पर कूदा।",
+     "words": [
+      "चूहा",
+      "झट",
+      "पूरी",
       "पर",
-      "पीले",
-      "केले",
-      "थे"
+      "कूदा"
      ],
-     "animation": "Yellow bananas drop onto it one bunch at a time"
-    },
-    {
-     "text": "पापा ने चार केले लिए।",
-     "words": [
-      "पापा",
-      "ने",
-      "चार",
-      "केले",
-      "लिए"
-     ],
-     "animation": "Papa picks up four bananas"
+     "animation": "The mouse leaps onto it"
     }
    ],
-   "roman": "aage ek thelaa thaa. thele par peele kele the. paapaa ne chaar kele liye.",
-   "english": "There was a cart ahead. On the cart were yellow bananas. Papa took four bananas."
+   "roman": "pooree khoob phool gaee. vah oopar uth gaee! choohaa jhat pooree par koodaa.",
+   "english": "The puri puffed up a lot. It rose into the air! The mouse quickly jumped onto the puri."
   },
   {
    "scene": 4,
    "art": "art/scenes/hi/day-09-scene-4.svg",
-   "artKey": "i4",
    "sentences": [
     {
-     "text": "अरे!",
+     "text": "पूरी आकाश पर घूम रही थी।",
      "words": [
-      "अरे"
+      "पूरी",
+      "आकाश",
+      "पर",
+      "घूम",
+      "रही",
+      "थी"
      ],
-     "animation": "Papa looks down at his empty hands"
+     "animation": "The puri drifts in a slow circle among the clouds"
     },
     {
-     "text": "अब केले गायब थे!",
+     "text": "चूहा बहुत खुश था।",
      "words": [
-      "अब",
-      "केले",
-      "गायब",
-      "थे"
+      "चूहा",
+      "बहुत",
+      "खुश",
+      "था"
      ],
-     "animation": "An empty outline shows where the bananas were"
-    },
-    {
-     "text": "“मेरे केले किसने लिए?”",
-     "words": [
-      "मेरे",
-      "केले",
-      "किसने",
-      "लिए"
-     ],
-     "animation": "Papa looks left and right"
+     "animation": "The mouse waves both arms"
     }
    ],
-   "roman": "are! ab kele gaayab the! mere kele kisne liye?",
-   "english": "Hey! Now the bananas were missing! Who took my bananas?"
+   "roman": "pooree aakaash par ghoom rahee thee. choohaa bahut khush thaa.",
+   "english": "The puri was going round in the sky. The mouse was very happy."
   },
   {
    "scene": 5,
    "art": "art/scenes/hi/day-09-scene-5.svg",
-   "artKey": "i5",
    "sentences": [
     {
-     "text": "ठेले के पीछे बकरा था।",
+     "text": "पर चूहा भूखा था।",
      "words": [
-      "ठेले",
-      "के",
-      "पीछे",
-      "बकरा",
+      "पर",
+      "चूहा",
+      "भूखा",
       "था"
      ],
-     "animation": "The goat's horns rise from behind the cart"
+     "animation": "The mouse rubs his tummy"
     },
     {
-     "text": "बकरे ने सारे केले खा लिए थे!",
+     "text": "वह पूरी कुतर गया!",
      "words": [
-      "बकरे",
-      "ने",
-      "सारे",
-      "केले",
-      "खा",
-      "लिए",
-      "थे"
+      "वह",
+      "पूरी",
+      "कुतर",
+      "गया"
      ],
-     "animation": "Banana skins fall around him and he burps"
+     "animation": "He nibbles; a bite disappears"
+    },
+    {
+     "text": "फुस! फुस!",
+     "words": [
+      "फुस",
+      "फुस"
+     ],
+     "animation": "The puri shrinks and zigzags down"
     }
    ],
-   "roman": "thele ke peechhe bakraa thaa. bakre ne saare kele khaa liye the!",
-   "english": "Behind the cart was a goat. The goat had eaten all the bananas!"
+   "roman": "par choohaa bhookhaa thaa. vah pooree kutar gayaa! phus! phus!",
+   "english": "But the mouse was hungry. He nibbled the puri! Fsss! Fsss!"
   },
   {
    "scene": 6,
    "art": "art/scenes/hi/day-09-scene-6.svg",
-   "artKey": "i6",
    "sentences": [
     {
-     "text": "पापा ने जलेबी ली।",
+     "text": "चूहा फूल पर गिरा।",
      "words": [
-      "पापा",
-      "ने",
-      "जलेबी",
-      "ली"
+      "चूहा",
+      "फूल",
+      "पर",
+      "गिरा"
      ],
-     "animation": "Papa is handed hot jalebi"
+     "animation": "The mouse lands softly on a big flower"
     },
     {
-     "text": "बकरे ने भी जलेबी खाई।",
+     "text": "“भूल हुई, नानी!”",
      "words": [
-      "बकरे",
-      "ने",
-      "भी",
-      "जलेबी",
-      "खाई"
+      "भूल",
+      "हुई",
+      "नानी"
      ],
-     "animation": "The goat gobbles one too"
+     "animation": "He holds his ears to say sorry"
     },
     {
-     "text": "फिर सब रेल से घर गए।",
+     "text": "नानी खुश थी।",
      "words": [
-      "फिर",
-      "सब",
-      "रेल",
-      "से",
-      "घर",
-      "गए"
+      "नानी",
+      "खुश",
+      "थी"
      ],
-     "animation": "All of them ride away on the train"
+     "animation": "Nani smiles"
+    },
+    {
+     "text": "“आ, चूहा भाई! एक पूरी और खा!”",
+     "words": [
+      "आ",
+      "चूहा",
+      "भाई",
+      "एक",
+      "पूरी",
+      "और",
+      "खा"
+     ],
+     "animation": "She holds out another puri"
     }
    ],
-   "roman": "paapaa ne jalebee lee. bakre ne bhee jalebee khaaee. phir sab rel se ghar gaye.",
-   "english": "Papa bought jalebi. The goat ate jalebi too. Then everyone went home by train."
+   "roman": "choohaa phool par giraa. bhool huee, naanee! naanee khush thee. aa, choohaa bhaaee! ek pooree aur khaa!",
+   "english": "The mouse fell onto a flower. My mistake, Grandma! Grandma was happy. Come, brother mouse! Have one more puri!"
   }
  ],
- "parentQuestion": "Who took the bananas? What would you buy at the fair?",
- "wordCount": 68
+ "parentQuestion": "How did the mouse fly? Why did he come down?",
+ "wordCount": 66
 }

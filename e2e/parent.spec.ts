@@ -30,7 +30,7 @@ test('opens any day, and can switch the microphone off', async ({ page }) => {
   await startWith(page);
   await openParentArea(page);
   await page.getByRole('checkbox', { name: 'Listen to her reading' }).uncheck();
-  await page.getByRole('button', { name: 'Open day 9' }).click();
+  await page.getByRole('button', { name: 'Open day 10' }).click();
   await expect(byHand(page)).toBeVisible();
   await expect(withMicrophone(page)).toHaveCount(0);
 });

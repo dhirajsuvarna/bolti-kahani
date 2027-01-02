@@ -1,0 +1,107 @@
+{
+ "english": "Kannada",
+ "script": "Kannada",
+ "confirmed": false,
+ "letters": "ಅಆಇಈಉಊಋಎಏಐಒಓಔಕಖಗಘಙಚಛಜಝಞಟಠಡಢಣತಥದಧನಪಫಬಭಮಯರಲಳವಶಷಸಹ",
+ "stages": [
+  {
+   "stage": 1,
+   "adds": [
+    [
+     "ಾ"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "stage": 2,
+   "adds": [
+    [
+     "ಿ"
+    ],
+    [
+     "ೀ"
+    ],
+    []
+   ]
+  },
+  {
+   "stage": 3,
+   "adds": [
+    [
+     "ು"
+    ],
+    [
+     "ೂ"
+    ],
+    []
+   ]
+  },
+  {
+   "stage": 4,
+   "adds": [
+    [
+     "ೃ"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "stage": 5,
+   "adds": [
+    [
+     "ೆ"
+    ],
+    [
+     "ೇ"
+    ],
+    [
+     "ೈ"
+    ]
+   ]
+  },
+  {
+   "stage": 6,
+   "adds": [
+    [
+     "ೊ"
+    ],
+    [
+     "ೋ"
+    ],
+    [
+     "ೌ"
+    ]
+   ]
+  },
+  {
+   "stage": 7,
+   "adds": [
+    [
+     "ಂ"
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "stage": 8,
+   "joined": "doubled",
+   "adds": [
+    [
+     "್"
+    ],
+    [],
+    []
+   ]
+  }
+ ],
+ "leftOut": {
+  "ಃ": "rare in everyday words",
+  "಼": "only in borrowed words",
+  "ಁ": "not used in modern Kannada",
+  "ಌಱ": "no longer used"
+ }
+}

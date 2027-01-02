@@ -1,0 +1,211 @@
+{
+ "day": 1,
+ "title": "साबण पळाला!",
+ "titleEnglish": "The soap ran away!",
+ "color": "#ffb3c7",
+ "pictureWords": [
+  {
+   "word": "साबण",
+   "picture": "a red bar of soap"
+  },
+  {
+   "word": "ससा",
+   "picture": "a rabbit"
+  },
+  {
+   "word": "गाळ",
+   "picture": "soft brown mud"
+  },
+  {
+   "word": "उमा",
+   "picture": "Uma"
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "picture": "Uma beside a shallow tub, already full of water, holding a red bar of soap",
+   "sentences": [
+    {
+     "text": "हा उमाचा साबण.",
+     "animation": "Uma holds up the soap",
+     "words": [
+      "हा",
+      "उमाचा",
+      "साबण"
+     ]
+    },
+    {
+     "text": "लाल लाल साबण!",
+     "animation": "The soap shines",
+     "words": [
+      "लाल",
+      "लाल",
+      "साबण"
+     ]
+    }
+   ],
+   "roman": "haa umaachaa saaban. laal laal saaban!",
+   "english": "This is Uma's soap. Red, red soap!"
+  },
+  {
+   "scene": 2,
+   "picture": "A puddle of soft mud beside the path",
+   "sentences": [
+    {
+     "text": "एक ससा आला.",
+     "animation": "The rabbit hops in",
+     "words": [
+      "एक",
+      "ससा",
+      "आला"
+     ]
+    },
+    {
+     "text": "ससा गाळात पडला!",
+     "animation": "He lands in a soft puddle of mud and laughs",
+     "words": [
+      "ससा",
+      "गाळात",
+      "पडला"
+     ]
+    }
+   ],
+   "roman": "ek sasaa aalaa. sasaa gaalaat padlaa!",
+   "english": "A rabbit came. The rabbit fell in the mud!"
+  },
+  {
+   "scene": 3,
+   "picture": "Uma gives him the soap",
+   "sentences": [
+    {
+     "text": "“साबण लाव, सशा!”",
+     "animation": "Uma holds out the soap",
+     "words": [
+      "साबण",
+      "लाव",
+      "सशा"
+     ]
+    },
+    {
+     "text": "साबण सटकला!",
+     "animation": "It shoots out of his hands",
+     "words": [
+      "साबण",
+      "सटकला"
+     ]
+    }
+   ],
+   "roman": "saaban laav, sashaa! saaban satkalaa!",
+   "english": "Put on some soap, rabbit! The soap slipped!"
+  },
+  {
+   "scene": 4,
+   "picture": "The garden path, the soap sliding ahead",
+   "sentences": [
+    {
+     "text": "साबण पळाला!",
+     "animation": "The soap slides away in zigzags",
+     "words": [
+      "साबण",
+      "पळाला"
+     ]
+    },
+    {
+     "text": "ससा पण पळाला.",
+     "animation": "The rabbit runs after it",
+     "words": [
+      "ससा",
+      "पण",
+      "पळाला"
+     ]
+    },
+    {
+     "text": "“पकड, सशा, पकड!”",
+     "animation": "Uma calls and waves",
+     "words": [
+      "पकड",
+      "सशा",
+      "पकड"
+     ]
+    }
+   ],
+   "roman": "saaban palaalaa! sasaa pan palaalaa. pakad, sashaa, pakad!",
+   "english": "The soap ran away! The rabbit ran too. Catch it, rabbit, catch it!"
+  },
+  {
+   "scene": 5,
+   "picture": "The path back to the tub",
+   "sentences": [
+    {
+     "text": "ससा साबणावर घसरला.",
+     "animation": "He steps on the soap and slides",
+     "words": [
+      "ससा",
+      "साबणावर",
+      "घसरला"
+     ]
+    },
+    {
+     "text": "धपाक!",
+     "animation": "Water flies up",
+     "words": [
+      "धपाक"
+     ]
+    },
+    {
+     "text": "ससा टबात पडला!",
+     "animation": "He sits up in the shallow tub, unhurt and smiling",
+     "words": [
+      "ससा",
+      "टबात",
+      "पडला"
+     ]
+    }
+   ],
+   "roman": "sasaa saabanaavar ghasarlaa. dhapaak! sasaa tabaat padlaa!",
+   "english": "The rabbit slipped on the soap. Splash! The rabbit fell into the tub!"
+  },
+  {
+   "scene": 6,
+   "picture": "The tub full of foam",
+   "sentences": [
+    {
+     "text": "आता ससा साफ झाला!",
+     "animation": "He comes up white, with foam on his ears",
+     "words": [
+      "आता",
+      "ससा",
+      "साफ",
+      "झाला"
+     ]
+    },
+    {
+     "text": "ससा नाचला.",
+     "animation": "He dances in the foam",
+     "words": [
+      "ससा",
+      "नाचला"
+     ]
+    },
+    {
+     "text": "“वा! वा!”",
+     "animation": "Uma claps",
+     "words": [
+      "वा",
+      "वा"
+     ]
+    }
+   ],
+   "roman": "aataa sasaa saaf jhaalaa! sasaa naachlaa. vaa! vaa!",
+   "english": "Now the rabbit is clean! The rabbit danced. Hurray! Hurray!"
+  }
+ ],
+ "parentQuestion": "Why was it hard to catch the soap? How did the rabbit get clean?",
+ "doubts": [
+  "गाळ is silt; a family would say चिखल for mud, but that needs ि, which comes in stage 2. Is गाळात clear enough?"
+ ],
+ "checked": false,
+ "newSigns": "ा",
+ "wordCount": 40
+}

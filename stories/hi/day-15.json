@@ -1,290 +1,249 @@
 {
  "day": 15,
- "title": "उमा का जन्मदिन",
- "newSigns": "ः",
- "color": "#ffd45c",
- "cover": "art/scenes/hi/day-15-scene-5.svg",
+ "title": "मैले पैर",
+ "newSigns": "े and ै together",
+ "color": "#e6c9a8",
+ "cover": "art/scenes/hi/day-15-scene-2.svg",
  "pictureWords": [
   {
-   "word": "चिट्ठी",
-   "icon": "art/icons/letter.svg"
+   "word": "पैर",
+   "icon": "art/icons/foot.svg"
   },
   {
-   "word": "पेड़",
-   "icon": "art/icons/tree.svg"
+   "word": "बैल",
+   "icon": "art/icons/bull.svg"
   },
   {
-   "word": "मित्र",
-   "icon": "art/icons/friends.svg"
+   "word": "मैना",
+   "icon": "art/icons/mynah.svg"
   },
   {
-   "word": "छः",
-   "icon": "art/icons/six.svg"
+   "word": "केला",
+   "icon": "art/icons/banana.svg"
   }
  ],
+ "checked": false,
  "scenes": [
   {
    "scene": 1,
    "art": "art/scenes/hi/day-15-scene-1.svg",
-   "artKey": "o1",
    "sentences": [
     {
-     "text": "आज उमा का जन्मदिन था।",
+     "text": "सवेरे खूब बारिश हुई थी।",
      "words": [
-      "आज",
-      "उमा",
-      "का",
-      "जन्मदिन",
-      "था"
+      "सवेरे",
+      "खूब",
+      "बारिश",
+      "हुई",
+      "थी"
      ],
-     "animation": "Confetti falls once over Uma's bed"
+     "animation": "The last raindrops slide down the window"
     },
     {
-     "text": "वह प्रातः छः बजे ही उठ गई।",
+     "text": "नानी ने सारा घर साफ किया।",
      "words": [
-      "वह",
-      "प्रातः",
-      "छः",
-      "बजे",
-      "ही",
-      "उठ",
-      "गई"
+      "नानी",
+      "ने",
+      "सारा",
+      "घर",
+      "साफ",
+      "किया"
      ],
-     "animation": "The clock shows six and Uma sits up"
-    },
-    {
-     "text": "उसने खिड़की से बाहर देखा।",
-     "words": [
-      "उसने",
-      "खिड़की",
-      "से",
-      "बाहर",
-      "देखा"
-     ],
-     "animation": "She looks out of the window"
+     "animation": "Nani sweeps; the floor sparkles"
     }
    ],
-   "roman": "aaj umaa kaa janmdin thaa. vah praatah chhah baje hee uth gaee. usne khirkee se baahar dekhaa.",
-   "english": "Today was Uma's birthday. She woke up at six in the morning. She looked out of the window."
+   "roman": "savere khoob baarish huee thee. naanee ne saaraa ghar saaf kiyaa.",
+   "english": "It had rained a lot in the morning. Grandma cleaned the whole house."
   },
   {
    "scene": 2,
    "art": "art/scenes/hi/day-15-scene-2.svg",
-   "artKey": "o2",
    "sentences": [
     {
-     "text": "बाहर कोई नहीं था।",
+     "text": "अरे! घर फिर मैला कैसे हुआ?",
      "words": [
-      "बाहर",
-      "कोई",
-      "नहीं",
-      "था"
+      "अरे",
+      "घर",
+      "फिर",
+      "मैला",
+      "कैसे",
+      "हुआ"
      ],
-     "animation": "The empty garden is shown"
+     "animation": "Muddy footprints appear one by one"
     },
     {
-     "text": "“क्या सब मेरा जन्मदिन भूल गए?”",
+     "text": "“ये मैले निशान किसने बनाए?” नानी ने पूछा।",
      "words": [
-      "क्या",
-      "सब",
-      "मेरा",
-      "जन्मदिन",
-      "भूल",
-      "गए"
+      "ये",
+      "मैले",
+      "निशान",
+      "किसने",
+      "बनाए",
+      "नानी",
+      "ने",
+      "पूछा"
      ],
-     "animation": "Question marks float over Uma's head"
-    },
-    {
-     "text": "उमा दुःखी होकर पेड़ के नीचे बैठ गई।",
-     "words": [
-      "उमा",
-      "दुःखी",
-      "होकर",
-      "पेड़",
-      "के",
-      "नीचे",
-      "बैठ",
-      "गई"
-     ],
-     "animation": "She sits down under the tree and a leaf falls"
+     "animation": "Nani puts her hands on her hips; Uma picks up a magnifying glass"
     }
    ],
-   "roman": "baahar koee naheen thaa. kyaa sab meraa janmdin bhool gaye? umaa duhkhee hokar per ke neeche baith gaee.",
-   "english": "There was nobody outside. Has everyone forgotten my birthday? Uma felt sad and sat under a tree."
+   "roman": "are! ghar phir mailaa kaise huaa? ye maile nishaan kisne banaae? naanee ne poochhaa.",
+   "english": "Oh! How did the house get dirty again? Who made these dirty marks? asked Grandma."
   },
   {
    "scene": 3,
    "art": "art/scenes/hi/day-15-scene-3.svg",
-   "artKey": "o3",
    "sentences": [
     {
-     "text": "तभी कौआ एक चिट्ठी लेकर आया।",
+     "text": "उमा ने मृग के पैर देखे।",
      "words": [
-      "तभी",
-      "कौआ",
-      "एक",
-      "चिट्ठी",
-      "लेकर",
-      "आया"
+      "उमा",
+      "ने",
+      "मृग",
+      "के",
+      "पैर",
+      "देखे"
      ],
-     "animation": "The crow flies in with a letter"
+     "animation": "The deer lifts one foot, then the other"
     },
     {
-     "text": "चिट्ठी में लिखा था, “जल्दी जंगल में आओ! हम तुम्हारी राह देख रहे हैं।”",
+     "text": "वे साफ थे।",
      "words": [
-      "चिट्ठी",
-      "में",
-      "लिखा",
-      "था",
-      "जल्दी",
-      "जंगल",
-      "में",
-      "आओ",
-      "हम",
-      "तुम्हारी",
-      "राह",
-      "देख",
-      "रहे",
-      "हैं"
+      "वे",
+      "साफ",
+      "थे"
      ],
-     "animation": "The letter opens and Uma reads it"
+     "animation": "His hooves sparkle"
     }
    ],
-   "roman": "tabhee kauaa ek chitthee lekar aayaa. chitthee mein likhaa thaa, jaldee jangal mein aao! ham tumhaaree raah dekh rahe hain.",
-   "english": "Just then the crow brought a letter. The letter said, Come to the forest quickly! We are waiting for you."
+   "roman": "umaa ne mrig ke pair dekhe. ve saaf the.",
+   "english": "Uma looked at the deer's feet. They were clean."
   },
   {
    "scene": 4,
    "art": "art/scenes/hi/day-15-scene-4.svg",
-   "artKey": "o4",
    "sentences": [
     {
-     "text": "उमा दौड़ती हुई जंगल पहुँची।",
+     "text": "फिर उमा ने बैल के पैर देखे।",
      "words": [
+      "फिर",
       "उमा",
-      "दौड़ती",
-      "हुई",
-      "जंगल",
-      "पहुँची"
-     ],
-     "animation": "Uma runs into the forest"
-    },
-    {
-     "text": "वहाँ कोई नहीं दिखा।",
-     "words": [
-      "वहाँ",
-      "कोई",
-      "नहीं",
-      "दिखा"
-     ],
-     "animation": "She looks around and nobody is there"
-    },
-    {
-     "text": "अचानक झाड़ियों के पीछे से आवाज आई, “एक, दो, तीन!”",
-     "words": [
-      "अचानक",
-      "झाड़ियों",
+      "ने",
+      "बैल",
       "के",
-      "पीछे",
-      "से",
-      "आवाज",
-      "आई",
-      "एक",
-      "दो",
-      "तीन"
+      "पैर",
+      "देखे"
      ],
-     "animation": "The bushes shake at एक, दो, तीन"
+     "animation": "The bull sits down and shows his feet"
+    },
+    {
+     "text": "वे भी साफ थे।",
+     "words": [
+      "वे",
+      "भी",
+      "साफ",
+      "थे"
+     ],
+     "animation": "His hooves sparkle too"
+    },
+    {
+     "text": "“तब ये पैर किसके थे?” उमा ने पूछा।",
+     "words": [
+      "तब",
+      "ये",
+      "पैर",
+      "किसके",
+      "थे",
+      "उमा",
+      "ने",
+      "पूछा"
+     ],
+     "animation": "Uma scratches her head"
     }
    ],
-   "roman": "umaa daurtee huee jangal pahunchee. vahaan koee naheen dikhaa. achaanak jhaariyon ke peechhe se aavaaz aaee, ek, do, teen!",
-   "english": "Uma ran to the forest. She could see nobody there. Suddenly a voice came from behind the bushes, One, two, three!"
+   "roman": "phir umaa ne bail ke pair dekhe. ve bhee saaf the. tab ye pair kiske the? umaa ne poochhaa.",
+   "english": "Then Uma looked at the bull's feet. They were clean too. Then whose feet were these? asked Uma."
   },
   {
    "scene": 5,
    "art": "art/scenes/hi/day-15-scene-5.svg",
-   "artKey": "o5",
    "sentences": [
     {
-     "text": "“जन्मदिन मुबारक हो, उमा!”",
+     "text": "मैना ने कहा, “उमा, अपने पैर देख!”",
      "words": [
-      "जन्मदिन",
-      "मुबारक",
-      "हो",
-      "उमा"
+      "मैना",
+      "ने",
+      "कहा",
+      "उमा",
+      "अपने",
+      "पैर",
+      "देख"
      ],
-     "animation": "Friends pop up and confetti bursts"
+     "animation": "The mynah flies down and points with a wing"
     },
     {
-     "text": "सब मित्र बाहर निकल आए।",
+     "text": "अरे! उमा के पैर ही मैले थे!",
      "words": [
-      "सब",
-      "मित्र",
-      "बाहर",
-      "निकल",
-      "आए"
+      "अरे",
+      "उमा",
+      "के",
+      "पैर",
+      "ही",
+      "मैले",
+      "थे"
      ],
-     "animation": "They all come out from the bushes"
-    },
-    {
-     "text": "बाघ ने गाना गाया, गधा नाचा और हाथी ने पानी उड़ाया।",
-     "words": [
-      "बाघ",
-      "ने",
-      "गाना",
-      "गाया",
-      "गधा",
-      "नाचा",
-      "और",
-      "हाथी",
-      "ने",
-      "पानी",
-      "उड़ाया"
-     ],
-     "animation": "The tiger sings, the donkey dances and the elephant sprays water"
+     "animation": "Uma looks down; her own feet are covered in mud"
     }
    ],
-   "roman": "janmdin mubaarak ho, umaa! sab mitra baahar nikal aaye. baagh ne gaanaa gaayaa, gadhaa naachaa aur haathee ne paanee uraayaa.",
-   "english": "Happy birthday, Uma! All the friends came out. The tiger sang, the donkey danced and the elephant sprayed water."
+   "roman": "mainaa ne kahaa, umaa, apne pair dekh! are! umaa ke pair hee maile the!",
+   "english": "The mynah said, Uma, look at your own feet! Oh! It was Uma's feet that were dirty!"
   },
   {
    "scene": 6,
    "art": "art/scenes/hi/day-15-scene-6.svg",
-   "artKey": "o6",
    "sentences": [
     {
-     "text": "उमा ने सबको केक खिलाया।",
+     "text": "“भूल हुई, नानी!”",
+     "words": [
+      "भूल",
+      "हुई",
+      "नानी"
+     ],
+     "animation": "Uma holds her ears and smiles"
+    },
+    {
+     "text": "उमा ने पैर साफ किए। फिर घर भी साफ किया।",
      "words": [
       "उमा",
       "ने",
-      "सबको",
-      "केक",
-      "खिलाया"
+      "पैर",
+      "साफ",
+      "किए",
+      "फिर",
+      "घर",
+      "भी",
+      "साफ",
+      "किया"
      ],
-     "animation": "Uma gives everyone a slice of cake"
+     "animation": "Uma wipes her feet and then the floor; it sparkles"
     },
     {
-     "text": "उसने हँसकर कहा, “तुम सब मेरे सबसे अच्छे मित्र हो। बहुत-बहुत धन्यवाद!”",
+     "text": "नानी ने उसे एक मीठा केला दिया।",
      "words": [
-      "उसने",
-      "हँसकर",
-      "कहा",
-      "तुम",
-      "सब",
-      "मेरे",
-      "सबसे",
-      "अच्छे",
-      "मित्र",
-      "हो",
-      "बहुत-बहुत",
-      "धन्यवाद"
+      "नानी",
+      "ने",
+      "उसे",
+      "एक",
+      "मीठा",
+      "केला",
+      "दिया"
      ],
-     "animation": "She hugs her friends and they all wave to the child reading"
+     "animation": "Nani gives her a banana; hearts float up"
     }
    ],
-   "roman": "umaa ne sabko kek khilaayaa. usne hanskar kahaa, tum sab mere sabse achchhe mitra ho. bahut-bahut dhanyavaad!",
-   "english": "Uma fed everyone cake. She laughed and said, You are all my best friends. Thank you very, very much!"
+   "roman": "bhool huee, naanee! umaa ne pair saaf kie. phir ghar bhee saaf kiyaa. naanee ne use ek meethaa kelaa diyaa.",
+   "english": "My mistake, Grandma! Uma cleaned her feet. Then she cleaned the house too. Grandma gave her a sweet banana."
   }
  ],
- "parentQuestion": "Why was Uma sad in the morning? Which friends can you name?",
- "wordCount": 111
+ "parentQuestion": "Who made the muddy footprints? How did you guess?",
+ "wordCount": 87
 }

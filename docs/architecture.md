@@ -19,7 +19,7 @@ flowchart TD
     ui["Screens<br/>what she sees"]
     service_tinyAsr["TinyASR, on this device"]:::speech
     service_browserService["Built into the browser"]:::speech
-    storyFiles["Story files<br/>Hindi, Kannada"]
+    storyFiles["Story files<br/>Hindi, Kannada, mr"]
     art["Drawings<br/>characters and scenes"]
     storage[("Browser storage")]
   end

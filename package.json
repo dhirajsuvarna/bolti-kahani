@@ -14,7 +14,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "types": "tsc --noEmit",
-    "letters": "node tools/check-letters.mjs",
+    "stories": "node tools/check-stories.mjs",
     "content": "node tools/check-content.mjs",
     "test": "vitest run",
     "e2e": "playwright test",

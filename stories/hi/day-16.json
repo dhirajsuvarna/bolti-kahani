@@ -1,0 +1,235 @@
+{
+ "day": 16,
+ "title": "गोल रोटी",
+ "newSigns": "ो",
+ "color": "#f9c784",
+ "cover": "art/scenes/hi/day-16-scene-2.svg",
+ "pictureWords": [
+  {
+   "word": "रोटी",
+   "icon": "art/icons/roti.svg"
+  },
+  {
+   "word": "तोता",
+   "icon": "art/icons/parrot.svg"
+  },
+  {
+   "word": "मोर",
+   "icon": "art/icons/peacock.svg"
+  },
+  {
+   "word": "ढोल",
+   "icon": "art/icons/drum.svg"
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "art": "art/scenes/hi/day-16-scene-1.svg",
+   "artKey": "k1",
+   "sentences": [
+    {
+     "text": "दोपहर हो गई थी।",
+     "words": [
+      "दोपहर",
+      "हो",
+      "गई",
+      "थी"
+     ],
+     "animation": "The clock hands move to afternoon"
+    },
+    {
+     "text": "नानी ने एक रोटी बनाई।",
+     "words": [
+      "नानी",
+      "ने",
+      "एक",
+      "रोटी",
+      "बनाई"
+     ],
+     "animation": "Nani pats and rolls the dough"
+    },
+    {
+     "text": "रोटी मोटी और गोल थी।",
+     "words": [
+      "रोटी",
+      "मोटी",
+      "और",
+      "गोल",
+      "थी"
+     ],
+     "animation": "The round roti puffs up on the table"
+    }
+   ],
+   "roman": "dopahar ho gaee thee. naanee ne ek rotee banaaee. rotee motee aur gol thee.",
+   "english": "It was afternoon. Grandma made a roti. The roti was fat and round."
+  },
+  {
+   "scene": 2,
+   "art": "art/scenes/hi/day-16-scene-2.svg",
+   "artKey": "k2",
+   "sentences": [
+    {
+     "text": "रोटी गोल गोल घूमी और घर से बाहर भाग गई!",
+     "words": [
+      "रोटी",
+      "गोल",
+      "गोल",
+      "घूमी",
+      "और",
+      "घर",
+      "से",
+      "बाहर",
+      "भाग",
+      "गई"
+     ],
+     "animation": "The roti spins, grows legs and rolls out of the door"
+    }
+   ],
+   "roman": "rotee gol gol ghoomee aur ghar se baahar bhaag gaee!",
+   "english": "The roti rolled round and round and ran out of the house!"
+  },
+  {
+   "scene": 3,
+   "art": "art/scenes/hi/day-16-scene-3.svg",
+   "artKey": "k3",
+   "sentences": [
+    {
+     "text": "तोता बोला, “रुको, रोटी, रुको!”",
+     "words": [
+      "तोता",
+      "बोला",
+      "रुको",
+      "रोटी",
+      "रुको"
+     ],
+     "animation": "The parrot flies alongside and calls"
+    },
+    {
+     "text": "पर रोटी न रुकी।",
+     "words": [
+      "पर",
+      "रोटी",
+      "न",
+      "रुकी"
+     ],
+     "animation": "The roti laughs and keeps running"
+    }
+   ],
+   "roman": "totaa bolaa, ruko, rotee, ruko! par rotee na rukee.",
+   "english": "The parrot said, Stop, roti, stop! But the roti did not stop."
+  },
+  {
+   "scene": 4,
+   "art": "art/scenes/hi/day-16-scene-4.svg",
+   "artKey": "k4",
+   "sentences": [
+    {
+     "text": "मोर भी पीछे भागा।",
+     "words": [
+      "मोर",
+      "भी",
+      "पीछे",
+      "भागा"
+     ],
+     "animation": "The peacock joins the chase"
+    },
+    {
+     "text": "फिर गधा भी पीछे भागा।",
+     "words": [
+      "फिर",
+      "गधा",
+      "भी",
+      "पीछे",
+      "भागा"
+     ],
+     "animation": "The donkey joins the chase"
+    },
+    {
+     "text": "“रोको! रोटी को रोको!”",
+     "words": [
+      "रोको",
+      "रोटी",
+      "को",
+      "रोको"
+     ],
+     "animation": "Everyone calls out with raised arms"
+    }
+   ],
+   "roman": "mor bhee peechhe bhaagaa. phir gadhaa bhee peechhe bhaagaa. roko! rotee ko roko!",
+   "english": "The peacock ran after it too. Then the donkey ran after it too. Stop it! Stop the roti!"
+  },
+  {
+   "scene": 5,
+   "art": "art/scenes/hi/day-16-scene-5.svg",
+   "artKey": "k5",
+   "sentences": [
+    {
+     "text": "रोटी उमा के पैर से टकराई और रुक गई।",
+     "words": [
+      "रोटी",
+      "उमा",
+      "के",
+      "पैर",
+      "से",
+      "टकराई",
+      "और",
+      "रुक",
+      "गई"
+     ],
+     "animation": "The roti bumps into Uma's foot, wobbles and stops"
+    },
+    {
+     "text": "उमा ने रोटी उठा ली।",
+     "words": [
+      "उमा",
+      "ने",
+      "रोटी",
+      "उठा",
+      "ली"
+     ],
+     "animation": "Uma picks it up"
+    }
+   ],
+   "roman": "rotee umaa ke pair se takraaee aur ruk gaee. umaa ne rotee uthaa lee.",
+   "english": "The roti bumped into Uma's foot and stopped. Uma picked up the roti."
+  },
+  {
+   "scene": 6,
+   "art": "art/scenes/hi/day-16-scene-6.svg",
+   "artKey": "k6",
+   "sentences": [
+    {
+     "text": "उमा ने रोटी सबको दी।",
+     "words": [
+      "उमा",
+      "ने",
+      "रोटी",
+      "सबको",
+      "दी"
+     ],
+     "animation": "Uma hands a piece to each friend"
+    },
+    {
+     "text": "नानी बोली, “सब बैठो! लो, दो रोटी और लो!”",
+     "words": [
+      "नानी",
+      "बोली",
+      "सब",
+      "बैठो",
+      "लो",
+      "दो",
+      "रोटी",
+      "और",
+      "लो"
+     ],
+     "animation": "Everyone sits and Nani holds out two more rotis"
+    }
+   ],
+   "roman": "umaa ne rotee sabko dee. naanee bolee, sab baitho! lo, do rotee aur lo!",
+   "english": "Uma gave roti to everyone. Grandma said, Sit down, everyone! Here, have two more rotis!"
+  }
+ ],
+ "parentQuestion": "Who ran after the roti, and who stopped it?",
+ "wordCount": 74
+}

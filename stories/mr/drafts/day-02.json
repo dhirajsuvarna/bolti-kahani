@@ -1,0 +1,220 @@
+{
+ "day": 2,
+ "title": "डबा हलला!",
+ "titleEnglish": "The tin moved!",
+ "color": "#ffd45c",
+ "pictureWords": [
+  {
+   "word": "डबा",
+   "picture": "a big red tin with a lid"
+  },
+  {
+   "word": "वाघ",
+   "picture": "a tiger"
+  },
+  {
+   "word": "कावळा",
+   "picture": "a crow"
+  },
+  {
+   "word": "भात",
+   "picture": "a bowl of rice"
+  }
+ ],
+ "scenes": [
+  {
+   "scene": 1,
+   "picture": "Uma's kitchen, a big red tin on the floor",
+   "sentences": [
+    {
+     "text": "हा भाताचा डबा.",
+     "animation": "The red tin stands in the middle, its lid loose",
+     "words": [
+      "हा",
+      "भाताचा",
+      "डबा"
+     ]
+    },
+    {
+     "text": "खट खट खट!",
+     "animation": "It rattles by itself",
+     "words": [
+      "खट",
+      "खट",
+      "खट"
+     ]
+    }
+   ],
+   "roman": "haa bhaataachaa dabaa. khat khat khat!",
+   "english": "This is the rice tin. Clatter, clatter, clatter!"
+  },
+  {
+   "scene": 2,
+   "picture": "Uma leaning towards the tin",
+   "sentences": [
+    {
+     "text": "“हा आवाज कशाचा?”",
+     "animation": "Uma puts a hand to her ear",
+     "words": [
+      "हा",
+      "आवाज",
+      "कशाचा"
+     ]
+    },
+    {
+     "text": "डबा हलला!",
+     "animation": "The tin hops",
+     "words": [
+      "डबा",
+      "हलला"
+     ]
+    }
+   ],
+   "roman": "haa aavaaj kashaachaa? dabaa halalaa!",
+   "english": "What is this noise? The tin moved!"
+  },
+  {
+   "scene": 3,
+   "picture": "A tiger at the door",
+   "sentences": [
+    {
+     "text": "एक वाघ आला.",
+     "animation": "The tiger walks in",
+     "words": [
+      "एक",
+      "वाघ",
+      "आला"
+     ]
+    },
+    {
+     "text": "“डबा का हलला?”",
+     "animation": "He sniffs the tin and it rattles",
+     "words": [
+      "डबा",
+      "का",
+      "हलला"
+     ]
+    },
+    {
+     "text": "वाघ घाबरला!",
+     "animation": "He jumps behind Uma",
+     "words": [
+      "वाघ",
+      "घाबरला"
+     ]
+    }
+   ],
+   "roman": "ek vaagh aalaa. dabaa kaa halalaa? vaagh ghaabarlaa!",
+   "english": "A tiger came. Why did the tin move? The tiger was scared!"
+  },
+  {
+   "scene": 4,
+   "picture": "A rabbit beside the tiger",
+   "sentences": [
+    {
+     "text": "एक ससा आला.",
+     "animation": "The rabbit hops in",
+     "words": [
+      "एक",
+      "ससा",
+      "आला"
+     ]
+    },
+    {
+     "text": "ससा पण घाबरला.",
+     "animation": "The tin rattles and he hides behind the tiger",
+     "words": [
+      "ससा",
+      "पण",
+      "घाबरला"
+     ]
+    },
+    {
+     "text": "“पळ, उमा, पळ!”",
+     "animation": "Both wave their arms at Uma",
+     "words": [
+      "पळ",
+      "उमा",
+      "पळ"
+     ]
+    }
+   ],
+   "roman": "ek sasaa aalaa. sasaa pan ghaabarlaa. pal, umaa, pal!",
+   "english": "A rabbit came. The rabbit was scared too. Run, Uma, run!"
+  },
+  {
+   "scene": 5,
+   "picture": "Uma with her hand on the lid",
+   "sentences": [
+    {
+     "text": "“बघ, वाघा, बघ!”",
+     "animation": "Uma laughs and points at the lid",
+     "words": [
+      "बघ",
+      "वाघा",
+      "बघ"
+     ]
+    },
+    {
+     "text": "डबा उघडला.",
+     "animation": "The lid pops off",
+     "words": [
+      "डबा",
+      "उघडला"
+     ]
+    },
+    {
+     "text": "आत कावळा!",
+     "animation": "A crow looks out with rice on his beak",
+     "words": [
+      "आत",
+      "कावळा"
+     ]
+    }
+   ],
+   "roman": "bagh, vaaghaa, bagh! dabaa ughadlaa. aat kaavlaa!",
+   "english": "Look, tiger, look! The tin opened. A crow inside!"
+  },
+  {
+   "scene": 6,
+   "picture": "Everyone round a bowl of rice",
+   "sentences": [
+    {
+     "text": "कावळा हसला.",
+     "animation": "The crow flaps and laughs",
+     "words": [
+      "कावळा",
+      "हसला"
+     ]
+    },
+    {
+     "text": "“भात छान!”",
+     "animation": "He holds up a grain of rice",
+     "words": [
+      "भात",
+      "छान"
+     ]
+    },
+    {
+     "text": "“चला, आपण भात खाऊ!”",
+     "animation": "Everyone sits down to eat",
+     "words": [
+      "चला",
+      "आपण",
+      "भात",
+      "खाऊ"
+     ]
+    }
+   ],
+   "roman": "kaavlaa haslaa. bhaat chhaan! chalaa, aapan bhaat khaaoo!",
+   "english": "The crow laughed. The rice is lovely! Come, let us eat rice!"
+  }
+ ],
+ "parentQuestion": "Who was inside the tin? What was he doing there?",
+ "doubts": [
+  "A crow that eats rice can remind adults of funeral offerings. Does that matter in a children's story?"
+ ],
+ "checked": false,
+ "newSigns": "practice",
+ "wordCount": 43
+}

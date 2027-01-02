@@ -1,0 +1,238 @@
+{
+ "day": 21,
+ "title": "साँप या पूँछ?",
+ "newSigns": "ं and ँ together",
+ "color": "#b6dfc0",
+ "cover": "art/scenes/hi/day-21-scene-2.svg",
+ "pictureWords": [
+  {
+   "word": "साँप",
+   "icon": "art/icons/snake.svg"
+  },
+  {
+   "word": "पूँछ",
+   "icon": "art/icons/tail.svg"
+  },
+  {
+   "word": "बंदर",
+   "icon": "art/icons/monkey.svg"
+  },
+  {
+   "word": "बाघ",
+   "icon": "art/icons/tiger.svg"
+  }
+ ],
+ "checked": false,
+ "scenes": [
+  {
+   "scene": 1,
+   "art": "art/scenes/hi/day-21-scene-1.svg",
+   "sentences": [
+    {
+     "text": "उमा और अमृता जंगल में घूम रही थीं।",
+     "words": [
+      "उमा",
+      "और",
+      "अमृता",
+      "जंगल",
+      "में",
+      "घूम",
+      "रही",
+      "थीं"
+     ],
+     "animation": "The two girls walk in hand in hand"
+    },
+    {
+     "text": "वहाँ ठंडी छाँव थी।",
+     "words": [
+      "वहाँ",
+      "ठंडी",
+      "छाँव",
+      "थी"
+     ],
+     "animation": "Leaves sway and shadows move"
+    }
+   ],
+   "roman": "umaa aur amritaa jangal mein ghoom rahee theen. vahaan thandee chhaanv thee.",
+   "english": "Uma and Amrita were walking in the forest. There was cool shade there."
+  },
+  {
+   "scene": 2,
+   "art": "art/scenes/hi/day-21-scene-2.svg",
+   "sentences": [
+    {
+     "text": "घास में कुछ लंबा सा हिला।",
+     "words": [
+      "घास",
+      "में",
+      "कुछ",
+      "लंबा",
+      "सा",
+      "हिला"
+     ],
+     "animation": "A striped shape curls in the grass"
+    },
+    {
+     "text": "“साँप! साँप!” अमृता काँपने लगी।",
+     "words": [
+      "साँप",
+      "साँप",
+      "अमृता",
+      "काँपने",
+      "लगी"
+     ],
+     "animation": "Amrita trembles and holds on to Uma"
+    }
+   ],
+   "roman": "ghaas mein kuchh lambaa saa hilaa. saanp! saanp! amritaa kaanpne lagee.",
+   "english": "Something long moved in the grass. Snake! Snake! Amrita began to tremble."
+  },
+  {
+   "scene": 3,
+   "art": "art/scenes/hi/day-21-scene-3.svg",
+   "sentences": [
+    {
+     "text": "एक बंदर नीचे कूदा।",
+     "words": [
+      "एक",
+      "बंदर",
+      "नीचे",
+      "कूदा"
+     ],
+     "animation": "The monkey swings down and lands"
+    },
+    {
+     "text": "बंदर बोला, “मैं नहीं डरता! मैं साँप को खींच लूँगा!”",
+     "words": [
+      "बंदर",
+      "बोला",
+      "मैं",
+      "नहीं",
+      "डरता",
+      "मैं",
+      "साँप",
+      "को",
+      "खींच",
+      "लूँगा"
+     ],
+     "animation": "He puffs out his chest"
+    }
+   ],
+   "roman": "ek bandar neeche koodaa. bandar bolaa, main naheen dartaa! main saanp ko kheench loongaa!",
+   "english": "A monkey jumped down. The monkey said, I am not afraid! I will pull the snake out!"
+  },
+  {
+   "scene": 4,
+   "art": "art/scenes/hi/day-21-scene-4.svg",
+   "sentences": [
+    {
+     "text": "बंदर ने उसे जोर से खींचा।",
+     "words": [
+      "बंदर",
+      "ने",
+      "उसे",
+      "जोर",
+      "से",
+      "खींचा"
+     ],
+     "animation": "He pulls, slips and pulls again"
+    },
+    {
+     "text": "“ऊई! यह कौन है?” घास में से आवाज आई।",
+     "words": [
+      "ऊई",
+      "यह",
+      "कौन",
+      "है",
+      "घास",
+      "में",
+      "से",
+      "आवाज",
+      "आई"
+     ],
+     "animation": "The grass shakes; the monkey freezes"
+    }
+   ],
+   "roman": "bandar ne use zor se kheenchaa. ooee! yah kaun hai? ghaas mein se aavaaz aaee.",
+   "english": "The monkey pulled it hard. Ouch! Who is that? came a voice from the grass."
+  },
+  {
+   "scene": 5,
+   "art": "art/scenes/hi/day-21-scene-5.svg",
+   "sentences": [
+    {
+     "text": "वह साँप नहीं था। वह तो बाघ की पूँछ थी!",
+     "words": [
+      "वह",
+      "साँप",
+      "नहीं",
+      "था",
+      "वह",
+      "तो",
+      "बाघ",
+      "की",
+      "पूँछ",
+      "थी"
+     ],
+     "animation": "The tiger stands up, holding his tail"
+    },
+    {
+     "text": "बंदर का मुँह खुला रह गया।",
+     "words": [
+      "बंदर",
+      "का",
+      "मुँह",
+      "खुला",
+      "रह",
+      "गया"
+     ],
+     "animation": "The monkey's mouth drops open and his knees knock"
+    }
+   ],
+   "roman": "vah saanp naheen thaa. vah to baagh kee poonchh thee! bandar kaa munh khulaa rah gayaa.",
+   "english": "It was not a snake. It was the tiger's tail! The monkey's mouth fell open."
+  },
+  {
+   "scene": 6,
+   "art": "art/scenes/hi/day-21-scene-6.svg",
+   "sentences": [
+    {
+     "text": "बाघ हँसकर बोला, “मैं तो सो रहा था। अब चलो, कुछ खेलते हैं!”",
+     "words": [
+      "बाघ",
+      "हँसकर",
+      "बोला",
+      "मैं",
+      "तो",
+      "सो",
+      "रहा",
+      "था",
+      "अब",
+      "चलो",
+      "कुछ",
+      "खेलते",
+      "हैं"
+     ],
+     "animation": "The tiger laughs and stretches"
+    },
+    {
+     "text": "सब शाम तक आँख मिचौनी खेलते रहे।",
+     "words": [
+      "सब",
+      "शाम",
+      "तक",
+      "आँख",
+      "मिचौनी",
+      "खेलते",
+      "रहे"
+     ],
+     "animation": "They hide and peek behind trees while the sun goes down"
+    }
+   ],
+   "roman": "baagh hanskar bolaa, main to so rahaa thaa. ab chalo, kuchh khelte hain! sab shaam tak aankh michaunee khelte rahe.",
+   "english": "The tiger laughed and said, I was just sleeping. Now come, let's play something! They all played hide and seek until evening."
+  }
+ ],
+ "parentQuestion": "What was the snake really? Was the tiger angry?",
+ "wordCount": 88
+}

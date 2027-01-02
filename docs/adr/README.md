@@ -18,3 +18,4 @@ Write one when a choice is hard to undo, would puzzle a newcomer, and had real a
 | [0010](0010-tinyasr-by-default.md) | TinyASR, on the device, is the default speech service |
 | [0011](0011-service-worker-only-for-headers.md) | A service worker that only adds two headers |
 | [0012](0012-reading-numbers-only-for-parents.md) | Reading numbers are for parents only |
+| [0013](0013-stages-and-one-checker.md) | Every language follows stages of three stories, checked by one checker |

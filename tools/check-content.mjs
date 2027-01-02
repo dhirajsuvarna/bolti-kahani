@@ -1,9 +1,8 @@
 // Checks that every picture named in the stories exists, and that each sentence's words match its text. Run: node tools/check-content.mjs
 import { existsSync } from 'node:fs';
-import { languages, storiesIn } from './stories.mjs';
+import { bare, languages, storiesIn } from './stories.mjs';
 
 const problems = [];
-const bare = (s) => s.replace(/[^\u0900-\u0963\u0970-\u097f\u0c80-\u0cff-]/g, '');
 const all = languages.flatMap(storiesIn);
 for (const { file, story, draft, ...entry } of all) {
   const say = (m) => problems.push(`${file}: ${m}`);

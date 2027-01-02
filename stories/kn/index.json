@@ -21,24 +21,24 @@
   "file": "stories/kn/day-03.json"
  },
  {
-  "day": 4,
+  "day": 22,
   "title": "ಬೆಕ್ಕು ಎಲ್ಲಿ?",
   "newSigns": "all vowel signs, doubled letters",
   "wordCount": 31,
-  "file": "stories/kn/day-04.json"
+  "file": "stories/kn/day-22.json"
  },
  {
-  "day": 5,
+  "day": 23,
   "title": "ದೊಡ್ಡ ಮಾವು",
   "newSigns": "all vowel signs, doubled letters",
   "wordCount": 30,
-  "file": "stories/kn/day-05.json"
+  "file": "stories/kn/day-23.json"
  },
  {
-  "day": 6,
+  "day": 24,
   "title": "ಇಲಿಯ ದೋಣಿ",
   "newSigns": "all vowel signs, doubled letters",
   "wordCount": 30,
-  "file": "stories/kn/day-06.json"
+  "file": "stories/kn/day-24.json"
  }
 ]

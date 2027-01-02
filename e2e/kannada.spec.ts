@@ -21,11 +21,10 @@ test('the language can be changed, is remembered, and opens the first story', as
 });
 
 test('a story that nobody has approved stays closed, even after the one before it', async ({ page }) => {
-  expect(storyFile('kn', 4).checked, 'when story 4 is approved, use a later draft in this test').toBe(false);
+  expect(storyFile('kn', 22).checked, 'when story 22 is approved, use a later draft in this test').toBe(false);
   const done = { finished: 1, last: '2027-01-01T10:00:00Z', results: [] };
-  await startWith(page, { language: 'kn', progress: { kn: { days: { 1: done, 2: done, 3: done }, practice: [] } } });
-  await expect(day(page, 3)).toBeEnabled();
-  await expect(day(page, 4)).toBeDisabled();
+  await startWith(page, { language: 'kn', progress: { kn: { days: { 20: done, 21: done }, practice: [] } } });
+  await expect(day(page, 22)).toBeDisabled();
 });
 
 test('listens for Kannada, and asks the parent to say a hard word', async ({ page }) => {
